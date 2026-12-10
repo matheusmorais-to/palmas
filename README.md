@@ -6,5 +6,6 @@ Todo dia, de madrugada, um robô baixa os dados de novo, confere e publica. Se a
 
 - `robo.py`: coleta e travas
 - `testar_travas.py`: prova que as travas barram coletas ruins
+- `salarios.py`: soma os salários na folha de pagamento da Câmara
 - `montar.py`, `grupos.py`, `lugares.py`: montam o site
 - `.github/workflows/robo.yml`: horário do robô

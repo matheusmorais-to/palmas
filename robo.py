@@ -8,7 +8,7 @@ Saída 0: pode publicar. Saída 1: barrado, a pasta site/ não foi tocada.
 """
 import json, re, shutil, subprocess, sys, tempfile, time, datetime, collections, os
 from pathlib import Path
-import montar
+import montar, salarios
 
 AQUI = Path(__file__).resolve().parent
 SITE = AQUI / "site"
@@ -62,11 +62,15 @@ def coletar():
         l = lista(f"materias?ano={a}", 100); print(f"{a}: {len(l)} propostas"); mats += l
     vers = lista("vereadores/lista?show_all=true", 15)
     vot = lista("sessoes/votacoes", 15)
+    try: sal = salarios.coletar(HOJE)
+    except salarios.Ruim as e: raise Barrado(str(e))
+    print(f"salários até {sal['ate']}: R$ {sal['total']:,.2f}")
     print(f"{len(vers)} vereadores na lista da Câmara; {len(vot)} votações")
-    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot))
+    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal)
 
 # ---------- 2. a coleta está inteira? ----------
 def conferir_coleta(b):
+    s = b["salario"]; exige(s["total"] > 12e6 and 10000 < s["mensal"] < 60000 and 23 <= s["pessoas"] < 80, "o total de salários veio estranho")
     ids = set()
     for m in b["mats"]:
         falta = [k for k in ("id", "slug", "numero", "nome_materia", "situacao", "ementa", "ano", "tipo", "vereadores", "midias", "data_publicacao") if k not in m]
@@ -127,6 +131,7 @@ def comparar(antes, agora):
     for k, nome in ((5, "pedidos na busca"), (4, "repetidos")):
         x, y = (len(z["ped" if k == 5 else "rep"]) for z in (b0, b1))
         if abs(x - y) > max(400 if k == 5 else 60, x * .1): e.append(f"{nome}: de {x} para {y}")
+    e += salarios.estranho(r0.get("salario"), r1["salario"])
     print(f"comparação: {novo} propostas novas, {sumiu} removidas, {sum(a[i][4] != n[i][4] for i in ig)} mudaram de situação")
     return e
 

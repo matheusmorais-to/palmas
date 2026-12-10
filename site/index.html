@@ -58,6 +58,10 @@ select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);bor
 .regra{padding-left:26px;max-width:62ch}.regra li{margin-bottom:14px}
 .more{width:100%;margin-top:8px;font-weight:700}
 .note{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin:14px 0}.note p:last-child{margin:0}
+.meter{background:var(--ink);color:#fff;border-radius:14px;padding:18px;margin:18px 0 8px}
+.meter p{margin:0;font-size:16px;line-height:1.4;color:#d5dae1}.meter .ml{color:var(--sun);font-weight:700}
+.meter .mv{display:block;font-size:clamp(26px,8.6vw,58px);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;margin:4px 0 6px;color:#fff}
+.meter a{color:#fff}.meter a.n{padding:0;display:inline;white-space:nowrap}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-bottom:48px}
 @media(min-width:760px){.list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:44px}.big h1{font-size:40px}}
 </style></head><body>
@@ -73,6 +77,9 @@ const lk=(t,u)=>`<a class="f" href="${esc(u)}" ${ext}>${esc(t)}</a>`;
 const mat=(v,a,t)=>`${N}/materias?vereador=${v}&ano=${a}`+(t?`&tipo=${t}`:'');
 const VOT=N+'/votacoes';
 const dt=d=>d.split('-').reverse().join('/');
+const FOLHA='https://acessoainformacao.palmas.to.leg.br/cidadao/transparencia/sgservidores';
+const reais=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ /g,'\u00a0');
+const MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
 const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // tipo: [um, vários, explicação]
 const T={5:['Pedido','Pedidos','Pede um serviço, uma obra ou uma informação. Exemplo: trocar uma lâmpada da rua.','requerimento'],
@@ -105,10 +112,21 @@ const pl=(n,a,b)=>n==1?a:b;
 function cartao(v){return `<li>${foto(v)}<div><a class="nm" href="#${v.slug}">${esc(v.nome)}</a><div class="s">${esc(v.funcao||'Fora da lista atual da Câmara')}</div>
 ${R.anos.map((a,i)=>`<div>Propostas em ${a}: ${num(soma(v,i),mat(v.id,a))}</div>`).join('')}</div></li>`}
 
+// salários: total da folha até o último mês publicado + estimativa de 23 salários por mês, proporcional ao tempo
+const pago=()=>{const s=R.salario,[a,m]=s.ate.split('-').map(Number),ini=i=>Date.UTC(a,m+i,1,3),agora=Date.now();let i=0;
+while(ini(i+1)<=agora)i++;
+return s.total+s.mensal*s.vagas*(i+Math.max(0,(agora-ini(i))/(ini(i+1)-ini(i))))};
+const ateMes=()=>{const [a,m]=R.salario.ate.split('-');return MES[m-1]+' de '+a};
+let relogio;
+function contar(){clearInterval(relogio);const ver=()=>{const t=document.getElementById('tick');if(!t)return clearInterval(relogio);t.textContent=reais(pago())};
+ver();relogio=setInterval(ver,matchMedia('(prefers-reduced-motion:reduce)').matches?5000:100)}
 let busca='',rolagem=0;
 function inicio(){document.title='Vereadores de Palmas';
 app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
 <p>Veja as propostas de cada um em ${R.anos.join(' e ')}. Toque em um <b>nome</b> para saber mais. Toque em um <b>número</b> para conferir no sistema da Câmara.</p>
+<div class="meter"><p class="ml">Salário pago aos vereadores desde a posse</p><b class="mv" id="tick" aria-hidden="true"></b>
+<p>Subindo agora, por estimativa. Até ${ateMes()}, a Câmara pagou ${num(reais(R.salario.total),FOLHA)}. Depois disso, somamos ${R.salario.vagas} salários de ${num(reais(R.salario.mensal),FOLHA)} por mês.</p>
+<p style="margin-top:8px"><a href="#contador">Como fazemos a conta</a></p></div>
 <form id="fb"><label for="lg">O que já pediram para a sua rua ou bairro?</label><div class="go"><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off"><button>Buscar</button></div></form>
 <p style="margin-top:10px"><a href="#busca">Ver pedidos que voltaram para a mesma rua</a></p>
 <h2>Vereadores</h2><label for="q">Procure um vereador</label><input id="q" type="search" placeholder="Digite o nome" autocomplete="off" value="${esc(busca)}">
@@ -118,13 +136,15 @@ app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
 <h2>O que falta nos dados</h2><p>Este site não mostra a presença nas sessões, porque a lista da Câmara está incompleta.</p>
 <h2>Perguntas</h2>
 <p><a href="#regra">Como separamos as propostas em grupos</a></p>
+<details id="conta"><summary>Como é feita a conta dos salários?</summary><p>Somamos a ${lk('folha de pagamento da Câmara',FOLHA)} desde janeiro de 2025. Entram salário, 13º, férias e rescisões, antes dos descontos.</p><p>São ${R.salario.vagas} vagas, mas ${R.salario.pessoas} pessoas já receberam. Isso acontece porque suplentes entraram no lugar de titulares.</p><p>O valor depois de ${ateMes()} é uma estimativa, sem 13º nem férias. Ele é trocado pelo valor oficial quando a Câmara publica o mês.</p><p>Não entram assessores, diárias nem verba de gabinete.</p></details>
 <details><summary>Um pedido aprovado foi feito?</summary><p>Não dá para saber por aqui. “Aprovado” quer dizer que os vereadores concordaram com o pedido. Os dados não dizem se o serviço foi feito.</p></details>
 <details><summary>Ter mais propostas é melhor?</summary><p>O número só mostra a quantidade. Este site não dá nota e não compara vereadores.</p></details>
 <details><summary>Um vereador pode assinar com outros?</summary><p>Sim. Uma proposta assinada por vários conta para cada um deles.</p></details>`;
 document.getElementById('fb').onsubmit=e=>{e.preventDefault();location.hash='busca/'+encodeURIComponent(document.getElementById('lg').value.trim())};
 const q=document.getElementById('q'),lista=()=>{const k=sem(busca.trim()),ok=R.vereadores.filter(v=>sem(v.nome+' '+v.completo).includes(k)),a=ok.filter(v=>v.oficial),b=ok.filter(v=>!v.oficial);
 document.getElementById('l').innerHTML=(a.length?`<ul class="list">${a.map(cartao).join('')}</ul>`:'')+(b.length?`<h2>Fora da lista atual da Câmara</h2><p class="s">Têm dados em ${R.anos.join(' ou ')}, mas a Câmara não mostra na lista de vereadores de hoje.</p><ul class="list">${b.map(cartao).join('')}</ul>`:'')||'<p style="margin-top:16px">Nenhum vereador com esse nome.</p>'};
-q.oninput=()=>{busca=q.value;lista()};lista();scrollTo(0,rolagem)}
+q.oninput=()=>{busca=q.value;lista()};lista();contar();scrollTo(0,rolagem);
+document.querySelector('.meter a[href="#contador"]').onclick=e=>{e.preventDefault();const d=document.getElementById('conta');d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}}
 
 function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a>
 <div class="big">${foto(v)}<div><h1>${esc(v.nome)}</h1><div class="s">${esc(v.completo)}</div></div></div>

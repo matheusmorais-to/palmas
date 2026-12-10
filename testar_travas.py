@@ -15,7 +15,7 @@ def coleta_falsa():
                 situacao={"Aprovada": "aprovado", "Aprovada na primeira votação": "1º turno"}.get(x[4], "x"), ementa=x[6], ano=x[7], data_publicacao=dia.get(x[0]) or f"{x[7]}-03-01", midias=[], vereadores=[]))
             y["vereadores"].append(dict(vereador_id=v["id"], vereador=dict(id=v["id"])))
     vers = [dict(id=v["id"], nome=v["completo"], nome_exibicao=v["raw"], slug=v["slug"], funcao_gestao=[dict(funcao_id=cargo[v["funcao"]])]) for v in r["vereadores"] if v.get("oficial")]
-    return dict(quando=r["quando"], mats=list(m.values()), vers=vers, votacoes=r["votacoes"])
+    return dict(quando=r["quando"], mats=list(m.values()), vers=vers, votacoes=r["votacoes"], salario=dict(r["salario"]))
 
 base, antes, ruim = coleta_falsa(), foto(), 0
 def caso(nome, mexer, espera_barrar=True):
@@ -53,6 +53,11 @@ def cargo(b):
 def nada(b): b["mats"] = []
 for n, f in (("metade das propostas", corta), ("nenhuma proposta", nada), ("um vereador sem propostas", some), ("500 propostas sem texto", sem_texto), ("500 textos trocados", outro_texto),
              ("propostas repetidas", repete), ("2.000 propostas novas de uma vez", incha), ("campo faltando", campo), ("ano errado", ano), ("lista de vereadores cortada", vers), ("cargos vazios", cargo)): caso(n, f)
+def cai(b): b["salario"]["total"] *= .9
+def pula(b): b["salario"]["total"] += 3e6
+def dobra(b): b["salario"]["mensal"] *= 2
+def volta(b): b["salario"]["ate"] = "2026-01"
+for n, f in (("salários diminuíram", cai), ("salários saltaram sem mês novo", pula), ("salário mensal dobrou", dobra), ("folha perdeu meses", volta)): caso(n, f)
 pg = lambda n, t, p=1, l=1: dict(data=[dict(id=i) for i in range(n)], total=t, last_page=l, current_page=p)
 for n, resp in (("a Câmara diz 100 e manda 60", lambda c: pg(60, 100)), ("página de erro no lugar do dado", lambda c: {"message": "Server Error"}), ("página errada", lambda c: pg(10, 10, p=7))):
     m = pagina(resp); ruim += m is None; print(("OK   " if m else "ERRO ") + n + " -> " + (f"barrado: {m}" if m else "aceito"))

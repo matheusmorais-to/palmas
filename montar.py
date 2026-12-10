@@ -83,7 +83,7 @@ def montar(b):
             J([m["id"], m["slug"], m["nome_materia"], m["tipo"]["id"], situacao(m["situacao"]), len(m["vereadores"]), titulo(m["ementa"]), m["ano"], *grupo(m["tipo"]["id"], m["ementa"])[:2]]) for m in ms) + "\n]")
         out.append(x)
     out.sort(key=lambda x: slug(re.sub(r"^(Dr\.|Professora|Pastor) ", "", x["nome"])))
-    r = dict(quando=b["quando"], anos=ANOS, votacoes=b["votacoes"], tipos={m["tipo"]["id"]: m["tipo"]["descricao"] for m in b["mats"]})
+    r = dict(quando=b["quando"], anos=ANOS, votacoes=b["votacoes"], salario=b["salario"], tipos={m["tipo"]["id"]: m["tipo"]["descricao"] for m in b["mats"]})
     gravar("resumo.js", "var RESUMO", J(r)[:-1] + ',"vereadores":[\n' + ",\n".join(J(x) for x in out) + "\n]}")
     montar_busca(b, out)
     print(len(out), "vereadores")
