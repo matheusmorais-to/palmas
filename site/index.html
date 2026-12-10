@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Vereadores de Palmas</title>
+<meta name="claude:search" content="Site para celular com busca por rua ou bairro que mostra, com dados da Câmara Municipal de Palmas, as propostas de cada vereador. A pessoa busca um nome, abre a página dele e toca nos números para conferir na fonte. Fundo branco, letras grandes e linguagem simples.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE serviço público, calmo e direto
+   IDEA ir do nome ao texto oficial em poucos toques
+   PICTURE a lista de pessoas com foto e a lista de propostas
+   COLOUR branco, tinta preta, azul só no que é link
+   TYPE Atkinson Hyperlegible, feita para leitura fácil
+   LAYOUT uma coluna; no computador a lista abre em duas */
+:root{color-scheme:light;--ink:#16181d;--soft:#545b66;--line:#d9dde3;--link:#0b4fb3;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+main,footer{max-width:980px;margin:auto;padding:20px 16px}
+h1{font-size:34px;line-height:1.1;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:44px 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.s{color:var(--soft);font-size:16px}
+a.n{font-weight:700;display:inline-block;padding:4px 0}
+a.n::after,.f::after{content:"\00a0↗";font-weight:400;font-size:.8em}
+label{display:block;font-weight:700;margin:20px 0 6px}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:inherit}
+.list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px}
+.list>li{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px}
+.ph{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#eceff3;display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--soft)}
+.list a.n{white-space:nowrap;padding:3px 0}.list li div div{line-height:1.45}
+.nm{font-size:21px;font-weight:700;line-height:1.2;display:inline-block;padding:4px 0}
+.big{display:flex;gap:16px;align-items:center;margin:16px 0 4px}
+.big .ph{width:88px;height:88px;flex:none}.big h1{margin:0;font-size:30px}
+.back{display:inline-block;padding:10px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border-top:1px solid var(--line);padding:12px 0;text-align:left;vertical-align:top;font-weight:400}
+thead th{border:0;font-weight:700;padding:4px 0}
+.q{text-align:right;width:76px;white-space:nowrap}
+th b{display:block}th span{display:block;color:var(--soft);font-size:16px;line-height:1.4;padding-right:8px}
+details{margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{padding:13px 0;cursor:pointer;font-weight:700}
+.rows{list-style:none;padding:0;margin:0}
+.rows a{display:block;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.rows a u{color:var(--link);font-weight:700;display:block}
+.rows a small{display:block;color:var(--soft);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.g summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:2px 12px;align-items:baseline;list-style:none;padding:16px 0}
+.g summary::-webkit-details-marker{display:none}.g summary::after{content:"+";grid-area:1/3;font-size:24px;line-height:1;text-align:right}.g[open] summary::after{content:"–"}
+.g summary b{font-size:21px;line-height:1.25}.g summary em{font-style:normal;font-size:21px}.g summary span{grid-column:1/-1;font-weight:400;color:var(--soft);font-size:16px;line-height:1.4}
+.g{margin:0;border-bottom:0}.g:last-child{border-bottom:1px solid var(--line)}
+.rows .by a{display:inline;border:0;padding:0;color:var(--link);text-decoration:underline}.rows .by{display:block;padding:0 0 13px;font-size:16px}.rows.b a.it{padding-bottom:4px}
+select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:inherit}
+.go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.go button{background:var(--ink);color:#fff;font-weight:700;padding:8px 18px}
+.regra{padding-left:26px;max-width:62ch}.regra li{margin-bottom:14px}
+.more{width:100%;margin-top:8px;font-weight:700}
+.note{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin:14px 0}.note p:last-child{margin:0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-bottom:48px}
+@media(min-width:760px){.list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:44px}.big h1{font-size:40px}}
+</style></head><body>
+<main id="app"><h1>O que faz cada vereador de Palmas</h1><p>Carregando…</p></main>
+<footer class="s"><p>Site independente. Não é da Câmara nem da Prefeitura.</p><p id="quando"></p></footer>
+<script>var DADOS={};</script><script src="dados/resumo.js"></script>
+<script>{
+const R=window.RESUMO,app=document.getElementById('app'),N='https://palmas.nexlegis.com.br';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ext='target="_blank" rel="noopener"';
+const num=(t,u)=>`<a class="n" href="${esc(u)}" ${ext}>${esc(t)}</a>`;
+const lk=(t,u)=>`<a class="f" href="${esc(u)}" ${ext}>${esc(t)}</a>`;
+const mat=(v,a,t)=>`${N}/materias?vereador=${v}&ano=${a}`+(t?`&tipo=${t}`:'');
+const VOT=N+'/votacoes';
+const dt=d=>d.split('-').reverse().join('/');
+const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// tipo: [um, vários, explicação]
+const T={5:['Pedido','Pedidos','Pede um serviço, uma obra ou uma informação. Exemplo: trocar uma lâmpada da rua.','requerimento'],
+4:['Proposta de lei','Propostas de lei','Ideia de lei nova ou de mudança em uma lei.','projeto de lei'],
+10:['Proposta de lei complementar','Propostas de lei complementar','Um tipo de lei que precisa de mais votos para passar.','projeto de lei complementar'],
+218:['Proposta de lei da direção da Câmara','Propostas de lei da direção da Câmara','Lei proposta pelos vereadores que dirigem a Câmara.','projeto de lei da Mesa Diretora'],
+9:['Proposta para mudar a lei maior da cidade','Propostas para mudar a lei maior da cidade','A lei maior é a Lei Orgânica: nenhuma lei da cidade pode ir contra ela.','proposta de emenda à Lei Orgânica'],
+184:['Mudança feita na lei maior da cidade','Mudanças feitas na lei maior da cidade','Mudança que já passou na Lei Orgânica.','emenda à Lei Orgânica'],
+12:['Proposta de regra da Câmara','Propostas de regras da Câmara','Muda o funcionamento da própria Câmara.','projeto de resolução'],
+202:['Proposta de regra da direção da Câmara','Propostas de regras da direção da Câmara','Muda o funcionamento da própria Câmara.','projeto de resolução da Mesa Diretora'],
+182:['Regra da Câmara','Regras da Câmara','Vale para o funcionamento da própria Câmara.','resolução'],
+172:['Decisão da Câmara','Decisões da Câmara','Decisão que não passa pelo prefeito.','decreto legislativo'],
+215:['Sessão de homenagem','Sessões de homenagem','Pedido de reunião especial para homenagear alguém.','sessão solene'],
+216:['Sessão fora da Câmara','Sessões fora da Câmara','Pedido de reunião em outro lugar da cidade.','sessão itinerante'],
+170:['Texto de lei aprovado','Textos de lei aprovados','Versão final que vai para o prefeito.','autógrafo de lei'],
+188:['Ato da presidência','Atos da presidência','Decisão de quem preside a Câmara.','ato da presidência'],
+332:['Pedido','Pedidos com cadastro incompleto','A Câmara registrou com o nome cortado.','reque']};
+const tipo=t=>T[t]||[R.tipos[t],R.tipos[t],'','' ];
+const G=[['bairro','Pedidos de melhoria nos bairros','Asfalto, luz, limpeza, trânsito, praça, ônibus, guarda, posto de saúde, escola e outros pedidos para um lugar da cidade.'],
+['pergunta','Perguntas e cobranças','Pede explicação, informação, documento ou fiscalização.'],
+['homenagem','Homenagens','Título de cidadão, sessão de homenagem, nome de rua ou lugar, data comemorativa.'],
+['lei','Propostas de lei','Cria ou muda uma lei ou uma regra.'],
+['outro','Outros','O que não entra nos grupos acima. Exemplos: criar um programa, reunião aberta ao público, salário de servidor.']];
+const F={'Titular':'A Câmara lista como titular da vaga','Suplente em exercício':'A Câmara lista como suplente em exercício: ocupa a vaga de outra pessoa por um tempo','Suplente':'A Câmara lista como suplente: pode substituir quem sai da vaga','Licenciado':'A Câmara lista como licenciado: está fora da vaga por um tempo'};
+const ini=n=>n.split(' ').filter(w=>/^[A-ZÀ-Ú]/.test(w)&&!/\./.test(w)).slice(0,2).map(w=>w[0]).join('');
+const foto=v=>v.foto?`<img class="ph" src="fotos/${v.id}.jpg" alt="" loading="lazy">`:`<span class="ph" aria-hidden="true">${esc(ini(v.nome))}</span>`;
+const soma=(v,i)=>v.tipos.reduce((s,x)=>s+x[i+1],0);
+const pl=(n,a,b)=>n==1?a:b;
+
+function cartao(v){return `<li>${foto(v)}<div><a class="nm" href="#${v.slug}">${esc(v.nome)}</a><div class="s">${esc(v.funcao||'Fora da lista atual da Câmara')}</div>
+${R.anos.map((a,i)=>`<div>Propostas em ${a}: ${num(soma(v,i),mat(v.id,a))}</div>`).join('')}</div></li>`}
+
+let busca='',rolagem=0;
+function inicio(){document.title='Vereadores de Palmas';
+app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
+<p>Veja as propostas de cada um em ${R.anos.join(' e ')}. Toque em um <b>nome</b> para saber mais. Toque em um <b>número</b> para conferir no sistema da Câmara.</p>
+<form id="fb"><label for="lg">O que já pediram para a sua rua ou bairro?</label><div class="go"><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off"><button>Buscar</button></div></form>
+<p style="margin-top:10px"><a href="#busca">Ver pedidos que voltaram para a mesma rua</a></p>
+<h2>Vereadores</h2><label for="q">Procure um vereador</label><input id="q" type="search" placeholder="Digite o nome" autocomplete="off" value="${esc(busca)}">
+<p class="s" style="margin:8px 0 0">Nomes em ordem alfabética.</p><div id="l" aria-live="polite"></div>
+<h2>Como cada um votou?</h2><p>A Câmara não publica em dados como cada vereador votou. No sistema dela aparecem só ${num(R.votacoes+pl(R.votacoes,' votação',' votações'),VOT)}, sem dizer o voto de cada um.</p>
+<p>Em dezembro de 2026, a Câmara noticiou ${num('uma votação por nome',"https://palmas.to.leg.br/camara-de-palmas-arquiva-pedido-de-impeachment-contra-prefeito-eduardo-siqueira-campos-por-21-votos-a-2/")}: o pedido para abrir processo contra o prefeito. Segundo a notícia, Débora Guedes e Thamires do Coletivo Somos votaram a favor, e os outros ${num('21','https://palmas.to.leg.br/camara-de-palmas-arquiva-pedido-de-impeachment-contra-prefeito-eduardo-siqueira-campos-por-21-votos-a-2/')} votaram contra.</p>
+<h2>O que falta nos dados</h2><p>Este site não mostra a presença nas sessões, porque a lista da Câmara está incompleta.</p>
+<h2>Perguntas</h2>
+<p><a href="#regra">Como separamos as propostas em grupos</a></p>
+<details><summary>Um pedido aprovado foi feito?</summary><p>Não dá para saber por aqui. “Aprovado” quer dizer que os vereadores concordaram com o pedido. Os dados não dizem se o serviço foi feito.</p></details>
+<details><summary>Ter mais propostas é melhor?</summary><p>O número só mostra a quantidade. Este site não dá nota e não compara vereadores.</p></details>
+<details><summary>Um vereador pode assinar com outros?</summary><p>Sim. Uma proposta assinada por vários conta para cada um deles.</p></details>`;
+document.getElementById('fb').onsubmit=e=>{e.preventDefault();location.hash='busca/'+encodeURIComponent(document.getElementById('lg').value.trim())};
+const q=document.getElementById('q'),lista=()=>{const k=sem(busca.trim()),ok=R.vereadores.filter(v=>sem(v.nome+' '+v.completo).includes(k)),a=ok.filter(v=>v.oficial),b=ok.filter(v=>!v.oficial);
+document.getElementById('l').innerHTML=(a.length?`<ul class="list">${a.map(cartao).join('')}</ul>`:'')+(b.length?`<h2>Fora da lista atual da Câmara</h2><p class="s">Têm dados em ${R.anos.join(' ou ')}, mas a Câmara não mostra na lista de vereadores de hoje.</p><ul class="list">${b.map(cartao).join('')}</ul>`:'')||'<p style="margin-top:16px">Nenhum vereador com esse nome.</p>'};
+q.oninput=()=>{busca=q.value;lista()};lista();scrollTo(0,rolagem)}
+
+function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a>
+<div class="big">${foto(v)}<div><h1>${esc(v.nome)}</h1><div class="s">${esc(v.completo)}</div></div></div>
+<p class="s">${esc(F[v.funcao]||'Fora da lista atual de vereadores da Câmara')}</p>
+<h2>O que apresentou</h2>${v.tipos.length?`<p>${R.anos.map((a,i)=>`${num(soma(v,i)+' '+pl(soma(v,i),'proposta','propostas'),mat(v.id,a))} em ${a}`).join(' e ')}.</p>
+<p class="s">Toque em um grupo para ler as propostas. Os grupos são deste site, não da Câmara. <a href="#regra">Veja a regra</a>.</p>
+<label for="p">Procure por assunto ou bairro</label><input id="p" type="search" placeholder="Exemplo: lâmpada, Aureny" autocomplete="off"><p id="r" class="s" aria-live="polite" style="margin:8px 0 16px"></p>
+<div id="gs">${G.map((g,i)=>`<details class="g" data-g="${g[0]}"><summary><b>${g[1]}</b><em>${v.grupos[i]}</em><span>${g[2]}</span></summary><div class="o"><p>Carregando…</p></div></details>`).join('')}</div>
+<details><summary>Ver os números como a Câmara separa</summary><table><thead><tr><th>Tipo</th>${R.anos.map(a=>`<th class="q">${a}</th>`).join('')}</tr></thead><tbody>${v.tipos.map(x=>{const t=tipo(x[0]);return `<tr><th scope="row"><b>${esc(t[1])}</b><span>${esc(t[2])}${t[3]?` Nome oficial: ${esc(t[3])}.`:''}</span></th>${R.anos.map((a,i)=>`<td class="q">${num(x[i+1],mat(v.id,a,x[0]))}</td>`).join('')}</tr>`}).join('')}</tbody></table></details>`:'<p>Não há propostas registradas neste período.</p>'}
+<h2>Como votou</h2><p>A Câmara não publica em dados como cada vereador votou. ${lk('Ver as votações no sistema da Câmara',VOT)}</p>`;
+scrollTo(0,0);if(v.tipos.length)carregar(v)}
+
+function carregar(v){const ok=()=>lista(v,DADOS[v.slug]);if(DADOS[v.slug])return ok();
+const s=document.createElement('script');s.src=`dados/${v.slug}.js`;s.onload=ok;s.onerror=()=>{const r=document.getElementById('r');if(r)r.innerHTML=`<p>Não foi possível carregar. ${lk('Ver na Câmara',`${N}/vereadores/${v.id}/${v.slug}`)}</p>`};document.head.append(s)}
+function lista(v,d){const r=document.getElementById('r'),p=document.getElementById('p');if(!r||location.hash!='#'+v.slug)return;
+const est={};
+const ver=(e,foco)=>{const k=e.dataset.g,z=est[k]??={n:15,s:''},b=sem(p.value.trim()),base=d.filter(x=>x[8]==k&&(!b||sem(x[6]+' '+x[2]).includes(b))),
+subs=k=='homenagem'?[...new Set(d.filter(x=>x[8]==k).map(x=>x[9]))].sort():[],f=base.filter(x=>!z.s||x[9]==z.s),
+tot=d.filter(x=>x[8]==k).length;
+e.querySelector('em').textContent=b?`${base.length} de ${tot}`:tot;
+if(!e.open)return base.length;
+const o=e.querySelector('.o');
+o.innerHTML=(subs.length>1?`<div class="chips">${['',...subs].map(x=>`<button data-s="${esc(x)}" aria-pressed="${x==z.s}">${esc(x||'Todas')}</button>`).join('')}</div>`:'')+
+(f.length?`<ul class="rows">${f.slice(0,z.n).map(x=>`<li><a href="${N}/materias/${x[0]}/${esc(x[1])}" ${ext}><u class="f">${esc(x[9]||tipo(x[3])[0])} nº ${esc(x[2].split(' ').pop())}</u>${esc(x[6]||'A Câmara não escreveu o texto desta proposta.')}<small>${x[4]=='Em andamento'?'':'Situação: '}${esc(x[4])}${x[5]>1?`. Assinada por ${x[5]} pessoas`:''}</small></a></li>`).join('')}</ul>${f.length>z.n?`<button class="more">Mostrar mais (${f.length-z.n})</button>`:''}`:`<p>${b?'Nada encontrado neste grupo.':'Nenhuma proposta neste grupo.'}</p>`);
+const m=o.querySelector('.more');if(m)m.onclick=()=>{const i=z.n;z.n+=15;ver(e);o.querySelectorAll('.rows a')[i]?.focus({preventScroll:true})};
+o.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{z.s=x.dataset.s;z.n=15;ver(e);[...o.querySelectorAll('[data-s]')].find(y=>y.dataset.s==z.s).focus()});
+return base.length};
+const es=[...document.querySelectorAll('#gs details')];es.forEach(e=>{e.ontoggle=()=>ver(e);if(e.open)ver(e)});
+p.oninput=()=>{let s=0;es.forEach(e=>{if(est[e.dataset.g])est[e.dataset.g].n=15;s+=ver(e)});r.textContent=p.value.trim()?(s?`${s} ${pl(s,'proposta encontrada','propostas encontradas')}. Abra um grupo para ler.`:'Nada encontrado.'):''};
+if(p.value)p.oninput()}
+
+const AVISO='<div class="note"><p><b>Pedido repetido não prova que a Prefeitura ignorou.</b></p><p>O serviço pode ter sido feito e o problema voltou. O pedido pode ser para outro ponto da mesma rua. E um vereador pode pedir sem saber que outro já pediu. Os dados da Câmara não dizem se o serviço foi feito.</p></div>';
+const ROM={i:1,ii:2,iii:3,lll:3,iv:4,v:5};
+const norma=s=>{let t=sem(String(s)).replace(/[^a-z0-9]+/g,' ').trim();
+t=t.replace(/aureny(iii|iv|ii|i)\b/g,'aureny $1').replace(/\b([a-z]+)(\d+)\b/g,'$1 $2').replace(/\b(\d+)([a-z])\b/g,'$1 $2').replace(/\b0+(?=\d)/g,'')
+.replace(/(aureny|santa fe|irma dulce|flamboyant|vitoria|araras|sao joao|morada do sol|taquari|santa barbara|lago sul|bela vista) (iii|lll|ii|iv|i|v)\b/g,(m,a,b)=>a+' '+ROM[b])
+.replace(/\b(av|aven|avenia|avenda)\b/g,'avenida').replace(/\b(qd|quandra|qadra)\b/g,'quadra').replace(/\br (?=\d)/g,'rua ').replace(/\bal (?=\d)/g,'alameda ').replace(/\b(rua|quadra|alameda|avenida|lote) (n|no|num|numero) (?=\d)/g,'$1 ')
+.replace(/\bjk\b/g,'juscelino kubitschek').replace(/taquarussu|taqurucu/g,'taquarucu').replace(/berta ville/g,'bertaville').replace(/marli/g,'marly');
+return t.replace(/\b(ar(?:no|ne|se|so)|acs[eo]|acn[eo]) (\d{2,3})\b/g,(m)=>BUSCA.antiga[m]||m).replace(/ +/g,' ')};
+// número anda junto com a palavra ao lado: "rua 1" não acha "rua 10", e "303 norte" não acha "303 sul"
+const partes=q=>{const w=norma(q).replace(/^setor sul$/,'setor_sul').split(' ').filter(x=>x&&!['de','do','da','no','na','em','setor','bairro','distrito','e','palmas','to','dos','das','nos','nas'].includes(x)),o=[];
+for(let i=0;i<w.length;i++){const a=w[i],b=w[i+1];
+if(/^\d{3,4}$/.test(a)){if(o.length&&o[o.length-1]=='quadra')o.pop();if(b=='norte'||b=='sul'){o.push('#'+a+' '+b);i++}else o.push('='+a);continue}
+if(b&&/^\d+$/.test(b)&&!/^\d/.test(a)&&!/^\d{3,4}$/.test(b)){o.push('='+a+' '+b);i++;continue}
+if((a=='avenida'||a=='rua')&&/^[a-z]{1,3}$/.test(b||'')&&/^\d{1,2}$/.test(w[i+2]||'')&&!/^(ns|lo|tlo)$/.test(b)){o.push('='+a+' '+b+' '+w[i+2]);i+=2;continue}
+if((a=='avenida'||a=='rua')&&b&&/^[a-z]$/.test(b)){o.push('='+a+' '+b);i++;continue}
+if(a=='jardim'&&b)continue;
+o.push(a=='setor_sul'?'=setor sul':/^\d+$/.test(a)?'='+a:a)}return o};
+const acha=(t,ps)=>ps.every(p=>p[0]=='='?t.includes(' '+p.slice(1)+' '):p[0]=='#'?new RegExp(` ${p.slice(1).split(' ')[0]}( (e|a|ou))?( \\d{3,4}( (e|a|ou))?){0,3} ${p.slice(1).split(' ')[1]} `).test(t):t.includes(' '+p));
+let prontas=null;
+function buscar(q){document.title='Busca por rua ou bairro | Vereadores de Palmas';
+app.innerHTML=`<a class="back" href="#inicio">← Início</a><h1>O que pediram para a sua rua ou bairro</h1>
+<p>Digite o lugar. Você vê o que os vereadores pediram para lá em ${R.anos.join(' e ')}, e quem pediu.</p>
+<label for="lg">Rua, quadra ou bairro</label><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off" value="${esc(q)}">
+<div id="z" aria-live="polite"><p style="margin-top:16px">Carregando…</p></div><div id="saida"></div>`;scrollTo(0,0);
+const ok=()=>{if(atual=='busca')tela()};
+if(window.BUSCA)return ok();
+const s=document.createElement('script');s.src='dados/busca.js';s.onload=ok;s.onerror=()=>{const z=document.getElementById('z');if(z)z.innerHTML='<p>Não foi possível carregar. Confira sua internet e abra de novo.</p>'};document.head.append(s)}
+const pedidoHtml=i=>{const x=BUSCA.ped[i];return `<li><a class="it" href="${N}/materias/${x[0]}/${esc(x[1])}" ${ext}><u class="f">${x[4]?dt(x[4]):'Sem data'}, pedido nº ${esc(x[2])}</u>${esc(x[5]||'A Câmara não escreveu o texto deste pedido.')}<small>${x[6]=='Em andamento'?'':'Situação: '}${esc(x[6])}</small></a><span class="by">Quem pediu: ${x[3].map(k=>`<a href="#${R.vereadores[k].slug}">${esc(R.vereadores[k].nome)}</a>`).join(', ')}</span></li>`};
+const repHtml=x=>{const ds=x[4].map(i=>BUSCA.ped[i][4]).sort();return `<details class="g" data-r="${BUSCA.rep.indexOf(x)}"><summary><b>${esc(x[1])}${x[2]?', '+esc(x[2]):''}</b><em>${x[4].length}</em><span>${esc(BUSCA.tipos[x[3]])}: ${x[4].length} pedidos em ${x[5]} datas, de ${dt(ds[0])} a ${dt(ds[ds.length-1])}${!x[0]&&!x[2]&&/^Avenida/.test(x[1])?'. O texto pode falar de trechos diferentes':''}</span></summary><div class="o"></div></details>`};
+function blocoRep(el,l){let n=10;const ver=()=>{el.innerHTML=l.slice(0,n).map(repHtml).join('')+(l.length>n?`<button class="more">Mostrar mais (${l.length-n})</button>`:'');
+el.querySelectorAll('details').forEach(e=>e.ontoggle=()=>{const o=e.querySelector('.o');if(e.open&&!o.innerHTML)o.innerHTML=`<ul class="rows b">${BUSCA.rep[e.dataset.r][4].map(pedidoHtml).join('')}</ul>`});
+const m=el.querySelector('.more');if(m)m.onclick=()=>{const k=n;n+=10;ver();el.querySelectorAll('summary')[k]?.focus({preventScroll:true})}};ver()}
+function tela(){const z=document.getElementById('z'),s=document.getElementById('saida'),q=document.getElementById('lg');
+prontas??=BUSCA.ped.map(x=>' '+norma(x[5])+' ');
+const repTx=BUSCA.rep.map(x=>' '+norma(x[6])+' '+norma(x[1]+' '+x[2])+' ');
+const ver=()=>{const v=q.value.trim(),ps=partes(v);history.replaceState(null,'','#busca'+(v?'/'+encodeURIComponent(v):''));
+if(!ps.length||ps.join('').length<3||/^(rua|avenida|alameda|quadra)$/.test(ps.join(' '))){z.innerHTML=v?'<p class="s" style="margin-top:8px">Escreva também o nome ou o número do lugar.</p>':'';return repetidos()}
+const l=[];prontas.forEach((t,i)=>{if(acha(t,ps))l.push(i)});
+const rs=BUSCA.rep.filter((x,i)=>acha(repTx[i],ps));
+z.innerHTML=`<p style="margin-top:16px"><b>${l.length?`${l.length} ${pl(l.length,'pedido encontrado','pedidos encontrados')}`:'Nenhum pedido encontrado'}</b> para “${esc(v)}”.</p>`;
+if(!l.length){s.innerHTML='<p>Tente só o nome do bairro ou o número da quadra. Pode haver pedido em que a Câmara escreveu o lugar de outro jeito.</p>';return}
+const quem={};l.forEach(i=>BUSCA.ped[i][3].forEach(k=>quem[k]=(quem[k]||0)+1));
+const tc={};l.forEach(i=>BUSCA.ped[i][7].forEach(k=>tc[k]=(tc[k]||0)+1));const ot=l.filter(i=>!BUSCA.ped[i][7].length).length;
+s.innerHTML=`<p class="s">A busca lê o texto do pedido. Se o texto cita o lugar só como referência, ele também aparece.</p>
+<details><summary>Quem pediu (${Object.keys(quem).length})</summary><p class="s">Em ordem alfabética. Pedido assinado por vários conta para cada um.</p><ul>${Object.keys(quem).sort((a,b)=>a-b).map(k=>`<li><a href="#${R.vereadores[k].slug}">${esc(R.vereadores[k].nome)}</a>: ${quem[k]}</li>`).join('')}</ul></details>
+${rs.length?`<h2>Pedidos que voltaram</h2>${AVISO}<p class="s">O mesmo tipo de pedido, para a mesma rua ou quadra, em datas diferentes. <a href="#regra">Veja a regra</a>.</p><div id="rr"></div>`:''}
+<h2>Todos os pedidos</h2><label for="tp">Tipo de pedido</label><select id="tp"><option value="">Todos (${l.length})</option>${BUSCA.tipos.map((n,k)=>tc[k]?`<option value="${k}">${esc(n)} (${tc[k]})</option>`:'').join('')}${ot?`<option value="-1">Outros (${ot})</option>`:''}</select><p class="s" style="margin:10px 0">Do mais novo para o mais antigo. A data é a primeira no sistema da Câmara.</p><div id="pp"></div>`;
+if(rs.length)blocoRep(document.getElementById('rr'),rs);
+const tp=document.getElementById('tp'),pp=document.getElementById('pp');let n=15;
+const ls=()=>{const f=l.filter(i=>tp.value===''||(tp.value=='-1'?!BUSCA.ped[i][7].length:BUSCA.ped[i][7].includes(+tp.value)));
+pp.innerHTML=`<ul class="rows b">${f.slice(0,n).map(pedidoHtml).join('')}</ul>${f.length>n?`<button class="more">Mostrar mais (${f.length-n})</button>`:''}`;
+const m=pp.querySelector('.more');if(m)m.onclick=()=>{const k=n;n+=15;ls();pp.querySelectorAll('a.it')[k]?.focus({preventScroll:true})}};
+tp.onchange=()=>{n=15;ls()};ls()};
+const repetidos=()=>{s.innerHTML=`<h2>Pedidos que voltaram</h2>${AVISO}<p>O mesmo tipo de pedido, para o mesmo lugar, em datas diferentes. <a href="#regra">Veja a regra</a>.</p>
+<div class="chips"><button data-k="0" aria-pressed="true">Mesma rua</button><button data-k="1" aria-pressed="false">Mesma quadra</button></div><p class="s" id="qn"></p>
+<label for="tp">Tipo de pedido</label><select id="tp"><option value="">Todos</option>${BUSCA.tipos.map((n,k)=>BUSCA.rep.some(x=>x[3]==k)?`<option value="${k}">${esc(n)}</option>`:'').join('')}</select><p class="s" style="margin:10px 0" id="ct"></p><div id="rr"></div>`;
+let k=0;const tp=s.querySelector('#tp'),f=()=>{const l=BUSCA.rep.filter(x=>x[0]==k&&(tp.value===''||x[3]==tp.value));
+s.querySelector('#qn').textContent=k?'Aqui ficam os pedidos que citam a quadra, mas não dizem a rua.':'';
+s.querySelector('#ct').textContent=`${l.length} ${pl(l.length,'caso','casos')}, com mais datas primeiro.`;blocoRep(s.querySelector('#rr'),l)};
+s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;s.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x==b));f()});tp.onchange=f;f()};
+let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(document.contains(q))ver()},250)};ver()}
+
+function regra(){document.title='Como separamos as propostas | Vereadores de Palmas';
+app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a><h1>Como separamos as propostas</h1>
+<p>A Câmara usa nomes difíceis, como “requerimento”. Para facilitar, separamos tudo em cinco grupos. <b>A regra é igual para todos os vereadores.</b> Um programa lê só o tipo e o texto da proposta. Ele não olha quem assinou.</p>
+<p>O programa faz estas perguntas, nesta ordem. Para no primeiro “sim”:</p>
+<ol class="regra"><li><b>É homenagem?</b> Dá título de cidadão ou medalha, pede sessão de homenagem, parabéns ou pesar, dá nome a rua ou lugar, ou cria um dia, semana ou mês comemorativo. Vai para <b>Homenagens</b>.</li>
+<li><b>É uma lei ou regra?</b> A Câmara registrou como projeto de lei, ou o texto já vem escrito como lei. Vai para <b>Propostas de lei</b>.</li>
+<li><b>Pede explicação?</b> Pede informação, documento, relatório, cumprimento de lei, ou chama alguém para explicar. Vai para <b>Perguntas e cobranças</b>.</li>
+<li><b>Sugere uma lei?</b> É um pedido que traz um projeto de lei pronto ou pede que um seja enviado. Vai para <b>Propostas de lei</b>.</li>
+<li><b>É sobre salário, reunião ou programa?</b> Fala de salário de servidor, reunião aberta ao público, ou pede um programa ou campanha para a cidade. Vai para <b>Outros</b>.</li>
+<li><b>Pede obra ou serviço, ou cita um lugar?</b> Fala de asfalto, luz, limpeza, trânsito, praça ou ônibus, pede para construir posto ou escola, ou cita quadra, rua ou bairro. Vai para <b>Pedidos de melhoria nos bairros</b>.</li>
+<li><b>Pede fiscalização ou vistoria?</b> Vai para <b>Perguntas e cobranças</b>.</li></ol>
+<p>Se todas as respostas forem “não”, vai para <b>Outros</b>.</p>
+<h2 id="rep">Como achamos os pedidos que voltaram</h2>
+<p>O programa procura no texto a rua, a quadra ou o bairro, e o tipo de serviço. Ele diz que um pedido <b>voltou</b> quando:</p>
+<ul class="regra"><li>o serviço é do mesmo tipo, como luz na rua ou conserto do asfalto;</li><li>a rua é a mesma. Nome comum, como “Rua 10” ou “Avenida C”, só conta se o bairro ou a quadra também for igual;</li><li>há pelo menos 30 dias entre o primeiro e o último pedido.</li></ul>
+<p>Rua citada só como limite (“entre a NS-1 e a NS-3”) não conta. Se o texto cita mais de um bairro, o pedido fica fora do cruzamento. Ele continua aparecendo na busca.</p>
+<p>A data é a primeira que aparece para o pedido no sistema da Câmara. Ela cadastrou vários pedidos com atraso, então o pedido pode ser um pouco mais antigo.</p>
+<h2>O que você precisa saber</h2><p>Cada proposta fica em um grupo só, mesmo quando trata de dois assuntos.</p><p>O programa procura palavras, então pode errar. Por isso, toda proposta tem o texto da Câmara e o link oficial. Na dúvida, vale o texto.</p><p>Nenhum grupo é melhor que o outro. A separação só ajuda a encontrar.</p>`;scrollTo(0,0)}
+
+let atual=null;
+function rota(){const h=location.hash.slice(1);if(atual===''&&h=='regra')rolagem=ultimo;if(h=='regra'){atual=h;return regra()}if(/^busca(\/|$)/.test(h)){if(atual==='')rolagem=ultimo;atual='busca';let x='';try{x=decodeURIComponent(h.slice(6))}catch{}return buscar(x)}const v=R.vereadores.find(x=>x.slug==h);if(atual===''&&v)rolagem=ultimo;atual=v?h:'';v?pagina(v):inicio()}
+let ultimo=0;addEventListener('scroll',()=>{if(atual==='')ultimo=scrollY},{passive:true});
+history.scrollRestoration='manual';
+if(R){document.getElementById('quando').innerHTML=`Dados copiados do ${lk('sistema da Câmara de Palmas',N)} em ${R.quando}. As fotos são da Câmara. Se um número mudou, vale o da Câmara.`;addEventListener('hashchange',rota);rota()}
+else app.innerHTML='<h1>Vereadores de Palmas</h1><p>Não foi possível carregar os dados.</p>';
+}</script></body></html>

@@ -1,0 +1,61 @@
+"""Prova que o robô barra coletas ruins. Usa o site guardado como se fosse a coleta do dia e estraga uma coisa de cada vez."""
+import copy, hashlib, sys
+import robo
+sys.stdout.reconfigure(encoding="utf-8")
+foto = lambda: {str(f): hashlib.sha256(f.read_bytes()).hexdigest() for f in robo.SITE.rglob("*") if f.is_file()}
+
+def coleta_falsa():
+    """Refaz uma coleta no formato da Câmara a partir do site guardado."""
+    r, p, busca = robo.ler(robo.SITE); m = {}
+    dia = {x[0]: x[4] for x in busca["ped"]}
+    cargo = {v: k for k, v in robo.montar.FUNCAO.items()}
+    for v in r["vereadores"]:
+        for x in p[v["id"]]:
+            y = m.setdefault(x[0], dict(id=x[0], slug=x[1], numero=x[2].split(" ")[-1].split("/")[0], nome_materia=x[2], tipo=dict(id=x[3], descricao=r["tipos"][str(x[3])]),
+                situacao={"Aprovada": "aprovado", "Aprovada na primeira votação": "1º turno"}.get(x[4], "x"), ementa=x[6], ano=x[7], data_publicacao=dia.get(x[0]) or f"{x[7]}-03-01", midias=[], vereadores=[]))
+            y["vereadores"].append(dict(vereador_id=v["id"], vereador=dict(id=v["id"])))
+    vers = [dict(id=v["id"], nome=v["completo"], nome_exibicao=v["raw"], slug=v["slug"], funcao_gestao=[dict(funcao_id=cargo[v["funcao"]])]) for v in r["vereadores"] if v.get("oficial")]
+    return dict(quando=r["quando"], mats=list(m.values()), vers=vers, votacoes=r["votacoes"])
+
+base, antes, ruim = coleta_falsa(), foto(), 0
+def caso(nome, mexer, espera_barrar=True):
+    global ruim
+    b = copy.deepcopy(base); mexer(b)
+    motivo = simular(b)     # qualquer outro erro derruba o teste, para não contar como trava que funcionou
+    ok = (motivo is not None) == espera_barrar and foto() == antes; ruim += not ok
+    print(("OK   " if ok else "ERRO ") + nome + " -> " + (f"barrado: {motivo[:150]}" if motivo else "aceito"))
+
+def simular(b):
+    try: robo.rodar(b, gravar=False)
+    except robo.Barrado as e: return str(e)
+
+def pagina(resp):
+    """Simula a resposta da Câmara para a função que baixa as páginas."""
+    velho, robo.baixar = robo.baixar, resp
+    try: robo.lista("materias?ano=2026", 100, 0); return None
+    except robo.Barrado as e: return str(e)
+    finally: robo.baixar = velho
+
+def corta(b): b["mats"] = b["mats"][:len(b["mats"]) // 2]
+def some(b):
+    i = b["vers"][0]["id"]; b["mats"] = [m for m in b["mats"] if not any(q["vereador_id"] == i for q in m["vereadores"])]
+def sem_texto(b):
+    for m in b["mats"][:500]: m["ementa"] = ""
+def outro_texto(b):
+    for m in b["mats"][:500]: m["ementa"] = "texto trocado"
+def repete(b): b["mats"] += b["mats"][:100]
+def incha(b): b["mats"] += [dict(m, id=10**7 + i) for i, m in enumerate(b["mats"][:2000])]
+def campo(b): del b["mats"][5]["vereadores"]
+def ano(b): b["mats"][0]["ano"] = 2019
+def vers(b): b["vers"] = b["vers"][:15]
+def cargo(b):
+    for v in b["vers"]: v["funcao_gestao"] = []
+def nada(b): b["mats"] = []
+for n, f in (("metade das propostas", corta), ("nenhuma proposta", nada), ("um vereador sem propostas", some), ("500 propostas sem texto", sem_texto), ("500 textos trocados", outro_texto),
+             ("propostas repetidas", repete), ("2.000 propostas novas de uma vez", incha), ("campo faltando", campo), ("ano errado", ano), ("lista de vereadores cortada", vers), ("cargos vazios", cargo)): caso(n, f)
+pg = lambda n, t, p=1, l=1: dict(data=[dict(id=i) for i in range(n)], total=t, last_page=l, current_page=p)
+for n, resp in (("a Câmara diz 100 e manda 60", lambda c: pg(60, 100)), ("página de erro no lugar do dado", lambda c: {"message": "Server Error"}), ("página errada", lambda c: pg(10, 10, p=7))):
+    m = pagina(resp); ruim += m is None; print(("OK   " if m else "ERRO ") + n + " -> " + (f"barrado: {m}" if m else "aceito"))
+m = simular(copy.deepcopy(base)); ruim += m is not None or foto() != antes
+print(("ERRO " if m else "OK   ") + "coleta normal -> " + (f"barrado: {m}" if m else "aceita"))
+sys.exit(1 if ruim else 0)
