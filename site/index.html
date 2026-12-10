@@ -61,7 +61,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);bor
 .meter{background:var(--ink);color:#fff;border-radius:14px;padding:18px;margin:18px 0 8px}
 .meter p{margin:0;font-size:16px;line-height:1.4;color:#d5dae1}.meter .ml{color:var(--sun);font-weight:700}
 .meter .mv{display:block;font-size:clamp(26px,8.6vw,58px);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;margin:4px 0 6px;color:#fff}
-.meter a{color:#fff}.meter a.n{padding:0;display:inline;white-space:nowrap}
+.meter a{color:#fff}.meter p b{color:#fff;white-space:nowrap}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-bottom:48px}
 @media(min-width:760px){.list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:44px}.big h1{font-size:40px}}
 </style></head><body>
@@ -125,7 +125,7 @@ function inicio(){document.title='Vereadores de Palmas';
 app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
 <p>Veja as propostas de cada um em ${R.anos.join(' e ')}. Toque em um <b>nome</b> para saber mais. Toque em um <b>número</b> para conferir no sistema da Câmara.</p>
 <div class="meter"><p class="ml">Salário pago aos vereadores desde a posse</p><b class="mv" id="tick" aria-hidden="true"></b>
-<p>Subindo agora, por estimativa. Até ${ateMes()}, a Câmara pagou ${num(reais(R.salario.total),FOLHA)}. Depois disso, somamos ${R.salario.vagas} salários de ${num(reais(R.salario.mensal),FOLHA)} por mês.</p>
+<p>Subindo agora, por estimativa. Até ${ateMes()}, a Câmara pagou <b>${reais(R.salario.total)}</b>. Depois disso, somamos ${R.salario.vagas} salários de <b>${reais(R.salario.mensal)}</b> por mês.</p>
 <p style="margin-top:8px"><a href="#contador">Como fazemos a conta</a></p></div>
 <form id="fb"><label for="lg">O que já pediram para a sua rua ou bairro?</label><div class="go"><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off"><button>Buscar</button></div></form>
 <p style="margin-top:10px"><a href="#busca">Ver pedidos que voltaram para a mesma rua</a></p>
