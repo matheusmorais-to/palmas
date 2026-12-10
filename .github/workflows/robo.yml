@@ -2,6 +2,9 @@ name: Robô do site
 on:
   schedule:
     - cron: "17 6 * * *"   # 3h17 da madrugada em Palmas
+  push:                    # também roda quando alguém muda o próprio robô
+    branches: [main]
+    paths: ["*.py", ".github/workflows/robo.yml", "site/index.html"]
   workflow_dispatch:
     inputs:
       aceitar_mudanca:
