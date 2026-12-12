@@ -1,4 +1,6 @@
 DADOS["ze-branquim"]=[
+[39169,"projeto-de-lei-462-2026","Projeto de Lei 462/2026",4,"Em andamento",1,"Concede o Título de Cidadã Palmense à Senhora Maria Neuza dos Santos.",2026,"homenagem","Título ou medalha"],
+[39168,"projeto-de-lei-461-2026","Projeto de Lei 461/2026",4,"Em andamento",1,"Concede o Título de Cidadã Palmense à Senhora Maria da Piedade Tranqueira de Oliveira.",2026,"homenagem","Título ou medalha"],
 [39152,"requerimento-3394-2026","Requerimento 3.394/2026",5,"Apresentada",1,"Requer da Secretaria Municipal de Agricultura e Região Metropolitana a Manutenção da Estrada Vicinal Sentido Serra do Lajeado - Fazenda Consolação, à Direita do Km 18, da TO-010, em Palmas-TO",2026,"bairro",""],
 [39033,"requerimento-3311-2026","Requerimento 3.311/2026",5,"Apresentada",1,"Requer da Secretaria Municipal de Infraestrutura e Habitação, Vistoria Técnica na Rede de Distribuição de Energia Elétrica na Quadra 605 Sul.",2026,"bairro",""],
 [39030,"requerimento-3310-2026","Requerimento 3.310/2026",5,"Apresentada",1,"Requer da Secretaria Municipal de Zeladoria Urbana a Revitalização de Quatro Pequenas Praças da Quadra 605 Sul.",2026,"bairro",""],

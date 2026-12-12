@@ -1,4 +1,5 @@
 DADOS["marilon-barbosa"]=[
+[39165,"projeto-de-lei-458-2026","Projeto de Lei 458/2026",4,"Em andamento",1,"Institui a Festa da Colheita da Jabuticaba de Taquaruçu no Calendário Oficial de Eventos do Município de Palmas.",2026,"homenagem","Data comemorativa"],
 [39143,"requerimento-3385-2026","Requerimento 3.385/2026",5,"Apresentada",1,"Requer à Secretaria Municipal de Saúde Informações e Providências para a Construção da Unidade Básica de Saúde do Jardim Vitória 1 e 2.",2026,"pergunta",""],
 [39126,"requerimento-238-2026","Requerimento 238/2026",5,"Aprovada",1,"Requer à Secretária Municipal de Infraestrutura e Obras Públicas, Duplicação da Avenida LO-29 no Trecho entre as Avenidas Siqueira Campos e NS-05.",2026,"bairro",""],
 [39125,"requerimento-237-2026","Requerimento 237/2026",5,"Aprovada",1,"Requer à Secretária Municipal de Infraestrutura e Obras Públicas, Duplicação da Avenida NS-02 no Trecho entre as Avenidas LO-33 e LO-31.",2026,"bairro",""],

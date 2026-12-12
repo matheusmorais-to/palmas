@@ -1,4 +1,5 @@
 DADOS["karina-cafe"]=[
+[39170,"projeto-de-resolucao-006-2026","Projeto de Resolução 006/2026",12,"Em andamento",1,"Institui a Medalha de Mérito Social “Dona Aureny Siqueira Campos” no Âmbito da Câmara Municipal de Palmas - TO, Estabelece Critérios para Sua Concessão e Dá Outras Providências.",2026,"homenagem","Título ou medalha"],
 [39151,"requerimento-3393-2026","Requerimento 3.393/2026",5,"Apresentada",1,"Requer ao Chefe do Poder Executivo Municipal a Disponibilização de Dois Banheiros Químicos na Praça das Águas, Localizada no Setor Bertaville.",2026,"bairro",""],
 [39150,"requerimento-3392-2026","Requerimento 3.392/2026",5,"Apresentada",1,"Requer ao Chefe do Poder Executivo Municipal a Implantação de Estacionamento na Avenida LO-07, na Quadra 308 Sul, em Frente ao Parque Cesamar.",2026,"bairro",""],
 [39149,"requerimento-3391-2026","Requerimento 3.391/2026",5,"Apresentada",1,"Requer ao Chefe do Poder Executivo Municipal a Realização de Roçagem e Limpeza da Praça e de Seu Entorno, na Quadra 1203 Sul.",2026,"bairro",""],

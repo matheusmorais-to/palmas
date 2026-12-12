@@ -1,4 +1,5 @@
 DADOS["rubens-uchoa"]=[
+[39173,"projeto-de-lei-465-2026","Projeto de Lei 465/2026",4,"Em andamento",1,"Institui a Semana Municipal de Sensibilização sobre as Dificuldades de Aprendizagem Matemática Associadas à Discalculia, a Ser Realizada Anualmente na Segunda Semana do Mês de Agosto, no Município de Palmas – TO.",2026,"homenagem","Data comemorativa"],
 [39127,"requerimento-072-2026","Requerimento 072/2026",5,"Aprovada",1,"Requer, Ouvido o Plenário, em Caráter de Urgência que o Chefe do Poder Executivo Municipal Promova a Manutenção de Parquinho Infantil na Praça da Quadra 08 no Jardim Aureny IV.",2026,"bairro",""],
 [39119,"requerimento-3384-2026","Requerimento 3.384/2026",5,"Apresentada",1,"Requer, Ouvido o Plenário, em Caráter de Urgência que o Chefe do Poder Executivo Municipal Promova a Implantação de Redutor de Velocidade (Lombada).",2026,"bairro",""],
 [39118,"requerimento-3383-2026","Requerimento 3.383/2026",5,"Apresentada",1,"Requer, Ouvido o Plenário, em Caráter de Urgência que o Chefe do Poder Executivo Municipal Promova a Limpeza Urbana e Retirada de Entulhos.",2026,"bairro",""],

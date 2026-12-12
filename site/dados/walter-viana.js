@@ -1,4 +1,6 @@
 DADOS["walter-viana"]=[
+[39167,"projeto-de-lei-460-2026","Projeto de Lei 460/2026",4,"Em andamento",1,"Concede o Título de Cidadão Palmense ao Senhor Sebastião Albuquerque Cordeiro.",2026,"homenagem","Título ou medalha"],
+[39166,"projeto-de-lei-459-2026","Projeto de Lei 459/2026",4,"Em andamento",1,"Concede o Título de Cidadão Palmense ao Senhor José Ribeiro da Silva.",2026,"homenagem","Título ou medalha"],
 [38280,"projeto-de-lei-368-2026","Projeto de Lei 368/2026",4,"Em andamento",1,"Concede o Título de Cidadão Palmense ao Senhor Deugo Cirqueira de França.",2026,"homenagem","Título ou medalha"],
 [37863,"projeto-de-lei-298-2026","Projeto de Lei 298/2026",4,"Em andamento",1,"Dispõe sobre a Proibição da Publicidade e Propaganda de Apostas de Quota Fixa, Casas de Apostas e Plataformas de Apostas Esportivas nos Espaços e Equipamentos Públicos do Município de Palmas, e Dá Outras Providências.",2026,"lei",""],
 [37862,"projeto-de-lei-297-2026","Projeto de Lei 297/2026",4,"Em andamento",1,"Institui a Política Municipal de Atenção à Saúde Mental de Pessoas com Transtornos Associados à Dependência de Jogos de Azar no Município de Palmas, e Dá Outras Providências.",2026,"lei",""],
