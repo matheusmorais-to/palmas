@@ -62,6 +62,13 @@ select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);bor
 .meter p{margin:0;font-size:16px;line-height:1.4;color:#d5dae1}.meter .ml{color:var(--sun);font-weight:700}
 .meter .mv{display:block;font-size:clamp(26px,8.6vw,58px);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;margin:4px 0 6px;color:#fff}
 .meter a{color:#fff}
+.rec{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
+.rec>li{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.rec .tx{font-weight:700;margin:0 0 8px;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.rec .mt{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--soft);font-size:15px}
+.rec .lab{background:#eef2f8;color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:700}
+.rec .ft{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:16px}
+.rec .who{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:4px 0}.rec .who .ph{width:28px;height:28px;font-size:12px}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-bottom:48px}
 @media(min-width:760px){.list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:44px}.big h1{font-size:40px}}
 </style></head><body>
@@ -120,6 +127,18 @@ const ateMes=()=>{const [a,m]=R.salario.ate.split('-');return MES[m-1]+' de '+a}
 let relogio;
 function contar(){clearInterval(relogio);const ver=()=>{const t=document.getElementById('tick');if(!t)return clearInterval(relogio);t.textContent=reais(pago())};
 ver();relogio=setInterval(ver,matchMedia('(prefers-reduced-motion:reduce)').matches?5000:100)}
+// propostas mais recentes: 4 de cada vez, como uma fila
+const MESC='jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
+const dia=d=>{const [a,m,x]=d.split('-');return +x+' '+MESC[m-1]+' '+a};
+let mostrar=4;
+function recentes(){const el=document.getElementById('rc');if(!el)return;
+if(!window.RECENTES){const s=document.createElement('script');s.src='dados/recentes.js';s.onload=recentes;s.onerror=()=>{el.innerHTML='<p>Não foi possível carregar. Confira sua internet e abra de novo.</p>'};return document.head.append(s)}
+const L=RECENTES.lista,tot=RECENTES.total;
+el.innerHTML=`<ul class="rec">${L.slice(0,mostrar).map(x=>`<li><p class="tx">${esc(x[5]||'A Câmara não escreveu o texto desta proposta.')}</p>
+<div class="mt"><span class="lab">${esc(x[6])}</span><span>${dia(x[4])}</span><span aria-hidden="true">·</span><span>${esc(tipo(x[2])[0])} nº ${esc(x[3])}</span></div>
+<div class="ft">${x[7].map(k=>{const v=R.vereadores[k];return `<a class="who" href="#${v.slug}">${foto(v).replace('class="ph"','class="ph" width="28" height="28"')}${esc(v.nome)}</a>`}).join('')}<a class="f" href="${N}/materias/${x[0]}/${esc(x[1])}" ${ext}>Abrir na Câmara</a></div></li>`).join('')}</ul>
+${mostrar<L.length?`<button class="more">Mostrar mais ${Math.min(4,L.length-mostrar)} de ${tot.toLocaleString('pt-BR')}</button>`:`<p class="s" style="margin-top:12px">Para ver as mais antigas, abra a página de um vereador ou busque pelo bairro.</p>`}`;
+const b=el.querySelector('.more');if(b)b.onclick=()=>{const i=mostrar;mostrar+=4;recentes();el.querySelectorAll('.rec>li')[i]?.querySelector('a')?.focus({preventScroll:true})}}
 let busca='',rolagem=0;
 function inicio(){document.title='Vereadores de Palmas';
 app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
@@ -129,6 +148,7 @@ app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
 <p style="margin-top:8px"><a href="#contador">Como fazemos a conta</a></p></div>
 <form id="fb"><label for="lg">O que já pediram para a sua rua ou bairro?</label><div class="go"><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off"><button>Buscar</button></div></form>
 <p style="margin-top:10px"><a href="#busca">Ver pedidos que voltaram para a mesma rua</a></p>
+<h2>As propostas mais recentes da cidade</h2><p class="s">Das mais novas para as mais antigas, de todos os vereadores. A data é a primeira no sistema da Câmara.</p><div id="rc" aria-live="polite"><p>Carregando…</p></div>
 <h2>Vereadores</h2><label for="q">Procure um vereador</label><input id="q" type="search" placeholder="Digite o nome" autocomplete="off" value="${esc(busca)}">
 <p class="s" style="margin:8px 0 0">Nomes em ordem alfabética.</p><div id="l" aria-live="polite"></div>
 <h2>Como cada um votou?</h2><p>A Câmara não publica em dados como cada vereador votou. No sistema dela aparecem só ${num(R.votacoes+pl(R.votacoes,' votação',' votações'),VOT)}, sem dizer o voto de cada um.</p>
@@ -143,7 +163,7 @@ app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
 document.getElementById('fb').onsubmit=e=>{e.preventDefault();location.hash='busca/'+encodeURIComponent(document.getElementById('lg').value.trim())};
 const q=document.getElementById('q'),lista=()=>{const k=sem(busca.trim()),ok=R.vereadores.filter(v=>sem(v.nome+' '+v.completo).includes(k)),a=ok.filter(v=>v.oficial),b=ok.filter(v=>!v.oficial);
 document.getElementById('l').innerHTML=(a.length?`<ul class="list">${a.map(cartao).join('')}</ul>`:'')+(b.length?`<h2>Fora da lista atual da Câmara</h2><p class="s">Têm dados em ${R.anos.join(' ou ')}, mas a Câmara não mostra na lista de vereadores de hoje.</p><ul class="list">${b.map(cartao).join('')}</ul>`:'')||'<p style="margin-top:16px">Nenhum vereador com esse nome.</p>'};
-q.oninput=()=>{busca=q.value;lista()};lista();contar();scrollTo(0,rolagem);
+q.oninput=()=>{busca=q.value;lista()};lista();contar();recentes();scrollTo(0,rolagem);
 document.querySelector('.meter a[href="#contador"]').onclick=e=>{e.preventDefault();const d=document.getElementById('conta');d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}}
 
 function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a>

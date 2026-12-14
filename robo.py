@@ -103,6 +103,10 @@ def conferir_site(pasta, b):
         n = len(p[v["id"]])
         exige(n == sum(sum(t[1:]) for t in v["tipos"]) == sum(v["grupos"]) == real[v["id"]], f"os números de {v['nome']} não fecham")
         for x in ("pres", "extra"): exige(x not in v, "a presença voltou para o site")
+    t = (pasta / "dados" / "recentes.js").read_text(encoding="utf-8"); rec = json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+    ds = [x[4] for x in rec["lista"]]
+    exige(len(ds) >= 50 and ds == sorted(ds, reverse=True) and ds[0] <= HOJE.isoformat(), "as propostas recentes estão fora de ordem")
+    exige(all(x[7] and max(x[7]) < len(r["vereadores"]) for x in rec["lista"]), "uma proposta recente sem autor")
     exige(len(busca["ped"]) > 0 and len(busca["tipos"]) > 0, "a busca ficou vazia")
     tam = len(busca["ped"])
     exige(all(len(x[4]) >= 2 and max(x[4]) < tam for x in busca["rep"]), "a lista de pedidos repetidos está errada")

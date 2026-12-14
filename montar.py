@@ -115,6 +115,20 @@ def datas(mats):
             mostra[m["id"]], estima[m["id"]] = d, min(d, e)
     return mostra, estima
 
+RECENTES = 300     # quantas propostas a página inicial pode mostrar, das mais novas para as mais antigas
+CURTO = {"bairro": "Melhoria no bairro", "pergunta": "Pergunta ou cobrança", "homenagem": "Homenagem", "lei": "Proposta de lei", "outro": "Outro"}
+def recentes(b, idx, mostra, nt):
+    todas = [m for m in b["mats"] if any(q["vereador_id"] in idx for q in m["vereadores"]) and m["id"] in mostra]
+    todas.sort(key=lambda m: (mostra[m["id"]], m["ano"], int(re.sub(r"\D", "", m["numero"]) or 0), m["id"]), reverse=True)
+    linhas = []
+    for m in todas[:RECENTES]:
+        g, sub = grupo(m["tipo"]["id"], m["ementa"])[:2]
+        tipos = lugares.tipos(lugares.norma(m["ementa"])) if g == "bairro" else []
+        rot = lugares.TIPOS[nt[tipos[0]]][1] if tipos else sub if g == "homenagem" and sub else CURTO[g]
+        linhas.append(J([m["id"], m["slug"], m["tipo"]["id"], m["nome_materia"].split(" ")[-1], str(mostra[m["id"]]), titulo(m["ementa"]), rot,
+                         [idx[q["vereador_id"]] for q in m["vereadores"] if q["vereador_id"] in idx]]))
+    gravar("recentes.js", "var RECENTES", '{"total":' + str(len(todas)) + ',"lista":[\n' + ",\n".join(linhas) + "\n]}")
+
 ROMANOS = {"1": "I", "2": "II", "3": "III", "4": "IV"}
 def montar_busca(b, pessoas):
     idx = {x["id"]: i for i, x in enumerate(pessoas)}
@@ -155,4 +169,5 @@ def montar_busca(b, pessoas):
                  str(mostra.get(m["id"], "")), titulo(m["ementa"]), situacao(m["situacao"]), tp[m["id"]]]) for m in ped]
     ant = {k: f"{n} {l}" for k, (n, l) in lugares.ANTIGA.items()}
     gravar("busca.js", "var BUSCA", '{"tipos":' + J([x[1] for x in lugares.TIPOS]) + f',"comLugar":{com},"antiga":' + J(ant) + ',"rep":[\n' + ",\n".join(J(x) for x in rep) + '\n],"ped":[\n' + ",\n".join(linhas) + "\n]}")
+    recentes(b, idx, mostra, nt)
     print(len(ped), "pedidos;", com, "com lugar;", sum(x[0] == 0 for x in rep), "repetidos por rua;", sum(x[0] for x in rep), "por quadra")

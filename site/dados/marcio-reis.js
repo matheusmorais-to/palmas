@@ -1,4 +1,6 @@
 DADOS["marcio-reis"]=[
+[39164,"requerimento-3406-2026","Requerimento 3.406/2026",5,"Apresentada",1,"Requer ao Chefe do Poder Executivo Municipal, por Meio da Secretaria Competente, a Realização de Estudos Técnicos e a Adoção das Medidas Necessárias para Implantação de um Segundo Acesso (Entrada e Saída de Veículos) na Quadra 306 Sul, em Palmas - TO.",2026,"bairro",""],
+[39163,"requerimento-3405-2026","Requerimento 3.405/2026",5,"Apresentada",1,"Solicita à Secretaria Municipal de Infraestrutura e Habitação a Pavimentação Asfáltica do Estacionamento Localizado na Avenida NS-3, em Frente ao Corpo de Bombeiros da Avenida Jk, Onde Se Encontra Estabelecida, Desde o Ano de 2009, a Empresa Auto Escap Jk.",2026,"bairro",""],
 [39066,"requerimento-3345-2026","Requerimento 3.345/2026",5,"Apresentada",1,"Requer ao Poder Executivo Municipal a Disponibilização de uma Ambulância Permanente na Unidade de Saúde do Jardim Taquari, em Palmas – TO.",2026,"bairro",""],
 [39065,"requerimento-3344-2026","Requerimento 3.344/2026",5,"Apresentada",1,"Requer à Secretaria Municipal de Zeladoria Urbana a Implantação de Iluminação Pública na Rua 11, Localizada no Distrito de Buritirana, em Palmas - TO.",2026,"bairro",""],
 [39063,"requerimento-3343-2026","Requerimento 3.343/2026",5,"Apresentada",1,"Requer a Construção de uma Praça Pública na Quadra 1305 Sul.",2026,"bairro",""],
