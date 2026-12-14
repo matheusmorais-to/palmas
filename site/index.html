@@ -1,86 +1,228 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<title>Vereadores de Palmas</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Radar Palmas</title>
 <meta name="claude:search" content="Site para celular com busca por rua ou bairro que mostra, com dados da Câmara Municipal de Palmas, as propostas de cada vereador. A pessoa busca um nome, abre a página dele e toca nos números para conferir na fonte. Fundo branco, letras grandes e linguagem simples.">
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='15' fill='%2316181d'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.6'/><circle cx='16' cy='16' r='5' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.6'/><path d='M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z' fill='%23ffd23f' fill-opacity='.85'/><circle cx='16' cy='16' r='2.4' fill='%23ffd23f'/></svg>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600;700&display=swap">
 <style>
 /* VOICE serviço público, calmo e direto
-   IDEA ir do nome ao texto oficial em poucos toques
-   PICTURE a lista de pessoas com foto e a lista de propostas
-   COLOUR branco, tinta preta, azul só no que é link
-   TYPE Atkinson Hyperlegible, feita para leitura fácil
-   LAYOUT uma coluna; no computador a lista abre em duas */
-:root{color-scheme:light;--ink:#16181d;--soft:#545b66;--line:#d9dde3;--link:#0b4fb3;--sun:#ffd23f}
+   IDEA um painel da Câmara que se confere em poucos toques
+   PICTURE contador, números grandes, crachás dos vereadores
+   COLOUR branco; uma cor por grupo de proposta
+   TYPE Bricolage Grotesque nos números, Public Sans no texto
+   LAYOUT uma coluna no celular; grades no computador */
+:root{--paper:#fff;--ink:#0f1720;--mute:#5b6875;--hair:#e6eaee;--soft:#f5f7f9;
+--b:#1d5fe0;--b-t:#eaf1ff;--c:#d9580b;--c-t:#fff1e6;--h:#cf2573;--h-t:#ffeaf3;--l:#0a8a5f;--l-t:#e4f7ef;--o:#5b6875;--o-t:#eef1f4;
+--red:#e5252a;--ok:#0a8a5f;--bad:#d23a2e;--shadow:0 1px 2px rgba(15,23,32,.05),0 8px 24px -12px rgba(15,23,32,.14);
+--display:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
-.top{border-bottom:1px solid var(--line);padding:12px 16px;text-align:center}
-.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:24px;letter-spacing:-.01em;padding:4px 0}.logo svg{flex:none}
-main,footer{max-width:980px;margin:auto;padding:20px 16px}
-h1{font-size:34px;line-height:1.1;margin:8px 0 12px;text-wrap:balance}
-h2{font-size:24px;line-height:1.2;margin:44px 0 8px}
-p{margin:0 0 12px;max-width:62ch}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
-.s{color:var(--soft);font-size:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:clip}
+a{color:var(--b);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--b);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums}.mute{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.k-b{--k:var(--b);--kt:var(--b-t)}.k-c{--k:var(--c);--kt:var(--c-t)}.k-h{--k:var(--h);--kt:var(--h-t)}.k-l{--k:var(--l);--kt:var(--l-t)}.k-o{--k:var(--o);--kt:var(--o-t)}
+/* barra com a logo nas páginas internas */
+.bar{border-bottom:1px solid var(--hair);padding:10px 0;text-align:center}
+.home .bar{display:none}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;padding:4px 0}.logo svg{flex:none}
+/* topo da página inicial */
+.top{padding:26px 0 6px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;background:var(--soft);border-radius:999px;padding:6px 12px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(229,37,42,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,37,42,0)}100%{box-shadow:0 0 0 0 rgba(229,37,42,0)}}
+.brand{display:flex;align-items:center;gap:14px;margin:18px 0 14px;font-family:var(--display);font-weight:800;font-size:clamp(44px,13vw,84px);line-height:.95;letter-spacing:-.04em}
+.brand svg{width:clamp(48px,13vw,84px);height:auto;flex:none}
+.lede{font-size:clamp(18px,2.4vw,21px);max-width:36ch;margin:0 0 18px;text-wrap:balance}
+.meter{background:var(--ink);color:#fff;border-radius:22px;padding:18px 20px 16px;margin:0 0 10px;max-width:720px}
+.meter .ml{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffb3b3}
+.meter .mv{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,10vw,68px);line-height:1.05;letter-spacing:-.03em;margin:4px 0 6px;white-space:nowrap}
+.meter .ms{display:block;font-size:12.5px;color:#b9c3cc;line-height:1.35}
+.meter a{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:720px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--soft);border-radius:14px;padding:12px 12px 10px}
+.stat b{font-family:var(--display);font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1;display:block;letter-spacing:-.02em}
+.stat b.k{color:var(--k)}
+.stat span{font-size:12.5px;color:var(--mute);line-height:1.25;display:block;margin-top:4px}
+.upd{font-size:13px;color:var(--mute);margin:14px 0 0}
+/* seções */
+section{padding:40px 0 8px}
+.eye{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,42px);line-height:1.02;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px;max-width:58ch;font-size:15.5px}
+.search{position:relative;display:block}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input{font:inherit;font-size:17px;width:100%;border:2px solid var(--ink);border-radius:16px;padding:16px 16px 16px 48px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.search input::placeholder{color:#8b97a3}
+.chips{display:flex;gap:8px;margin:12px -18px 0;padding:2px 18px 6px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips li{flex:none}
+.chip{white-space:nowrap;border:1px solid var(--hair);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip small{font-weight:400;opacity:.7;margin-left:4px}
+.panel{border:1px solid var(--hair);border-radius:22px;padding:20px;margin-top:16px;box-shadow:var(--shadow);background:var(--paper)}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(52px,13vw,76px);line-height:.9;letter-spacing:-.03em;color:var(--b)}
+.ph p{margin:0;font-size:16px;max-width:26ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 30px;margin-top:20px}
+.two h3,.h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.rank{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.rank .nm{font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none}.rank .nm:hover{text-decoration:underline}
+.rank .br{grid-column:2/4;height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:-4px}
+.rank .br i{display:block;height:100%;background:var(--b);border-radius:3px}
+.rank b{font-family:var(--display);font-weight:800;font-size:18px}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:0 0 auto;object-fit:cover;background:var(--soft);color:var(--mute)}
+.themes{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
+.themes li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.themes .ti{width:30px;height:30px;border-radius:9px;background:var(--b-t);color:var(--b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.themes .ti.r{background:#fdeaea;color:var(--red)}
+.themes b{font-weight:700}
+.lnk{background:none;border:0;padding:0;color:var(--b);font-weight:600;font-size:14.5px;text-align:left}.lnk:hover{text-decoration:underline}
+.lnk small{color:var(--mute);font-weight:400}
+.items{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.it{display:grid;grid-template-columns:42px 1fr;gap:12px;border:1px solid var(--hair);border-radius:16px;padding:14px;background:var(--paper)}
+.it .ic{width:42px;height:42px;border-radius:12px;background:var(--kt);color:var(--k);display:flex;align-items:center;justify-content:center}
+.it .tx{margin:0;font-size:15.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.it .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.lab{background:var(--kt);color:var(--k);border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
+.stt{border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px;background:var(--o-t);color:var(--o)}
+.stt.ok{background:var(--l-t);color:var(--ok)}.stt.no{background:#fdecea;color:var(--bad)}
+.it .ft{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px}
+.who{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.who a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;padding:2px 0}.who a:hover .n{text-decoration:underline}
+.who .av{width:22px;height:22px;font-size:9.5px}
+.who .n{font-weight:600}
+.ext{font-weight:600;text-decoration:none;white-space:nowrap}.ext:hover{text-decoration:underline}
+.more{margin-top:14px;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;width:100%;font-size:15px}
+.more:hover{background:#26323e}
+.fim{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+/* pedidos que voltam */
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.reps>.more{grid-column:1/-1;margin-top:2px}
+.rp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;border:1px solid var(--hair);background:var(--paper);border-radius:20px;padding:16px;box-shadow:var(--shadow);align-items:center}
+.rp:hover{border-color:var(--ink)}
+.rp .rn{grid-row:1/3;font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;letter-spacing:-.03em;color:var(--red);text-align:center;min-width:64px}
+.rp .rn small{display:block;font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.rp .rr{font-weight:700;font-size:16.5px;line-height:1.2}
+.rp .rb{font-size:13.5px;color:var(--mute)}
+.rp .rm{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mute);margin-top:8px}
+.rp .rm .lab{background:var(--b-t);color:var(--b)}
+.rp .go{grid-column:1/-1;color:var(--red);font-weight:700;font-size:14px;margin-top:6px}
+.aviso{font-size:14px;margin:16px 0 0;max-width:70ch}
+/* grupos */
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:3px;margin:0 0 16px}
+.split i{display:block;background:var(--k);min-width:5px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cat{display:grid;grid-template-columns:48px 1fr;gap:6px 14px;text-align:left;background:var(--kt);border:0;border-radius:20px;padding:18px;align-content:start;transition:transform .15s}
+.cat:hover{transform:translateY(-2px)}
+.cat .ci{width:48px;height:48px;border-radius:14px;background:var(--paper);color:var(--k);display:flex;align-items:center;justify-content:center;grid-row:1/3}
+.cat .cv{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;letter-spacing:-.02em;color:var(--k)}
+.cat .cn{font-weight:700;font-size:16px;line-height:1.2}
+.cat .cd{grid-column:1/-1;font-size:14px;opacity:.78;margin-top:6px}
+.cat .go{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--k);margin-top:4px}
+/* crachás */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 10px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mute);font-weight:600}
+.field input,.field select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:12px 14px;width:100%}
+.field input:focus,.field select:focus{background:var(--paper);border-color:var(--ink)}
+#vconta{font-size:13.5px;color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+@media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
+.badge{border:1px solid var(--hair);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper);box-shadow:var(--shadow)}
+.bh{background:var(--tint);padding:12px 18px 16px}
+.slot{width:56px;height:10px;background:var(--paper);border-radius:999px;margin:0 auto 14px;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.idr{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center}
+.pho{width:84px;height:84px;border-radius:50%;background:var(--paper);color:var(--deep);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:28px;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--deep);object-fit:cover}
+.idr h3{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.idr h3 a{color:inherit;text-decoration:none}.idr h3 a:hover{text-decoration:underline}
+.civil{font-size:12.5px;opacity:.7;margin:4px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;font-size:12px}
+.bb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:16px;flex:1}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.mini b{font-family:var(--display);font-weight:800;font-size:19px;display:block;line-height:1.1}
+.mini span{font-size:12.5px;color:var(--mute)}
+.bar5{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin:0 0 6px}
+.bar5 i{display:block;background:var(--k);min-width:3px}
+.pick{display:grid;grid-template-columns:10px 1fr auto 14px;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 6px;font-size:15px}
+.pick i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.pick b{font-weight:700}.pick .ar{color:var(--k);font-weight:700}
+.pick:hover{background:var(--kt)}
+.pick[disabled]{cursor:default;color:var(--mute);background:none}.pick[disabled] .ar{visibility:hidden}
+.foot{font-size:14px;margin:auto 0 0;border-top:1px solid var(--hair);padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot a{font-weight:600;text-decoration:none}.foot a:hover{text-decoration:underline}
+/* janela que abre por cima */
+.veil{position:fixed;inset:0;background:rgba(15,23,32,.45);z-index:9;display:none}.veil.on{display:block}
+.sheet{position:fixed;z-index:10;background:var(--paper);display:none;flex-direction:column;inset:0}.sheet.on{display:flex}
+@media(min-width:820px){.sheet{inset:4vh auto 4vh 50%;width:760px;transform:translateX(-50%);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}}
+.sh-top{background:var(--kt);padding:18px 18px 14px;display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center}
+.sh-ic{width:46px;height:46px;border-radius:14px;background:var(--paper);color:var(--k);display:flex;align-items:center;justify-content:center}
+.sh-top h2{font-size:23px;margin:0;line-height:1.05}
+.sh-top p{margin:3px 0 0;font-size:13.5px;opacity:.75}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:var(--paper);display:flex;align-items:center;justify-content:center}
+.sh-f{padding:10px 18px 2px;border-bottom:1px solid var(--hair)}.sh-f .chips{margin-top:0}
+.sh-body{overflow:auto;padding:16px 18px 40px;flex:1;background:var(--soft)}
+.sh-body .note{background:var(--paper);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 12px}
+/* de onde vêm os números */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.how div{background:var(--soft);border-radius:16px;padding:16px}
+.how h3{font-size:15px;margin:0 0 4px}
+.how p{font-size:14.5px;color:var(--mute);margin:0 0 6px}.how p:last-child{margin:0}
+.how div:target{outline:2.5px solid var(--b)}
+footer{padding:26px 0 50px;color:var(--mute);font-size:13.5px;margin-top:36px;border-top:1px solid var(--hair)}
+footer p{margin:0 0 6px;max-width:70ch}
+/* páginas internas: vereador e regra */
+.in h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,44px);line-height:1.02;letter-spacing:-.025em;margin:8px 0 12px;text-wrap:balance}
+.in h2{font-size:clamp(24px,5vw,30px);margin:40px 0 8px}
+.in p{margin:0 0 12px;max-width:62ch}
+.in{padding:8px 0 0}
+.s{color:var(--mute);font-size:15px}
 a.n{font-weight:700;display:inline-block;padding:4px 0}
 a.n::after,.f::after{content:"\00a0↗";font-weight:400;font-size:.8em}
-label{display:block;font-weight:700;margin:20px 0 6px}
-input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:inherit}
-.list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px}
-.list>li{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px}
-.ph{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#eceff3;display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--soft)}
-.list a.n{white-space:nowrap;padding:3px 0}.list li div div{line-height:1.45}
-.nm{font-size:21px;font-weight:700;line-height:1.2;display:inline-block;padding:4px 0}
-.big{display:flex;gap:16px;align-items:center;margin:16px 0 4px}
-.big .ph{width:88px;height:88px;flex:none}.big h1{margin:0;font-size:30px}
-.back{display:inline-block;padding:10px 0}
+.in label{display:block;font-weight:700;margin:20px 0 6px}
+.in input,.in select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:inherit}
+.ph2{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--mute)}
+.vt{display:flex;gap:16px;align-items:center;margin:16px 0 4px}
+.vt .ph2{width:88px;height:88px;flex:none}.vt h1{margin:0}
+.back{display:inline-block;padding:10px 0;font-weight:600}
 table{border-collapse:collapse;width:100%;margin:8px 0}
-th,td{border-top:1px solid var(--line);padding:12px 0;text-align:left;vertical-align:top;font-weight:400}
+th,td{border-top:1px solid var(--hair);padding:12px 0;text-align:left;vertical-align:top;font-weight:400}
 thead th{border:0;font-weight:700;padding:4px 0}
 .q{text-align:right;width:76px;white-space:nowrap}
-th b{display:block}th span{display:block;color:var(--soft);font-size:16px;line-height:1.4;padding-right:8px}
-details{margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+th b{display:block}th span{display:block;color:var(--mute);font-size:15px;line-height:1.4;padding-right:8px}
+details{margin:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 summary{padding:13px 0;cursor:pointer;font-weight:700}
 .rows{list-style:none;padding:0;margin:0}
-.rows a{display:block;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
-.rows a u{color:var(--link);font-weight:700;display:block}
-.rows a small{display:block;color:var(--soft);font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rows a{display:block;padding:13px 0;border-top:1px solid var(--hair);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.rows a u{color:var(--b);font-weight:700;display:block}
+.rows a small{display:block;color:var(--mute);font-size:15px}
+.in .chips{flex-wrap:wrap;margin:14px 0;padding:0;overflow:visible}
+.in .chips button{border:1px solid var(--hair);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.in .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .g summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:2px 12px;align-items:baseline;list-style:none;padding:16px 0}
 .g summary::-webkit-details-marker{display:none}.g summary::after{content:"+";grid-area:1/3;font-size:24px;line-height:1;text-align:right}.g[open] summary::after{content:"–"}
-.g summary b{font-size:21px;line-height:1.25}.g summary em{font-style:normal;font-size:21px}.g summary span{grid-column:1/-1;font-weight:400;color:var(--soft);font-size:16px;line-height:1.4}
-.g{margin:0;border-bottom:0}.g:last-child{border-bottom:1px solid var(--line)}
-.rows .by a{display:inline;border:0;padding:0;color:var(--link);text-decoration:underline}.rows .by{display:block;padding:0 0 13px;font-size:16px}.rows.b a.it{padding-bottom:4px}
-select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:inherit}
-.go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.go button{background:var(--ink);color:#fff;font-weight:700;padding:8px 18px}
+.g summary b{font-size:19px;line-height:1.25}.g summary em{font-style:normal;font-family:var(--display);font-weight:800;font-size:22px}.g summary span{grid-column:1/-1;font-weight:400;color:var(--mute);font-size:15px;line-height:1.4}
+.g{margin:0;border-bottom:0}.g:last-child{border-bottom:1px solid var(--hair)}
 .regra{padding-left:26px;max-width:62ch}.regra li{margin-bottom:14px}
-.more{width:100%;margin-top:8px;font-weight:700}
-.note{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin:14px 0}.note p:last-child{margin:0}
-.meter{background:var(--ink);color:#fff;border-radius:14px;padding:18px;margin:18px 0 8px}
-.meter p{margin:0;font-size:16px;line-height:1.4;color:#d5dae1}.meter .ml{color:var(--sun);font-weight:700}
-.meter .mv{display:block;font-size:clamp(26px,8.6vw,58px);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;margin:4px 0 6px;color:#fff}
-.meter a{color:#fff}
-.rec{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
-.rec>li{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.rec .tx{font-weight:700;margin:0 0 8px;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
-.rec .mt{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--soft);font-size:15px}
-.rec .lab{background:#eef2f8;color:var(--ink);border-radius:6px;padding:2px 8px;font-weight:700}
-.rec .ft{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:16px}
-.rec .who{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:4px 0}.rec .who .ph{width:28px;height:28px;font-size:12px}
-footer{border-top:1px solid var(--line);margin-top:48px;padding-bottom:48px}
-@media(min-width:760px){.list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:44px}.big h1{font-size:40px}}
-</style></head><body>
-<header class="top"><a class="logo" href="#inicio" aria-label="Radar Palmas, página inicial"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16181d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z" fill="#ffd23f" fill-opacity=".85"/><circle cx="16" cy="16" r="2.4" fill="#ffd23f"/></svg><span>Radar Palmas</span></a></header>
-<main id="app"><h1>O que faz cada vereador de Palmas</h1><p>Carregando…</p></main>
-<footer class="s"><p>Site independente. Não é da Câmara nem da Prefeitura.</p><p id="quando"></p></footer>
-<script>var DADOS={};</script><script src="dados/resumo.js"></script>
+@media(prefers-reduced-motion:reduce){.cat{transition:none}.live i{animation:none}}
+</style></head><body class="home">
+<div class="wrap">
+<header class="bar" id="bar"><a class="logo" href="#inicio" aria-label="Radar Palmas, página inicial"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16181d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z" fill="#ffd23f" fill-opacity=".85"/><circle cx="16" cy="16" r="2.4" fill="#ffd23f"/></svg><span>Radar Palmas</span></a></header>
+<main id="app"><p style="padding:30px 0">Carregando…</p></main>
+<footer><p>Radar Palmas é um projeto independente, sem vínculo com a Câmara, com a Prefeitura ou com partido.</p><p id="quando"></p></footer>
+</div>
+<div class="veil" id="veil"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"></div>
+<script>var DADOS={};</script><script src="dados/resumo.js"></script><script src="dados/recentes.js"></script>
 <script>{
-const R=window.RESUMO,app=document.getElementById('app'),N='https://palmas.nexlegis.com.br';
+const R=window.RESUMO,RC=window.RECENTES,app=document.getElementById('app'),N='https://palmas.nexlegis.com.br';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const ext='target="_blank" rel="noopener"';
 const num=(t,u)=>`<a class="n" href="${esc(u)}" ${ext}>${esc(t)}</a>`;
@@ -89,9 +231,14 @@ const mat=(v,a,t)=>`${N}/materias?vereador=${v}&ano=${a}`+(t?`&tipo=${t}`:'');
 const VOT=N+'/votacoes';
 const dt=d=>d.split('-').reverse().join('/');
 const FOLHA='https://acessoainformacao.palmas.to.leg.br/cidadao/transparencia/sgservidores';
-const reais=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ /g,'\u00a0');
+const reais=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/ /g,' ');
+const fmt=n=>n.toLocaleString('pt-BR');
 const MES='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
-const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const MESC='jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
+const dia=d=>{const [a,m,x]=d.split('-');return +x+' '+MESC[m-1]+' '+a};
+const mesAno=d=>{const [a,m]=d.split('-');return MESC[m-1]+' '+a};
+const sem=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const pl=(n,a,b)=>n==1?a:b;
 // tipo: [um, vários, explicação]
 const T={5:['Pedido','Pedidos','Pede um serviço, uma obra ou uma informação. Exemplo: trocar uma lâmpada da rua.','requerimento'],
 4:['Proposta de lei','Propostas de lei','Ideia de lei nova ou de mudança em uma lei.','projeto de lei'],
@@ -109,19 +256,30 @@ const T={5:['Pedido','Pedidos','Pede um serviço, uma obra ou uma informação. 
 188:['Ato da presidência','Atos da presidência','Decisão de quem preside a Câmara.','ato da presidência'],
 332:['Pedido','Pedidos com cadastro incompleto','A Câmara registrou com o nome cortado.','reque']};
 const tipo=t=>T[t]||[R.tipos[t],R.tipos[t],'','' ];
-const G=[['bairro','Pedidos de melhoria nos bairros','Asfalto, luz, limpeza, trânsito, praça, ônibus, guarda, posto de saúde, escola e outros pedidos para um lugar da cidade.'],
-['pergunta','Perguntas e cobranças','Pede explicação, informação, documento ou fiscalização.'],
-['homenagem','Homenagens','Título de cidadão, sessão de homenagem, nome de rua ou lugar, data comemorativa.'],
-['lei','Propostas de lei','Cria ou muda uma lei ou uma regra.'],
-['outro','Outros','O que não entra nos grupos acima. Exemplos: criar um programa, reunião aberta ao público, salário de servidor.']];
-const F={'Titular':'A Câmara lista como titular da vaga','Suplente em exercício':'A Câmara lista como suplente em exercício: ocupa a vaga de outra pessoa por um tempo','Suplente':'A Câmara lista como suplente: pode substituir quem sai da vaga','Licenciado':'A Câmara lista como licenciado: está fora da vaga por um tempo'};
-const ini=n=>n.split(' ').filter(w=>/^[A-ZÀ-Ú]/.test(w)&&!/\./.test(w)).slice(0,2).map(w=>w[0]).join('');
-const foto=v=>v.foto?`<img class="ph" src="fotos/${v.id}.jpg" alt="" loading="lazy">`:`<span class="ph" aria-hidden="true">${esc(ini(v.nome))}</span>`;
-const soma=(v,i)=>v.tipos.reduce((s,x)=>s+x[i+1],0);
-const pl=(n,a,b)=>n==1?a:b;
 
-function cartao(v){return `<li>${foto(v)}<div><a class="nm" href="#${v.slug}">${esc(v.nome)}</a><div class="s">${esc(v.funcao||'Fora da lista atual da Câmara')}</div>
-${R.anos.map((a,i)=>`<div>Propostas em ${a}: ${num(soma(v,i),mat(v.id,a))}</div>`).join('')}</div></li>`}
+const G=[['bairro','Pedidos de melhoria nos bairros','Asfalto, luz, limpeza, trânsito, praça, ônibus, posto de saúde e escola. É um pedido: a Prefeitura decide se faz.','Melhoria no bairro'],
+['pergunta','Perguntas e cobranças','Pedidos de explicação, informação, documento ou fiscalização.','Pergunta ou cobrança'],
+['homenagem','Homenagens','Título de cidadão, sessão de homenagem, nome de rua ou lugar e datas comemorativas.','Homenagem'],
+['lei','Propostas de lei','Projetos que criam ou mudam uma lei ou uma regra da cidade.','Proposta de lei'],
+['outro','Outros','Programas e campanhas, reuniões abertas ao público, salário de servidor e o que não entra nos outros grupos.','Outro']];
+const K={bairro:'b',pergunta:'c',homenagem:'h',lei:'l',outro:'o'};
+const F={'Titular':'A Câmara lista como titular da vaga','Suplente em exercício':'A Câmara lista como suplente em exercício: ocupa a vaga de outra pessoa por um tempo','Suplente':'A Câmara lista como suplente: pode substituir quem sai da vaga','Licenciado':'A Câmara lista como licenciado: está fora da vaga por um tempo'};
+const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={b:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+c:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.9.7c0 1.7-2.5 2.2-2.5 3.8"/><path d="M12 17.2h.01"/>',
+h:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+l:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+o:'<circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/>',
+lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',volta:'<path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/>'};
+const LOGO=s=>`<svg viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16181d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z" fill="#ffd23f" fill-opacity=".85"/><circle cx="16" cy="16" r="2.4" fill="#ffd23f"/></svg>`;
+const ini=n=>n.split(' ').filter(w=>/^[A-ZÀ-Ú]/.test(w)&&!/\./.test(w)).slice(0,2).map(w=>w[0]).join('');
+const av=v=>v.foto?`<img class="av" src="fotos/${v.id}.jpg" alt="" loading="lazy">`:`<span class="av" aria-hidden="true">${esc(ini(v.nome))}</span>`;
+const foto=v=>v.foto?`<img class="ph2" src="fotos/${v.id}.jpg" alt="" loading="lazy">`:`<span class="ph2" aria-hidden="true">${esc(ini(v.nome))}</span>`;
+const soma=(v,i)=>v.tipos.reduce((s,x)=>s+x[i+1],0);
+const total=v=>R.anos.reduce((s,a,i)=>s+soma(v,i),0);
+const exerce=v=>v.funcao=='Titular'||v.funcao=='Suplente em exercício';
+const pegar={};const js=src=>pegar[src]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete pegar[src];s.remove();no()};document.head.append(s)});
+const falhou='<p>Não foi possível carregar. Confira sua internet e tente de novo.</p>';
 
 // salários: total da folha até o último mês publicado + estimativa de 23 salários por mês, proporcional ao tempo
 const pago=()=>{const s=R.salario,[a,m]=s.ate.split('-').map(Number),ini=i=>Date.UTC(a,m+i,1,3),agora=Date.now();let i=0;
@@ -131,54 +289,156 @@ const ateMes=()=>{const [a,m]=R.salario.ate.split('-');return MES[m-1]+' de '+a}
 let relogio;
 function contar(){clearInterval(relogio);const ver=()=>{const t=document.getElementById('tick');if(!t)return clearInterval(relogio);t.textContent=reais(pago())};
 ver();relogio=setInterval(ver,matchMedia('(prefers-reduced-motion:reduce)').matches?5000:100)}
-// propostas mais recentes: 4 de cada vez, como uma fila
-const MESC='jan fev mar abr mai jun jul ago set out nov dez'.split(' ');
-const dia=d=>{const [a,m,x]=d.split('-');return +x+' '+MESC[m-1]+' '+a};
-let mostrar=4;
-function recentes(){const el=document.getElementById('rc');if(!el)return;
-if(!window.RECENTES){const s=document.createElement('script');s.src='dados/recentes.js';s.onload=recentes;s.onerror=()=>{el.innerHTML='<p>Não foi possível carregar. Confira sua internet e abra de novo.</p>'};return document.head.append(s)}
-const L=RECENTES.lista,tot=RECENTES.total;
-el.innerHTML=`<ul class="rec">${L.slice(0,mostrar).map(x=>`<li><p class="tx">${esc(x[5]||'A Câmara não escreveu o texto desta proposta.')}</p>
-<div class="mt"><span class="lab">${esc(x[6])}</span><span>${dia(x[4])}</span><span aria-hidden="true">·</span><span>${esc(tipo(x[2])[0])} nº ${esc(x[3])}</span></div>
-<div class="ft">${x[7].map(k=>{const v=R.vereadores[k];return `<a class="who" href="#${v.slug}">${foto(v).replace('class="ph"','class="ph" width="28" height="28"')}${esc(v.nome)}</a>`}).join('')}<a class="f" href="${N}/materias/${x[0]}/${esc(x[1])}" ${ext}>Abrir na Câmara</a></div></li>`).join('')}</ul>
-${mostrar<L.length?`<button class="more">Mostrar mais ${Math.min(4,L.length-mostrar)} de ${tot.toLocaleString('pt-BR')}</button>`:`<p class="s" style="margin-top:12px">Para ver as mais antigas, abra a página de um vereador ou busque pelo bairro.</p>`}`;
-const b=el.querySelector('.more');if(b)b.onclick=()=>{const i=mostrar;mostrar+=4;recentes();el.querySelectorAll('.rec>li')[i]?.querySelector('a')?.focus({preventScroll:true})}}
-let busca='',rolagem=0;
-function inicio(){document.title='Vereadores de Palmas';
-app.innerHTML=`<h1>O que faz cada vereador de Palmas</h1>
-<p>Veja as propostas de cada um em ${R.anos.join(' e ')}. Toque em um <b>nome</b> para saber mais. Toque em um <b>número</b> para conferir no sistema da Câmara.</p>
-<div class="meter"><p class="ml">Salário pago aos vereadores desde a posse</p><b class="mv" id="tick" aria-hidden="true"></b>
-<p>e subindo agora · estimativa: ${R.salario.vagas} salários de ${reais(R.salario.mensal)} por mês desde 1º de janeiro de 2025</p>
-<p style="margin-top:8px"><a href="#contador">Como fazemos a conta</a></p></div>
-<form id="fb"><label for="lg">O que já pediram para a sua rua ou bairro?</label><div class="go"><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off"><button>Buscar</button></div></form>
-<p style="margin-top:10px"><a href="#busca">Ver pedidos que voltaram para a mesma rua</a></p>
-<h2>As propostas mais recentes da cidade</h2><p class="s">Das mais novas para as mais antigas, de todos os vereadores. A data é a primeira no sistema da Câmara.</p><div id="rc" aria-live="polite"><p>Carregando…</p></div>
-<h2>Vereadores</h2><label for="q">Procure um vereador</label><input id="q" type="search" placeholder="Digite o nome" autocomplete="off" value="${esc(busca)}">
-<p class="s" style="margin:8px 0 0">Nomes em ordem alfabética.</p><div id="l" aria-live="polite"></div>
-<h2>Como cada um votou?</h2><p>A Câmara não publica em dados como cada vereador votou. No sistema dela aparecem só ${num(R.votacoes+pl(R.votacoes,' votação',' votações'),VOT)}, sem dizer o voto de cada um.</p>
-<p>Em dezembro de 2026, a Câmara noticiou ${num('uma votação por nome',"https://palmas.to.leg.br/camara-de-palmas-arquiva-pedido-de-impeachment-contra-prefeito-eduardo-siqueira-campos-por-21-votos-a-2/")}: o pedido para abrir processo contra o prefeito. Segundo a notícia, Débora Guedes e Thamires do Coletivo Somos votaram a favor, e os outros ${num('21','https://palmas.to.leg.br/camara-de-palmas-arquiva-pedido-de-impeachment-contra-prefeito-eduardo-siqueira-campos-por-21-votos-a-2/')} votaram contra.</p>
-<h2>O que falta nos dados</h2><p>Este site não mostra a presença nas sessões, porque a lista da Câmara está incompleta.</p>
-<h2>Perguntas</h2>
-<p><a href="#regra">Como separamos as propostas em grupos</a></p>
-<details id="conta"><summary>Como é feita a conta dos salários?</summary><p>Somamos a ${lk('folha de pagamento da Câmara',FOLHA)} desde janeiro de 2025. Entram salário, 13º, férias e rescisões, antes dos descontos.</p><p>São ${R.salario.vagas} vagas, mas ${R.salario.pessoas} pessoas já receberam. Isso acontece porque suplentes entraram no lugar de titulares.</p><p>O valor depois de ${ateMes()} é uma estimativa, sem 13º nem férias. Ele é trocado pelo valor oficial quando a Câmara publica o mês.</p><p>Não entram assessores, diárias nem verba de gabinete.</p></details>
-<details><summary>Um pedido aprovado foi feito?</summary><p>Não dá para saber por aqui. “Aprovado” quer dizer que os vereadores concordaram com o pedido. Os dados não dizem se o serviço foi feito.</p></details>
-<details><summary>Ter mais propostas é melhor?</summary><p>O número só mostra a quantidade. Este site não dá nota e não compara vereadores.</p></details>
-<details><summary>Um vereador pode assinar com outros?</summary><p>Sim. Uma proposta assinada por vários conta para cada um deles.</p></details>`;
-document.getElementById('fb').onsubmit=e=>{e.preventDefault();location.hash='busca/'+encodeURIComponent(document.getElementById('lg').value.trim())};
-const q=document.getElementById('q'),lista=()=>{const k=sem(busca.trim()),ok=R.vereadores.filter(v=>sem(v.nome+' '+v.completo).includes(k)),a=ok.filter(v=>v.oficial),b=ok.filter(v=>!v.oficial);
-document.getElementById('l').innerHTML=(a.length?`<ul class="list">${a.map(cartao).join('')}</ul>`:'')+(b.length?`<h2>Fora da lista atual da Câmara</h2><p class="s">Têm dados em ${R.anos.join(' ou ')}, mas a Câmara não mostra na lista de vereadores de hoje.</p><ul class="list">${b.map(cartao).join('')}</ul>`:'')||'<p style="margin-top:16px">Nenhum vereador com esse nome.</p>'};
-q.oninput=()=>{busca=q.value;lista()};lista();contar();recentes();scrollTo(0,rolagem);
-document.querySelector('.meter a[href="#contador"]').onclick=e=>{e.preventDefault();const d=document.getElementById('conta');d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})}}
 
-function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a>
-<div class="big">${foto(v)}<div><h1>${esc(v.nome)}</h1><div class="s">${esc(v.completo)}</div></div></div>
+// um cartão de proposta
+function item(o){const sit=o.sit&&!/^(Em andamento|Apresentada)$/.test(o.sit)?`<span class="stt${/aprovad|deferid/i.test(o.sit)?' ok':/rejeitad|arquivad|retirad|indeferid/i.test(o.sit)?' no':''}">${esc(o.sit)}</span>`:'';
+return `<li class="it k-${o.k}"><span class="ic">${svg(IC[o.k])}</span><div><p class="tx">${esc(o.tx||'A Câmara não escreveu o texto desta proposta.')}</p>
+<div class="mt"><span class="lab">${esc(o.lab)}</span>${o.data?`<span>${esc(o.data)}</span><span aria-hidden="true">·</span>`:''}<span>${esc(o.ref)}</span>${sit}</div>
+<div class="ft">${o.aut?`<span class="who">${o.aut.map(k=>{const v=R.vereadores[k];return `<a href="#${v.slug}">${av(v)}<span class="n">${esc(v.nome)}</span></a>`}).join('')}</span>`:`<span class="mute">${o.extra||''}</span>`}<a class="ext" href="${esc(o.url)}" ${ext}>Abrir na Câmara ↗</a></div></div></li>`}
+// linha de recentes.js / propostas.js: [id, slug, tipo, número, data, texto, rótulo, autores, grupo]
+const itemRec=x=>item({k:K[x[8]]||'o',tx:x[5],lab:x[6],data:dia(x[4]),ref:`${tipo(x[2])[0]} nº ${x[3]}`,aut:x[7],url:`${N}/materias/${x[0]}/${x[1]}`});
+// linha de busca.js: [id, slug, número, autores, data, texto, situação, tipos de pedido]
+const itemPed=i=>{const x=BUSCA.ped[i];return item({k:x[7].length?'b':'c',tx:x[5],lab:x[7].length?BUSCA.tipos[x[7][0]]:'Pedido',data:x[4]?dia(x[4]):'',ref:`Pedido nº ${x[2]}`,aut:x[3],sit:x[6],url:`${N}/materias/${x[0]}/${x[1]}`})};
+// linha da página de um vereador: [id, slug, nome, tipo, situação, assinaturas, texto, ano, grupo, subgrupo]
+const itemVer=x=>item({k:K[x[8]]||'o',tx:x[6],lab:x[9]||G.find(g=>g[0]==x[8])?.[3]||'Outro',data:String(x[7]),ref:`${tipo(x[3])[0]} nº ${x[2].split(' ').pop()}`,sit:x[4],extra:x[5]>1?`Assinada por ${x[5]} pessoas`:'',url:`${N}/materias/${x[0]}/${x[1]}`});
+// lista que cresce aos poucos
+function fila(el,arr,html,passo,rot,fim){let n=passo;const ver=()=>{el.innerHTML=(arr.length?`<ul class="items">${arr.slice(0,n).map(html).join('')}</ul>`:'<p class="fim">Nenhuma proposta aqui.</p>')+(arr.length>n?`<button class="more" type="button">${rot?rot(Math.min(passo,arr.length-n)):`Mostrar mais ${Math.min(passo,arr.length-n)} de ${fmt(arr.length)}`}</button>`:arr.length>passo&&fim?`<p class="fim">${fim}</p>`:'');
+const b=el.querySelector('.more');if(b)b.onclick=()=>{const i=n;n+=passo;ver();el.querySelectorAll('.items>li')[i]?.querySelector('a')?.focus({preventScroll:true})}};ver()}
+
+// janela por cima da página
+const veil=document.getElementById('veil'),sheet=document.getElementById('sheet');let antes=null;
+function abrir(k,ic,titulo,sub){antes=document.activeElement;sheet.className='sheet on k-'+k;
+sheet.innerHTML=`<div class="sh-top"><span class="sh-ic">${svg(ic,24)}</span><div><h2 id="shT">${esc(titulo)}</h2><p>${sub}</p></div><button class="x" type="button" aria-label="Fechar">${svg(IC.x)}</button></div><div class="sh-f" hidden></div><div class="sh-body"><p>Carregando…</p></div>`;
+veil.classList.add('on');document.body.style.overflow='hidden';const x=sheet.querySelector('.x');x.onclick=fechar;x.focus();return sheet.querySelector('.sh-body')}
+function fechar(){if(!sheet.classList.contains('on'))return;sheet.className='sheet';sheet.innerHTML='';veil.classList.remove('on');document.body.style.overflow='';if(document.contains(antes))antes.focus({preventScroll:true})}
+veil.onclick=fechar;addEventListener('keydown',e=>{if(e.key=='Escape')fechar()});
+sheet.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))fechar()});
+
+// um grupo inteiro da cidade
+function abrirGrupo(gi){const g=G[gi],k=K[g[0]],b=abrir(k,IC[k],g[1],`${fmt(RC.grupos[gi])} até agora · das mais novas para as mais antigas`);
+js('dados/propostas.js').then(()=>{if(!document.contains(b))return;const l=TODAS.filter(x=>x[8]==g[0]),c={};l.forEach(x=>c[x[6]]=(c[x[6]]||0)+1);
+const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10),f=sheet.querySelector('.sh-f');let sel='';
+if(top.length>1){f.hidden=false;f.innerHTML=`<ul class="chips">${[['',l.length],...top].map(([n,q])=>`<li><button class="chip${n==sel?' on':''}" type="button" data-s="${esc(n)}">${esc(n||'Todas')}<small>${fmt(q)}</small></button></li>`).join('')}</ul>`;
+f.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{sel=x.dataset.s;f.querySelectorAll('.chip').forEach(y=>y.classList.toggle('on',y==x));ver()})}
+const ver=()=>fila(b,sel?l.filter(x=>x[6]==sel):l,itemRec,20);ver()},()=>{b.innerHTML=falhou})}
+// pedidos que voltaram
+function abrirRep(i){const r=RC.rep[i],b=abrir('b',IC.volta,r[1]+(r[2]?', '+r[2]:''),`${esc(RC.tipos[r[3]])} · ${r[4]} pedidos de ${mesAno(r[7])} a ${mesAno(r[8])}`);
+js('dados/busca.js').then(()=>{if(!document.contains(b))return;const l=[...BUSCA.rep[i][4]].sort((a,c)=>(BUSCA.ped[c][4]||'').localeCompare(BUSCA.ped[a][4]||''));
+b.innerHTML=`<p class="note">${AVISO1}</p><div></div>`;fila(b.lastChild,l,itemPed,20)},()=>{b.innerHTML=falhou})}
+// propostas de um vereador em um grupo
+function abrirVer(v,gi){const g=G[gi],k=K[g[0]],b=abrir(k,IC[k],g[1],`${esc(v.nome)} · ${fmt(v.grupos[gi])} até agora`);
+js(`dados/${v.slug}.js`).then(()=>{if(!document.contains(b))return;fila(b,DADOS[v.slug].filter(x=>x[8]==g[0]),itemVer,20)},()=>{b.innerHTML=falhou})}
+const AVISO1='<b>Pedido repetido não prova que a Prefeitura ignorou.</b> O serviço pode ter sido feito e o problema voltou, o pedido pode ser para outro ponto da mesma rua, ou um vereador pode pedir sem saber que outro já pediu.';
+
+// busca por lugar, na própria página inicial
+let lugarQ='',mostrar=4,repN=9,vq='',vs='lista',vo='nome';
+function quando(){const [d,m,a]=R.quando.split('/').map(Number),h=new Date();const n=Math.round((Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())-Date.UTC(a,m-1,d))/864e5);return n<=0?'hoje':n==1?'ontem':`há ${n} dias`}
+function inicio(){document.title='Radar Palmas';
+const of=R.vereadores.filter(v=>v.oficial),g=RC.grupos,tg=g.reduce((a,b)=>a+b,0),[d,m,a]=R.quando.split('/').map(Number);
+app.innerHTML=`<header class="top">
+<div class="live"><i></i><span>Ao vivo · dados conferidos ${quando()}</span></div>
+<h1 class="brand">${LOGO(84)}<span>Radar Palmas</span></h1>
+<p class="lede">O que cada vereador de Palmas propôs desde a posse, conferido todo dia. <b>Raio-X da Câmara de Palmas-TO.</b></p>
+<div class="meter"><span class="ml">Salário pago aos vereadores desde a posse</span><b class="mv num" id="tick"></b>
+<span class="ms">e subindo agora · estimativa: ${R.salario.vagas} salários de ${reais(R.salario.mensal)} por mês desde 1º de janeiro de 2025 · <a href="#contador">Como fazemos a conta</a></span></div>
+<div class="stats num"><div class="stat"><b>${fmt(RC.total)}</b><span>propostas até agora</span></div><div class="stat k-b"><b class="k">${fmt(g[0])}</b><span>pedidos nos bairros até agora</span></div><div class="stat k-h"><b class="k">${fmt(g[2])}</b><span>homenagens até agora</span></div><div class="stat k-l"><b class="k">${fmt(g[3])}</b><span>propostas de lei até agora</span></div></div>
+<p class="upd">Última conferência na Câmara: ${d} de ${MES[m-1]} de ${a}. O robô volta lá toda madrugada.</p></header>
+<section id="bairro" aria-labelledby="h-b"><span class="eye">Comece por aqui</span><h2 id="h-b">O que pediram pelo seu bairro?</h2>
+<p class="sub">Digite o bairro, a quadra ou a rua. Sem nada digitado, você vê a cidade inteira.</p>
+<label class="search">${svg(IC.lupa,20)}<span class="sr">Bairro, quadra ou rua</span><input id="bq" type="search" placeholder="Ex.: Aureny III, 303 Norte, Taquaralto" autocomplete="off" value="${esc(lugarQ)}"></label>
+<ul class="chips" id="chips">${RC.lugares.slice(0,10).map(x=>`<li><button class="chip" type="button" data-b="${esc(x[0])}">${esc(x[0])}</button></li>`).join('')}</ul>
+<div id="bres" aria-live="polite"></div></section>
+<section aria-labelledby="h-r"><span class="eye">Só aqui</span><h2 id="h-r">O problema que não some</h2>
+<p class="sub">Quando o mesmo tipo de pedido volta várias vezes para a mesma rua ou quadra, o problema pode continuar lá. Toque para ver os pedidos.</p>
+<div class="reps" id="reps"></div><p class="aviso mute">${AVISO1} <a href="#regra">Veja a regra</a>.</p></section>
+<section aria-labelledby="h-h"><span class="eye">O trabalho da Câmara</span><h2 id="h-h">Homenagem ou trabalho?</h2>
+<p class="sub">São ${fmt(tg)} propostas até agora, e a conta sobe toda semana. Toque em um grupo para ler cada uma.</p>
+<div class="split" aria-hidden="true">${G.map((x,i)=>`<i class="k-${K[x[0]]}" style="flex:${g[i]} 1 0"></i>`).join('')}</div>
+<div class="cats">${G.map((x,i)=>`<button class="cat k-${K[x[0]]}" type="button" data-g="${i}"><span class="ci">${svg(IC[K[x[0]]],26)}</span><span class="cv num">${fmt(g[i])}</span><span class="cn">${x[1]} até agora</span><span class="cd">${x[2]}</span><span class="go">Ver todas →</span></button>`).join('')}</div>
+<p class="aviso mute">Cada proposta fica em um grupo só, pela mesma regra para todos. <a href="#regra">Veja como separamos</a>.</p></section>
+<section aria-labelledby="h-v"><span class="eye">Um por um</span><h2 id="h-v">Os ${of.length} vereadores</h2>
+<p class="sub">A Câmara tem ${R.salario.vagas} vagas. Na lista dela aparecem ${of.length} nomes, porque suplentes entram no lugar de quem se licencia. Toque nos números do crachá para ler as propostas.</p>
+<div class="tools"><label class="field" for="vq">Buscar por nome<input id="vq" type="search" placeholder="Ex.: Marilon, Iolanda" autocomplete="off" value="${esc(vq)}"></label>
+<label class="field" for="vs">Situação na Câmara<select id="vs"><option value="lista">Toda a lista atual (${of.length})</option>${['Titular','Suplente em exercício','Licenciado','Suplente'].map(f=>{const n=of.filter(v=>v.funcao==f).length;return n?`<option value="${f}">${f} (${n})</option>`:''}).join('')}${R.vereadores.length>of.length?`<option value="fora">Fora da lista atual (${R.vereadores.length-of.length})</option>`:''}</select></label>
+<label class="field" for="vo">Ordenar por<select id="vo"><option value="nome">Nome (A–Z)</option><option value="t">Mais propostas</option><option value="0">Mais pedidos para os bairros</option><option value="1">Mais perguntas e cobranças</option><option value="2">Mais homenagens</option><option value="3">Mais propostas de lei</option></select></label></div>
+<p id="vconta" aria-live="polite"></p><div class="grid" id="grid"></div></section>
+<section id="como" aria-labelledby="h-c"><span class="eye">Transparência</span><h2 id="h-c">De onde vêm os números</h2>
+<div class="how">
+<div><h3>Propostas</h3><p>Tudo sai do ${lk('sistema da Câmara Municipal de Palmas',N)}. Nada é digitado à mão. Uma proposta assinada por vários vereadores conta para cada um deles.</p></div>
+<div><h3>Homenagem ou trabalho</h3><p>Um programa separa cada proposta pelo tipo e pelas palavras do texto oficial, com a mesma regra para todos. <a href="#regra">Veja a regra</a>.</p></div>
+<div><h3>Pedido não é obra feita</h3><p>Um pedido de melhoria é só um pedido. “Aprovado” quer dizer que os vereadores concordaram. O sistema da Câmara não informa se a Prefeitura fez o serviço.</p></div>
+<div id="salario" tabindex="-1"><h3>Salário</h3><p>Somamos a ${lk('folha de pagamento da Câmara',FOLHA)} desde janeiro de 2025: salário, 13º, férias e rescisões, antes dos descontos. São ${R.salario.vagas} vagas, mas ${R.salario.pessoas} pessoas já receberam, porque suplentes entraram no lugar de titulares.</p><p>Depois de ${ateMes()}, o contador estima ${R.salario.vagas} salários de ${reais(R.salario.mensal)} por mês, sem 13º nem férias, até a Câmara publicar o mês. Não entram assessores, diárias nem verba de gabinete.</p></div>
+<div><h3>Votos</h3><p>A Câmara não publica em dados como cada vereador votou. No sistema dela aparecem só ${num(R.votacoes+pl(R.votacoes,' votação',' votações'),VOT)}, sem o voto de cada um.</p></div>
+<div><h3>Presença</h3><p>O site não mostra a presença nas sessões, porque a lista da Câmara está incompleta.</p></div>
+<div><h3>Achou um erro?</h3><p>Toque em “Abrir na Câmara” e compare com o registro oficial. Se a Câmara corrigir, o número daqui muda na atualização seguinte.</p></div>
+</div></section>`;
+contar();painel();reps();cracha();
+const bq=document.getElementById('bq');let tm;bq.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{lugarQ=bq.value;mostrar=4;painel()},250)};
+document.getElementById('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const on=c.classList.contains('on');lugarQ=bq.value=on?'':c.dataset.b;mostrar=4;painel()};
+document.getElementById('bres').onclick=e=>{const b=e.target.closest('[data-b]'),r=e.target.closest('[data-r]');if(b){lugarQ=bq.value=b.dataset.b;mostrar=4;painel();bq.scrollIntoView({block:'start'})}if(r)abrirRepBusca(+r.dataset.r)};
+app.querySelectorAll('.cat').forEach(b=>b.onclick=()=>abrirGrupo(+b.dataset.g));
+app.querySelector('.meter a[href="#contador"]').onclick=e=>{e.preventDefault();const d=document.getElementById('salario');d.scrollIntoView({block:'center'});d.focus({preventScroll:true})};
+const vqi=document.getElementById('vq'),vsi=document.getElementById('vs'),voi=document.getElementById('vo');vsi.value=vs;voi.value=vo;
+vqi.oninput=()=>{vq=vqi.value;cracha()};vsi.onchange=()=>{vs=vsi.value;cracha()};voi.onchange=()=>{vo=voi.value;cracha()};
+document.getElementById('grid').onclick=e=>{const p=e.target.closest('.pick');if(p)abrirVer(R.vereadores[+p.dataset.v],+p.dataset.g)}}
+
+function painel(){const el=document.getElementById('bres');if(!el)return;
+document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',sem(c.dataset.b)==sem(lugarQ.trim())));
+const q=lugarQ.trim(),ps=q?partes(q):[];
+if(q&&(ps.length&&ps.join('').length>=3&&!/^(rua|avenida|alameda|quadra)$/.test(ps.join(' ')))){
+if(!window.BUSCA){el.innerHTML='<div class="panel"><p>Procurando…</p></div>';return js('dados/busca.js').then(painel,()=>{el.innerHTML=`<div class="panel">${falhou}</div>`})}
+return painelLugar(el,q,ps)}
+const vs2=[...R.vereadores].map(v=>[v,total(v)]).sort((a,b)=>b[1]-a[1]),top=vs2.slice(0,5);
+el.innerHTML=`${q?'<p class="fim" style="margin:0 0 4px">Escreva também o nome ou o número do lugar.</p>':''}<div class="panel"><div class="ph"><span class="big num">${fmt(RC.total)}</span><p>propostas para <b>a cidade inteira</b> até agora</p></div>
+<div class="two"><div><h3>Quem mais propôs</h3>${rank(top)}<p class="mute" style="font-size:13.5px;margin:10px 0 0">Os outros estão nos crachás, mais abaixo.</p></div>
+<div><h3>O que mais pedem</h3>${temas(RC.temas.map(([k,n])=>[RC.tipos[k],n]))}</div>
+<div><h3>Lugares mais citados</h3><ul class="themes">${RC.lugares.slice(0,5).map(([n,c])=>`<li><span class="ti">${svg(IC.b,16)}</span><button class="lnk" type="button" data-b="${esc(n)}">${esc(n)}</button><b class="num">${fmt(c)}</b></li>`).join('')}</ul></div></div>
+<p class="h3" style="margin-top:24px">As propostas mais recentes da cidade</p><div id="blist"></div></div>`;
+filaRec(document.getElementById('blist'))}
+function filaRec(el){let n=mostrar;const L=RC.lista;const ver=()=>{mostrar=n;el.innerHTML=`<ul class="items">${L.slice(0,n).map(itemRec).join('')}</ul>`+(n<L.length?`<button class="more" type="button">Mostrar mais ${Math.min(4,L.length-n)} de ${fmt(RC.total)}</button>`:`<p class="fim">Para ver as mais antigas, abra um grupo em “Homenagem ou trabalho?” ou o crachá de um vereador.</p>`);
+const b=el.querySelector('.more');if(b)b.onclick=()=>{const i=n;n+=4;ver();el.querySelectorAll('.items>li')[i]?.querySelector('a')?.focus({preventScroll:true})}};ver()}
+const rank=l=>{const mx=Math.max(1,...l.map(x=>x[1]));return `<ol class="rank">${l.map(([v,n])=>`<li>${av(v)}<a class="nm" href="#${v.slug}">${esc(v.nome)}</a><b class="num">${fmt(n)}</b><span class="br"><i style="width:${n/mx*100}%"></i></span></li>`).join('')}</ol>`};
+const temas=l=>l.length?`<ul class="themes">${l.map(([n,c])=>`<li><span class="ti">${svg(IC.b,16)}</span><span>${esc(n)}</span><b class="num">${fmt(c)}</b></li>`).join('')}</ul>`:'<p class="fim" style="margin:0">Os pedidos daqui não citam um serviço conhecido.</p>';
+let prontas=null,repTx=null;
+function painelLugar(el,q,ps){prontas??=BUSCA.ped.map(x=>' '+norma(x[5])+' ');repTx??=BUSCA.rep.map(x=>' '+norma(x[6])+' '+norma(x[1]+' '+x[2])+' ');
+const l=[];prontas.forEach((t,i)=>{if(acha(t,ps))l.push(i)});
+if(!l.length){el.innerHTML=`<div class="panel"><div class="ph"><span class="big num">0</span><p>pedidos encontrados para <b>${esc(q)}</b></p></div><p style="margin:14px 0 0">Tente só o nome do bairro ou o número da quadra. A Câmara pode ter escrito o lugar de outro jeito.</p></div>`;return}
+const quem={},tc={};l.forEach(i=>{BUSCA.ped[i][3].forEach(k=>quem[k]=(quem[k]||0)+1);BUSCA.ped[i][7].forEach(k=>tc[k]=(tc[k]||0)+1)});
+const rs=BUSCA.rep.map((x,i)=>[x,i]).filter(([x,i])=>acha(repTx[i],ps)).slice(0,5);
+el.innerHTML=`<div class="panel"><div class="ph"><span class="big num">${fmt(l.length)}</span><p>${pl(l.length,'pedido','pedidos')} para <b>${esc(q)}</b> até agora</p></div>
+<div class="two"><div><h3>Quem mais pediu</h3>${rank(Object.entries(quem).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>[R.vereadores[k],n]))}</div>
+<div><h3>O que mais pedem aqui</h3>${temas(Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>[BUSCA.tipos[k],n]))}</div>
+<div><h3>Voltaram para o mesmo lugar</h3>${rs.length?`<ul class="themes">${rs.map(([x,i])=>`<li><span class="ti r">${x[4].length}</span><button class="lnk" type="button" data-r="${i}">${esc(x[1])}${x[2]?', '+esc(x[2]):''}<small> · ${esc(BUSCA.tipos[x[3]])}</small></button><span></span></li>`).join('')}</ul>`:'<p class="fim" style="margin:0">Nenhum pedido voltou para este lugar.</p>'}</div></div>
+<p class="h3" style="margin-top:24px">Os pedidos mais recentes para este lugar</p><p class="fim" style="margin:-4px 0 10px">A busca lê o texto do pedido. Se o texto cita o lugar só como referência, ele também aparece.</p><div id="blist"></div></div>`;
+fila(document.getElementById('blist'),l,itemPed,4)}
+function abrirRepBusca(i){const x=BUSCA.rep[i],ds=x[4].map(k=>BUSCA.ped[k][4]).filter(Boolean).sort(),b=abrir('b',IC.volta,x[1]+(x[2]?', '+x[2]:''),`${esc(BUSCA.tipos[x[3]])} · ${x[4].length} pedidos${ds.length?` de ${mesAno(ds[0])} a ${mesAno(ds[ds.length-1])}`:''}`);
+const l=[...x[4]].sort((a,c)=>(BUSCA.ped[c][4]||'').localeCompare(BUSCA.ped[a][4]||''));b.innerHTML=`<p class="note">${AVISO1}</p><div></div>`;fila(b.lastChild,l,itemPed,20)}
+function reps(){const el=document.getElementById('reps');if(!el)return;const L=RC.rep;
+el.innerHTML=L.slice(0,repN).map((r,i)=>`<button class="rp" type="button" data-r="${i}"><span class="rn num">${r[4]}<small>vezes</small></span><span class="rr">${esc(r[1])}</span><span class="rb">${esc(r[2]||(r[0]?'Pedidos que citam a quadra':'Palmas'))}</span><span class="rm"><span class="lab">${esc(RC.tipos[r[3]])}</span><span>${r[6]} ${pl(r[6],'vereador pediu','vereadores pediram')}</span><span aria-hidden="true">·</span><span>de ${mesAno(r[7])} a ${mesAno(r[8])}</span></span><span class="go">Ver os pedidos →</span></button>`).join('')+(L.length>repN?`<button class="more" type="button">Mostrar mais lugares (${L.length-repN} na fila)</button>`:'');
+el.querySelectorAll('.rp').forEach(b=>b.onclick=()=>abrirRep(+b.dataset.r));
+const m=el.querySelector('.more');if(m)m.onclick=()=>{const i=repN;repN+=9;reps();el.querySelectorAll('.rp')[i]?.focus({preventScroll:true})}}
+function cracha(){const el=document.getElementById('grid');if(!el)return;const k=sem(vq.trim());
+let l=R.vereadores.map((v,i)=>[v,i]).filter(([v])=>(vs=='lista'?v.oficial:vs=='fora'?!v.oficial:v.oficial&&v.funcao==vs)&&sem(v.nome+' '+v.completo).includes(k));
+if(vo!='nome')l.sort((a,b)=>vo=='t'?total(b[0])-total(a[0]):b[0].grupos[+vo]-a[0].grupos[+vo]);
+document.getElementById('vconta').textContent=l.length?`Mostrando ${l.length} ${pl(l.length,'vereador','vereadores')}.`:'Nenhum vereador com esse nome.';
+el.innerHTML=l.map(([v,i])=>{const h=i*47%360,t=total(v),gt=v.grupos.reduce((a,b)=>a+b,0)||1,ano=R.anos[R.anos.length-1];
+return `<article class="badge" style="--tint:hsl(${h} 85% 94%);--deep:hsl(${h} 55% 30%)"><div class="bh"><div class="slot" aria-hidden="true"></div>
+<div class="idr">${v.foto?`<img class="pho" src="fotos/${v.id}.jpg" alt="Foto de ${esc(v.nome)}" loading="lazy">`:`<span class="pho" aria-hidden="true">${esc(ini(v.nome))}</span>`}<div><h3><a href="#${v.slug}">${esc(v.nome)}</a></h3><p class="civil">${esc(v.completo)}</p></div></div>
+<div class="tags"><span class="pill">${esc(v.funcao||'Fora da lista atual')}</span></div></div>
+<div class="bb"><div class="mini num"><div><b>${fmt(t)}</b><span>propostas até agora</span></div>${exerce(v)?`<div><b>${reais(R.salario.mensal).replace(/,\d\d$/,'')}</b><span>salário por mês</span></div>`:`<div><b>${fmt(soma(v,R.anos.length-1))}</b><span>propostas em ${ano}</span></div>`}</div>
+<div><p class="h3">O que propôs até agora</p><div class="bar5" aria-hidden="true">${G.map((g,j)=>`<i class="k-${K[g[0]]}" style="flex:${v.grupos[j]} 1 0"></i>`).join('')}</div>
+${G.map((g,j)=>`<button class="pick k-${K[g[0]]} num" type="button" data-v="${i}" data-g="${j}"${v.grupos[j]?'':' disabled'}><i></i><span>${g[1]}</span><b>${fmt(v.grupos[j])}</b><span class="ar" aria-hidden="true">›</span></button>`).join('')}</div>
+<p class="foot"><a href="#${v.slug}">Página completa →</a><a href="${N}/vereadores/${v.id}/${esc(v.slug)}" ${ext}>Ficha oficial na Câmara ↗</a></p></div></article>`}).join('')}
+
+function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<div class="in"><a class="back" href="#inicio">← Todos os vereadores</a>
+<div class="vt">${foto(v)}<div><h1>${esc(v.nome)}</h1><div class="s">${esc(v.completo)}</div></div></div>
 <p class="s">${esc(F[v.funcao]||'Fora da lista atual de vereadores da Câmara')}</p>
 <h2>O que apresentou</h2>${v.tipos.length?`<p>${R.anos.map((a,i)=>`${num(soma(v,i)+' '+pl(soma(v,i),'proposta','propostas'),mat(v.id,a))} em ${a}`).join(' e ')}.</p>
 <p class="s">Toque em um grupo para ler as propostas. Os grupos são deste site, não da Câmara. <a href="#regra">Veja a regra</a>.</p>
 <label for="p">Procure por assunto ou bairro</label><input id="p" type="search" placeholder="Exemplo: lâmpada, Aureny" autocomplete="off"><p id="r" class="s" aria-live="polite" style="margin:8px 0 16px"></p>
 <div id="gs">${G.map((g,i)=>`<details class="g" data-g="${g[0]}"><summary><b>${g[1]}</b><em>${v.grupos[i]}</em><span>${g[2]}</span></summary><div class="o"><p>Carregando…</p></div></details>`).join('')}</div>
 <details><summary>Ver os números como a Câmara separa</summary><table><thead><tr><th>Tipo</th>${R.anos.map(a=>`<th class="q">${a}</th>`).join('')}</tr></thead><tbody>${v.tipos.map(x=>{const t=tipo(x[0]);return `<tr><th scope="row"><b>${esc(t[1])}</b><span>${esc(t[2])}${t[3]?` Nome oficial: ${esc(t[3])}.`:''}</span></th>${R.anos.map((a,i)=>`<td class="q">${num(x[i+1],mat(v.id,a,x[0]))}</td>`).join('')}</tr>`}).join('')}</tbody></table></details>`:'<p>Não há propostas registradas neste período.</p>'}
-<h2>Como votou</h2><p>A Câmara não publica em dados como cada vereador votou. ${lk('Ver as votações no sistema da Câmara',VOT)}</p>`;
+<h2>Como votou</h2><p>A Câmara não publica em dados como cada vereador votou. ${lk('Ver as votações no sistema da Câmara',VOT)}</p></div>`;
 scrollTo(0,0);if(v.tipos.length)carregar(v)}
 
 function carregar(v){const ok=()=>lista(v,DADOS[v.slug]);if(DADOS[v.slug])return ok();
@@ -218,52 +478,8 @@ if((a=='avenida'||a=='rua')&&b&&/^[a-z]$/.test(b)){o.push('='+a+' '+b);i++;conti
 if(a=='jardim'&&b)continue;
 o.push(a=='setor_sul'?'=setor sul':/^\d+$/.test(a)?'='+a:a)}return o};
 const acha=(t,ps)=>ps.every(p=>p[0]=='='?t.includes(' '+p.slice(1)+' '):p[0]=='#'?new RegExp(` ${p.slice(1).split(' ')[0]}( (e|a|ou))?( \\d{3,4}( (e|a|ou))?){0,3} ${p.slice(1).split(' ')[1]} `).test(t):t.includes(' '+p));
-let prontas=null;
-function buscar(q){document.title='Busca por rua ou bairro | Vereadores de Palmas';
-app.innerHTML=`<a class="back" href="#inicio">← Início</a><h1>O que pediram para a sua rua ou bairro</h1>
-<p>Digite o lugar. Você vê o que os vereadores pediram para lá em ${R.anos.join(' e ')}, e quem pediu.</p>
-<label for="lg">Rua, quadra ou bairro</label><input id="lg" type="search" placeholder="Exemplo: Rua 25 Aureny III" autocomplete="off" value="${esc(q)}">
-<div id="z" aria-live="polite"><p style="margin-top:16px">Carregando…</p></div><div id="saida"></div>`;scrollTo(0,0);
-const ok=()=>{if(atual=='busca')tela()};
-if(window.BUSCA)return ok();
-const s=document.createElement('script');s.src='dados/busca.js';s.onload=ok;s.onerror=()=>{const z=document.getElementById('z');if(z)z.innerHTML='<p>Não foi possível carregar. Confira sua internet e abra de novo.</p>'};document.head.append(s)}
-const pedidoHtml=i=>{const x=BUSCA.ped[i];return `<li><a class="it" href="${N}/materias/${x[0]}/${esc(x[1])}" ${ext}><u class="f">${x[4]?dt(x[4]):'Sem data'}, pedido nº ${esc(x[2])}</u>${esc(x[5]||'A Câmara não escreveu o texto deste pedido.')}<small>${x[6]=='Em andamento'?'':'Situação: '}${esc(x[6])}</small></a><span class="by">Quem pediu: ${x[3].map(k=>`<a href="#${R.vereadores[k].slug}">${esc(R.vereadores[k].nome)}</a>`).join(', ')}</span></li>`};
-const repHtml=x=>{const ds=x[4].map(i=>BUSCA.ped[i][4]).sort();return `<details class="g" data-r="${BUSCA.rep.indexOf(x)}"><summary><b>${esc(x[1])}${x[2]?', '+esc(x[2]):''}</b><em>${x[4].length}</em><span>${esc(BUSCA.tipos[x[3]])}: ${x[4].length} pedidos em ${x[5]} datas, de ${dt(ds[0])} a ${dt(ds[ds.length-1])}${!x[0]&&!x[2]&&/^Avenida/.test(x[1])?'. O texto pode falar de trechos diferentes':''}</span></summary><div class="o"></div></details>`};
-function blocoRep(el,l){let n=10;const ver=()=>{el.innerHTML=l.slice(0,n).map(repHtml).join('')+(l.length>n?`<button class="more">Mostrar mais (${l.length-n})</button>`:'');
-el.querySelectorAll('details').forEach(e=>e.ontoggle=()=>{const o=e.querySelector('.o');if(e.open&&!o.innerHTML)o.innerHTML=`<ul class="rows b">${BUSCA.rep[e.dataset.r][4].map(pedidoHtml).join('')}</ul>`});
-const m=el.querySelector('.more');if(m)m.onclick=()=>{const k=n;n+=10;ver();el.querySelectorAll('summary')[k]?.focus({preventScroll:true})}};ver()}
-function tela(){const z=document.getElementById('z'),s=document.getElementById('saida'),q=document.getElementById('lg');
-prontas??=BUSCA.ped.map(x=>' '+norma(x[5])+' ');
-const repTx=BUSCA.rep.map(x=>' '+norma(x[6])+' '+norma(x[1]+' '+x[2])+' ');
-const ver=()=>{const v=q.value.trim(),ps=partes(v);history.replaceState(null,'','#busca'+(v?'/'+encodeURIComponent(v):''));
-if(!ps.length||ps.join('').length<3||/^(rua|avenida|alameda|quadra)$/.test(ps.join(' '))){z.innerHTML=v?'<p class="s" style="margin-top:8px">Escreva também o nome ou o número do lugar.</p>':'';return repetidos()}
-const l=[];prontas.forEach((t,i)=>{if(acha(t,ps))l.push(i)});
-const rs=BUSCA.rep.filter((x,i)=>acha(repTx[i],ps));
-z.innerHTML=`<p style="margin-top:16px"><b>${l.length?`${l.length} ${pl(l.length,'pedido encontrado','pedidos encontrados')}`:'Nenhum pedido encontrado'}</b> para “${esc(v)}”.</p>`;
-if(!l.length){s.innerHTML='<p>Tente só o nome do bairro ou o número da quadra. Pode haver pedido em que a Câmara escreveu o lugar de outro jeito.</p>';return}
-const quem={};l.forEach(i=>BUSCA.ped[i][3].forEach(k=>quem[k]=(quem[k]||0)+1));
-const tc={};l.forEach(i=>BUSCA.ped[i][7].forEach(k=>tc[k]=(tc[k]||0)+1));const ot=l.filter(i=>!BUSCA.ped[i][7].length).length;
-s.innerHTML=`<p class="s">A busca lê o texto do pedido. Se o texto cita o lugar só como referência, ele também aparece.</p>
-<details><summary>Quem pediu (${Object.keys(quem).length})</summary><p class="s">Em ordem alfabética. Pedido assinado por vários conta para cada um.</p><ul>${Object.keys(quem).sort((a,b)=>a-b).map(k=>`<li><a href="#${R.vereadores[k].slug}">${esc(R.vereadores[k].nome)}</a>: ${quem[k]}</li>`).join('')}</ul></details>
-${rs.length?`<h2>Pedidos que voltaram</h2>${AVISO}<p class="s">O mesmo tipo de pedido, para a mesma rua ou quadra, em datas diferentes. <a href="#regra">Veja a regra</a>.</p><div id="rr"></div>`:''}
-<h2>Todos os pedidos</h2><label for="tp">Tipo de pedido</label><select id="tp"><option value="">Todos (${l.length})</option>${BUSCA.tipos.map((n,k)=>tc[k]?`<option value="${k}">${esc(n)} (${tc[k]})</option>`:'').join('')}${ot?`<option value="-1">Outros (${ot})</option>`:''}</select><p class="s" style="margin:10px 0">Do mais novo para o mais antigo. A data é a primeira no sistema da Câmara.</p><div id="pp"></div>`;
-if(rs.length)blocoRep(document.getElementById('rr'),rs);
-const tp=document.getElementById('tp'),pp=document.getElementById('pp');let n=15;
-const ls=()=>{const f=l.filter(i=>tp.value===''||(tp.value=='-1'?!BUSCA.ped[i][7].length:BUSCA.ped[i][7].includes(+tp.value)));
-pp.innerHTML=`<ul class="rows b">${f.slice(0,n).map(pedidoHtml).join('')}</ul>${f.length>n?`<button class="more">Mostrar mais (${f.length-n})</button>`:''}`;
-const m=pp.querySelector('.more');if(m)m.onclick=()=>{const k=n;n+=15;ls();pp.querySelectorAll('a.it')[k]?.focus({preventScroll:true})}};
-tp.onchange=()=>{n=15;ls()};ls()};
-const repetidos=()=>{s.innerHTML=`<h2>Pedidos que voltaram</h2>${AVISO}<p>O mesmo tipo de pedido, para o mesmo lugar, em datas diferentes. <a href="#regra">Veja a regra</a>.</p>
-<div class="chips"><button data-k="0" aria-pressed="true">Mesma rua</button><button data-k="1" aria-pressed="false">Mesma quadra</button></div><p class="s" id="qn"></p>
-<label for="tp">Tipo de pedido</label><select id="tp"><option value="">Todos</option>${BUSCA.tipos.map((n,k)=>BUSCA.rep.some(x=>x[3]==k)?`<option value="${k}">${esc(n)}</option>`:'').join('')}</select><p class="s" style="margin:10px 0" id="ct"></p><div id="rr"></div>`;
-let k=0;const tp=s.querySelector('#tp'),f=()=>{const l=BUSCA.rep.filter(x=>x[0]==k&&(tp.value===''||x[3]==tp.value));
-s.querySelector('#qn').textContent=k?'Aqui ficam os pedidos que citam a quadra, mas não dizem a rua.':'';
-s.querySelector('#ct').textContent=`${l.length} ${pl(l.length,'caso','casos')}, com mais datas primeiro.`;blocoRep(s.querySelector('#rr'),l)};
-s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;s.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x==b));f()});tp.onchange=f;f()};
-let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(document.contains(q))ver()},250)};ver()}
-
 function regra(){document.title='Como separamos as propostas | Vereadores de Palmas';
-app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a><h1>Como separamos as propostas</h1>
+app.innerHTML=`<div class="in"><a class="back" href="#inicio">← Todos os vereadores</a><h1>Como separamos as propostas</h1>
 <p>A Câmara usa nomes difíceis, como “requerimento”. Para facilitar, separamos tudo em cinco grupos. <b>A regra é igual para todos os vereadores.</b> Um programa lê só o tipo e o texto da proposta. Ele não olha quem assinou.</p>
 <p>O programa faz estas perguntas, nesta ordem. Para no primeiro “sim”:</p>
 <ol class="regra"><li><b>É homenagem?</b> Dá título de cidadão ou medalha, pede sessão de homenagem, parabéns ou pesar, dá nome a rua ou lugar, ou cria um dia, semana ou mês comemorativo. Vai para <b>Homenagens</b>.</li>
@@ -279,12 +495,17 @@ app.innerHTML=`<a class="back" href="#inicio">← Todos os vereadores</a><h1>Com
 <ul class="regra"><li>o serviço é do mesmo tipo, como luz na rua ou conserto do asfalto;</li><li>a rua é a mesma. Nome comum, como “Rua 10” ou “Avenida C”, só conta se o bairro ou a quadra também for igual;</li><li>há pelo menos 30 dias entre o primeiro e o último pedido.</li></ul>
 <p>Rua citada só como limite (“entre a NS-1 e a NS-3”) não conta. Se o texto cita mais de um bairro, o pedido fica fora do cruzamento. Ele continua aparecendo na busca.</p>
 <p>A data é a primeira que aparece para o pedido no sistema da Câmara. Ela cadastrou vários pedidos com atraso, então o pedido pode ser um pouco mais antigo.</p>
-<h2>O que você precisa saber</h2><p>Cada proposta fica em um grupo só, mesmo quando trata de dois assuntos.</p><p>O programa procura palavras, então pode errar. Por isso, toda proposta tem o texto da Câmara e o link oficial. Na dúvida, vale o texto.</p><p>Nenhum grupo é melhor que o outro. A separação só ajuda a encontrar.</p>`;scrollTo(0,0)}
+<h2>O que você precisa saber</h2><p>Cada proposta fica em um grupo só, mesmo quando trata de dois assuntos.</p><p>O programa procura palavras, então pode errar. Por isso, toda proposta tem o texto da Câmara e o link oficial. Na dúvida, vale o texto.</p><p>Nenhum grupo é melhor que o outro. A separação só ajuda a encontrar.</p></div>`;scrollTo(0,0)}
 
-let atual=null;
-function rota(){const h=location.hash.slice(1);if(atual===''&&h=='regra')rolagem=ultimo;if(h=='regra'){atual=h;return regra()}if(/^busca(\/|$)/.test(h)){if(atual==='')rolagem=ultimo;atual='busca';let x='';try{x=decodeURIComponent(h.slice(6))}catch{}return buscar(x)}const v=R.vereadores.find(x=>x.slug==h);if(atual===''&&v)rolagem=ultimo;atual=v?h:'';v?pagina(v):inicio()}
-let ultimo=0;addEventListener('scroll',()=>{if(atual==='')ultimo=scrollY},{passive:true});
+let atual=null,rolagem=0,ultimo=0;
+const casa=h=>document.body.classList.toggle('home',h);
+function rota(){fechar();const h=location.hash.slice(1);if(atual==='')rolagem=ultimo;
+if(h=='regra'){atual=h;casa(false);return regra()}
+if(/^busca(\/|$)/.test(h)){let x='';try{x=decodeURIComponent(h.slice(6))}catch{}lugarQ=x;mostrar=4;atual='';casa(true);history.replaceState(null,'','#inicio');inicio();return document.getElementById('bairro').scrollIntoView()}
+const v=R.vereadores.find(x=>x.slug==h);if(v){atual=h;casa(false);return pagina(v)}
+const volta=atual!==null&&atual!=='';atual='';casa(true);inicio();scrollTo(0,volta?rolagem:0)}
+addEventListener('scroll',()=>{if(atual==='')ultimo=scrollY},{passive:true});
 history.scrollRestoration='manual';
-if(R){document.getElementById('quando').innerHTML=`Dados copiados do ${lk('sistema da Câmara de Palmas',N)} em ${R.quando}. As fotos são da Câmara. Se um número mudou, vale o da Câmara.`;addEventListener('hashchange',rota);rota()}
-else app.innerHTML='<h1>Vereadores de Palmas</h1><p>Não foi possível carregar os dados.</p>';
+if(R&&RC){document.getElementById('quando').innerHTML=`Fonte: ${lk('sistema legislativo da Câmara Municipal de Palmas',N)} e ${lk('portal da transparência da Câmara',FOLHA)}. Coleta de ${R.quando}. As fotos são da Câmara. Se um número mudou, vale o da Câmara.`;addEventListener('hashchange',rota);rota()}
+else app.innerHTML='<p style="padding:30px 0">Não foi possível carregar os dados. Confira sua internet e abra de novo.</p>';
 }</script></body></html>

@@ -117,17 +117,31 @@ def datas(mats):
 
 RECENTES = 300     # quantas propostas a página inicial pode mostrar, das mais novas para as mais antigas
 CURTO = {"bairro": "Melhoria no bairro", "pergunta": "Pergunta ou cobrança", "homenagem": "Homenagem", "lei": "Proposta de lei", "outro": "Outro"}
-def recentes(b, idx, mostra, nt):
+def recentes(b, idx, mostra, nt, ped, tp, tx, rep, bonito):
+    """Página inicial: números da cidade, temas e lugares mais pedidos, pedidos que voltaram e as propostas mais novas.
+    propostas.js tem todas, para abrir um grupo inteiro; só é baixado quando a pessoa pede."""
     todas = [m for m in b["mats"] if any(q["vereador_id"] in idx for q in m["vereadores"]) and m["id"] in mostra]
     todas.sort(key=lambda m: (mostra[m["id"]], m["ano"], int(re.sub(r"\D", "", m["numero"]) or 0), m["id"]), reverse=True)
-    linhas = []
-    for m in todas[:RECENTES]:
+    linhas, gs = [], collections.Counter()
+    for m in todas:
         g, sub = grupo(m["tipo"]["id"], m["ementa"])[:2]
+        gs[g] += 1
         tipos = lugares.tipos(lugares.norma(m["ementa"])) if g == "bairro" else []
         rot = lugares.TIPOS[nt[tipos[0]]][1] if tipos else sub if g == "homenagem" and sub else CURTO[g]
         linhas.append(J([m["id"], m["slug"], m["tipo"]["id"], m["nome_materia"].split(" ")[-1], str(mostra[m["id"]]), titulo(m["ementa"]), rot,
-                         [idx[q["vereador_id"]] for q in m["vereadores"] if q["vereador_id"] in idx]]))
-    gravar("recentes.js", "var RECENTES", '{"total":' + str(len(todas)) + ',"lista":[\n' + ",\n".join(linhas) + "\n]}")
+                         [idx[q["vereador_id"]] for q in m["vereadores"] if q["vereador_id"] in idx], g]))
+    temas, onde = collections.Counter(), collections.Counter()
+    for m in ped:
+        if grupo(m["tipo"]["id"], m["ementa"])[0] != "bairro": continue
+        for k in tp[m["id"]]: temas[k] += 1
+        r, q, bs = lugares.lugar(tx[m["id"]])
+        for x in {*(bonito(re.sub(r"^(setor|bairro) (?!sul)", "", x)) for x in bs), *(f"{n} {l.capitalize()}" for n, l in q)}: onde[x] += 1
+    rs = [[x[0], x[1], x[2], x[3], len(x[4]), x[5], len({k for i in x[4] for k in ped_aut(ped[i], idx)}),
+           min(str(mostra[ped[i]["id"]]) for i in x[4]), max(str(mostra[ped[i]["id"]]) for i in x[4])] for x in rep]
+    topo = dict(total=len(todas), tipos=[x[1] for x in lugares.TIPOS], grupos=[gs[k] for k in GRUPOS], temas=temas.most_common(6), lugares=onde.most_common(12), rep=rs)
+    gravar("recentes.js", "var RECENTES", J(topo)[:-1] + ',"lista":[\n' + ",\n".join(linhas[:RECENTES]) + "\n]}")
+    gravar("propostas.js", "var TODAS", "[\n" + ",\n".join(linhas) + "\n]")
+ped_aut = lambda m, idx: [idx[q["vereador_id"]] for q in m["vereadores"] if q["vereador_id"] in idx]
 
 ROMANOS = {"1": "I", "2": "II", "3": "III", "4": "IV"}
 def montar_busca(b, pessoas):
@@ -169,5 +183,5 @@ def montar_busca(b, pessoas):
                  str(mostra.get(m["id"], "")), titulo(m["ementa"]), situacao(m["situacao"]), tp[m["id"]]]) for m in ped]
     ant = {k: f"{n} {l}" for k, (n, l) in lugares.ANTIGA.items()}
     gravar("busca.js", "var BUSCA", '{"tipos":' + J([x[1] for x in lugares.TIPOS]) + f',"comLugar":{com},"antiga":' + J(ant) + ',"rep":[\n' + ",\n".join(J(x) for x in rep) + '\n],"ped":[\n' + ",\n".join(linhas) + "\n]}")
-    recentes(b, idx, mostra, nt)
+    recentes(b, idx, mostra, nt, ped, tp, tx, rep, bonito)
     print(len(ped), "pedidos;", com, "com lugar;", sum(x[0] == 0 for x in rep), "repetidos por rua;", sum(x[0] for x in rep), "por quadra")
