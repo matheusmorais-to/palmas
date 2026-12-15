@@ -115,6 +115,7 @@ def conferir_site(pasta, b):
     exige(len(mp["lugares"]) >= 50 and sum(1 for x in mp["lugares"] if x[1] is not None) >= 30, "o mapa ficou sem lugares")
     exige(all(-10.8 < x[1] < -9.9 and -48.6 < x[2] < -47.8 for x in mp["lugares"] if x[1] is not None), "um lugar do mapa caiu fora de Palmas")
     exige(all(0 <= int(a) < len(r["vereadores"]) and all(i < len(mp["lugares"]) for i, _ in l) for a, l in mp["por"].items()), "o mapa aponta para vereador ou lugar que não existe")
+    exige(all(len(v.get("temas", [])) == 4 and sum(v["temas"]) <= sum(v["grupos"]) for v in r["vereadores"]) and sum(sum(v["temas"]) for v in r["vereadores"]) >= 1000, "a contagem por assunto (saúde, educação...) veio estranha")
     for f in (pasta / "dados").glob("*.js"): exige("email_publico" not in f.read_text(encoding="utf-8"), "dado que não devia sair no site")
     return r, p, busca
 

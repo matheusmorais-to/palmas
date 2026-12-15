@@ -2,6 +2,7 @@
 import json, re, shutil, subprocess, collections, unicodedata
 from pathlib import Path
 from grupos import grupo, GRUPOS, limpo
+import temas
 import lugares, datetime
 
 AQUI = Path(__file__).resolve().parent
@@ -71,6 +72,8 @@ def montar(b):
         x["tipos"] = [[t, *(c[(t, a)] for a in ANOS)] for t in sorted({k[0] for k in c}, key=lambda t: -sum(c[(t, a)] for a in ANOS))]
         g = collections.Counter(grupo(m["tipo"]["id"], m["ementa"])[0] for m in props[i])
         x["grupos"] = [g[k] for k in GRUPOS]
+        tm = collections.Counter(temas.tema(m["ementa"], grupo(m["tipo"]["id"], m["ementa"])[0]) for m in props[i])
+        x["temas"] = [tm[k] for k in temas.CHAVES]
         f = SITE / "fotos" / f"{i}.jpg"
         if x["foto"] and not f.exists() and shutil.which("ffmpeg"):     # sem foto, o site mostra as iniciais
             f.parent.mkdir(exist_ok=True, parents=True); o = CACHE / f"foto{i}"; CACHE.mkdir(exist_ok=True)

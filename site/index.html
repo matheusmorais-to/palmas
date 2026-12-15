@@ -227,6 +227,23 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 .mp-l button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}.mp-l button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
 .mp-l b{font-family:var(--display);font-weight:800}
 .mp-l i{grid-column:1/3;height:6px;background:#fff;border-radius:3px;overflow:hidden}.mp-l i s{display:block;height:100%;border-radius:3px;background:var(--mc)}
+.cp-sels{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 20px}@media(min-width:700px){.cp-sels{grid-template-columns:repeat(3,1fr)}}
+.cp-sels select{font:inherit;font-weight:600;padding:11px 14px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;width:100%}
+.cp-who{display:grid;gap:10px;margin-bottom:8px}.cp-who>div{background:var(--soft);border-radius:16px;padding:12px;text-align:center;min-width:0}
+.cp-who .av{width:56px;height:56px;font-size:19px;margin:0 auto 6px;display:grid;place-items:center;background:#fff}
+.cp-who b{font-family:var(--display);font-size:16.5px;line-height:1.15;display:block;overflow-wrap:anywhere}.cp-who span{color:var(--mute);font-size:12.5px;display:block}
+.cp-who em{font-style:normal;font-family:var(--display);font-weight:800;font-size:28px;display:block;margin-top:6px;line-height:1}
+.cp-sec{border-top:1px solid var(--hair);padding:16px 0 6px}.cp-sec h3{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.cp-sec>p{font-size:13.5px;color:var(--mute);margin:0 0 10px}
+.cp-g{margin:0 0 14px}.cp-g>b{display:flex;align-items:center;gap:7px;font-size:15px;margin-bottom:6px}.cp-g>b svg{color:var(--k)}
+@media(min-width:700px){.cp-r{grid-template-columns:230px 1fr auto!important}}.cp-r{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.cp-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}.cp-r span .av{width:24px;height:24px;font-size:10px;flex:none;margin:0;background:var(--soft)}
+.cp-r b{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.cp-ph{position:relative;width:64px;margin:0 auto 6px}.cp-ph .av{width:64px;height:64px;margin:0}
+.cp-r i{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.cp-r i s{display:block;height:100%;border-radius:5px;background:var(--k,var(--ink))}.cp-r b{font-family:var(--display);font-weight:800;min-width:76px;text-align:right}
+.cp-r b small{font-family:var(--body);font-weight:600;color:var(--mute);font-size:12px;margin-left:4px}
+.cp-note{font-size:13.5px;margin:16px 0 0;background:var(--soft);border-radius:12px;padding:12px 14px}
 .mp-menos{font-size:14.5px;margin:12px 0 0;background:#fff;border-radius:12px;padding:10px 12px}
 .mp-note{font-size:13px;color:var(--mute);margin:16px 0 0;border-top:1px solid var(--hair);padding-top:12px}
 .mp-sel{font:inherit;font-weight:600;padding:11px 14px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;width:min(100%,360px);margin:4px 0 14px}
@@ -236,7 +253,7 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 </style></head><body class="home">
 <div class="wrap">
 <header class="bar" id="bar"><a class="logo" href="#inicio" aria-label="Radar Palmas, página inicial"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16181d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z" fill="#ffd23f" fill-opacity=".85"/><circle cx="16" cy="16" r="2.4" fill="#ffd23f"/></svg><span>Radar Palmas</span></a></header>
-<nav class="tabs" id="tabs" aria-label="Seções"><a href="#inicio" data-t="inicio">Início</a><a href="#mapa" data-t="mapa">Mapa</a></nav>
+<nav class="tabs" id="tabs" aria-label="Seções"><a href="#inicio" data-t="inicio">Início</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#comparar" data-t="comparar">Comparar</a></nav>
 <main id="app"><p style="padding:30px 0">Carregando…</p></main>
 <footer><p>Radar Palmas é um projeto independente, sem vínculo com a Câmara, com a Prefeitura ou com partido.</p><p id="quando"></p></footer>
 </div>
@@ -452,7 +469,7 @@ ${G.map((g,j)=>`<button class="pick k-${K[g[0]]} num" type="button" data-v="${i}
 
 function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<div class="in"><a class="back" href="#inicio">← Todos os vereadores</a>
 <div class="vt">${foto(v)}<div><h1>${esc(v.nome)}</h1><div class="s">${esc(v.completo)}</div></div></div>
-<p class="s"><a href="#mapa/${v.slug}">Ver no mapa onde pediu</a></p>
+<p class="s"><a href="#mapa/${v.slug}">Ver no mapa onde pediu</a> · <a href="#comparar/${v.slug}">Comparar com outros vereadores</a></p>
 <p class="s">${esc(F[v.funcao]||'Fora da lista atual de vereadores da Câmara')}</p>
 <h2>O que apresentou</h2>${v.tipos.length?`<p>${R.anos.map((a,i)=>`${num(soma(v,i)+' '+pl(soma(v,i),'proposta','propostas'),mat(v.id,a))} em ${a}`).join(' e ')}.</p>
 <p class="s">Toque em um grupo para ler as propostas. Os grupos são deste site, não da Câmara. <a href="#regra">Veja a regra</a>.</p>
@@ -562,10 +579,38 @@ s.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const c=marc[b.da
 const ini=slug?V.findIndex(x=>x.slug==slug):-1;sel.value=ini>=0&&M.por[ini]?String(ini):'';
 sel.onchange=()=>{history.replaceState(null,'',sel.value===''?'#mapa':'#mapa/'+V[sel.value].slug);desenha(sel.value)};desenha(sel.value)}
 
+function paginaComparar(q){document.title='Comparar vereadores | Radar Palmas';const V=R.vereadores;
+const esc0=q.split(',').map(s=>V.findIndex(v=>v.slug==s)).filter((i,k,a)=>i>=0&&a.indexOf(i)==k).slice(0,3);
+const ord=V.map((v,i)=>i).sort((a,b)=>V[a].nome.localeCompare(V[b].nome,'pt-BR'));
+const op=c=>`<option value="">${c}</option>`+ord.map(i=>`<option value="${i}">${esc(V[i].nome)}</option>`).join('');
+app.innerHTML=`<div class="in"><span class="eye">Comparar</span><h1>Compare até 3 vereadores</h1>
+<p class="lede" style="max-width:640px">Escolha dois ou três nomes e veja os números lado a lado. São só os dados da Câmara, sem nota e sem dizer quem é melhor.</p>
+<div class="cp-sels">${[0,1,2].map(k=>`<label><span class="s" style="display:block;font-weight:700;margin-bottom:4px">${k<2?'Vereador '+(k+1):'Vereador 3 (opcional)'}</span><select data-k="${k}">${op(k<2?'Escolha um nome':'Ninguém')}</select></label>`).join('')}</div>
+<div id="cp"></div></div>`;scrollTo(0,0);
+const sels=[...app.querySelectorAll('.cp-sels select')];sels.forEach((s,k)=>{if(esc0[k]!==undefined)s.value=esc0[k];s.onchange=muda});
+function muda(){const l=sels.map(s=>s.value).filter((x,k,a)=>x!==''&&a.indexOf(x)==k);history.replaceState(null,'','#comparar'+(l.length?'/'+l.map(i=>V[i].slug).join(','):''));monta(l.map(Number))}
+function monta(l){const e=document.getElementById('cp');if(!e)return;
+if(l.length<2){e.innerHTML=`<p class="cp-note">${l.length?'Escolha mais um nome para comparar.':'Escolha pelo menos dois nomes acima.'}</p>`;return}
+const vs=l.map(i=>V[i]),col=`grid-template-columns:repeat(${vs.length},1fr)`;
+const barras=(vals,fx,k)=>{const mx=Math.max(1,...vals);return vs.map((v,j)=>j).sort((a,b)=>vals[b]-vals[a]||a-b).map(j=>{const v=vs[j];return `<div class="cp-r"${k?` style="--k:var(--${k})"`:''}><span>${av(v)}${esc(v.nome)}</span><i><s style="width:${vals[j]/mx*100}%"></s></i><b class="num">${fx(vals[j],j)}</b></div>`}).join('')};
+const tt=vs.map(total);
+let h=`<div class="cp-who" style="${col}">${vs.map((v,j)=>`<div><div class="cp-ph">${av(v)}</div><b>${esc(v.nome)}</b><span>${esc(v.funcao)}</span><em class="num">${fmt(tt[j])}</em><span>propostas desde 2025</span><span><a href="#${v.slug}">ver propostas</a></span></div>`).join('')}</div>`;
+h+=`<section class="cp-sec"><h3>Propostas por ano</h3>${R.anos.map((a,i)=>`<div class="cp-g"><b>${a}</b>${barras(vs.map(v=>soma(v,i)),n=>fmt(n))}</div>`).join('')}</section>`;
+h+=`<section class="cp-sec"><h3>Que tipo de proposta</h3><p>Quantas propostas cada um tem em cada grupo. Os grupos são deste site. <a href="#regra">Veja a regra</a>.</p>${G.map((g,gi)=>{const k=K[g[0]],vals=vs.map(v=>v.grupos[gi]);
+return `<div class="cp-g k-${k}"><b>${svg(IC[k],18)}${esc(g[1])}</b>${barras(vals,n=>fmt(n),k)}</div>`}).join('')}</section>`;
+if(vs.every(v=>v.temas))h+=`<section class="cp-sec"><h3>Por assunto</h3><p>Quantas propostas cada um tem sobre cada assunto. O assunto é achado pelas palavras do texto, com a mesma regra para todos; homenagens não entram, e cada proposta conta em um assunto só. A regra pode errar em alguns casos.</p>${['Saúde','Educação','Segurança','Infraestrutura (rua, luz, limpeza, praça)'].map((t,ti)=>`<div class="cp-g"><b>${t}</b>${barras(vs.map(v=>v.temas[ti]),n=>fmt(n))}</div>`).join('')}</section>`;
+const M=window.MAPA;if(M){const reg=l.map(i=>{const r=M.regioes.map(()=>0);(M.por[i]||[]).forEach(([p,n])=>{const x=M.lugares[p][4];if(x>=0)r[x]+=n});return r});
+h+=`<section class="cp-sec"><h3>Para onde vão os pedidos</h3><p>Quantas vezes cada um citou um lugar de cada região da cidade nos pedidos. <a href="#mapa">Ver no mapa</a>.</p>${M.regioes.map((rn,ri)=>`<div class="cp-g"><b>${esc(rn)}</b>${barras(reg.map(r=>r[ri]),n=>fmt(n),'c')}</div>`).join('')}</section>`;
+}
+h+=`<p class="cp-note"><b>Mais propostas não quer dizer trabalho melhor.</b> Um pedido de lâmpada e uma lei contam igual. Quem ficou menos tempo na vaga, como suplente ou licenciado, tem menos propostas. E o trabalho de vereador também acontece em reuniões, emendas e votações, que não aparecem aqui.</p>`;
+e.innerHTML=h}
+js('dados/mapa.js').catch(()=>{}).then(()=>{if(location.hash.startsWith('#comparar'))muda()})}
+
 let atual=null,rolagem=0,ultimo=0;
 const casa=h=>document.body.classList.toggle('home',h);
 function rota(){fechar();const h=location.hash.slice(1);if(atual==='')rolagem=ultimo;
-const eMapa=/^mapa(\/|$)/.test(h);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':'inicio')));
+const eMapa=/^mapa(\/|$)/.test(h),eCmp=/^comparar(\/|$)/.test(h);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':eCmp?'comparar':'inicio')));
+if(eCmp){atual=h;casa(false);return paginaComparar(h.slice(9))}
 if(eMapa){atual=h;casa(false);return paginaMapa(h.slice(5))}
 if(h=='regra'){atual=h;casa(false);return regra()}
 if(/^busca(\/|$)/.test(h)){let x='';try{x=decodeURIComponent(h.slice(6))}catch{}lugarQ=x;mostrar=4;atual='';casa(true);history.replaceState(null,'','#inicio');inicio();return document.getElementById('bairro').scrollIntoView()}
