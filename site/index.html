@@ -77,7 +77,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,42px);lin
 .rank li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;font-size:15px}
 .rank .nm{font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none}.rank .nm:hover{text-decoration:underline}
 .rank .br{grid-column:2/4;height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:-4px}
-.rank .br i{display:block;height:100%;background:var(--b);border-radius:3px}
+.rank .br i{display:block;height:100%;background:var(--k,var(--b));border-radius:3px}
 .rank b{font-family:var(--display);font-weight:800;font-size:18px}
 .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:0 0 auto;object-fit:cover;background:var(--soft);color:var(--mute)}
 .themes{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
@@ -389,9 +389,9 @@ const q=lugarQ.trim(),ps=q?partes(q):[];
 if(q&&(ps.length&&ps.join('').length>=3&&!/^(rua|avenida|alameda|quadra)$/.test(ps.join(' ')))){
 if(!window.BUSCA){el.innerHTML='<div class="panel"><p>Procurando…</p></div>';return js('dados/busca.js').then(painel,()=>{el.innerHTML=`<div class="panel">${falhou}</div>`})}
 return painelLugar(el,q,ps)}
-const vs2=[...R.vereadores].map(v=>[v,total(v)]).sort((a,b)=>b[1]-a[1]),top=vs2.slice(0,5);
+const top=[...R.vereadores].map(v=>[v,v.grupos[1]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].nome.localeCompare(b[0].nome)).slice(0,5);
 el.innerHTML=`${q?'<p class="fim" style="margin:0 0 4px">Escreva também o nome ou o número do lugar.</p>':''}<div class="panel"><div class="ph"><span class="big num">${fmt(RC.total)}</span><p>propostas para <b>a cidade inteira</b> até agora</p></div>
-<div class="two"><div><h3>Quem mais propôs</h3>${rank(top)}<p class="mute" style="font-size:13.5px;margin:10px 0 0">Os outros estão nos crachás, mais abaixo.</p></div>
+<div class="two"><div><h3>Quem mais cobrou</h3><div class="k-c">${rank(top)}</div><p class="mute" style="font-size:13.5px;margin:10px 0 0">Conta as perguntas e cobranças feitas à Prefeitura e a outros órgãos. Os outros vereadores estão nos crachás, mais abaixo.</p></div>
 <div><h3>O que mais pedem</h3>${temas(RC.temas.map(([k,n])=>[RC.tipos[k],n]))}</div>
 <div><h3>Lugares mais citados</h3><ul class="themes">${RC.lugares.slice(0,5).map(([n,c])=>`<li><span class="ti">${svg(IC.b,16)}</span><button class="lnk" type="button" data-b="${esc(n)}">${esc(n)}</button><b class="num">${fmt(c)}</b></li>`).join('')}</ul></div></div>
 <p class="h3" style="margin-top:24px">As propostas mais recentes da cidade</p><div id="blist"></div></div>`;
