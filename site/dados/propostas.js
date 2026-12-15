@@ -1,4 +1,5 @@
 var TODAS=[
+[39214,"projeto-de-lei-469-2026",4,"469/2026","2026-12-15","Concede o Título de Cidadã Palmense à Senhora Maria Paixão Ferreira Souza.","Título ou medalha",[8],"homenagem"],
 [39213,"requerimento-3443-2026",5,"3.443/2026","2026-12-10","Requer que Seja Encaminhado ao Executivo Municipal Solicitando a Restauração e Ampliação da Malha Cicloviária do Município.","Calçada e ciclovia",[17],"bairro"],
 [39212,"requerimento-3442-2026",5,"3.442/2026","2026-12-10","Requer que Seja Encaminhado ao Executivo Municipal Solicitando a Instalação de Iluminação Pública nas Áreas Verdes que Dão Acesso às Praças da Quadra 106 Norte.","Luz na rua",[17],"bairro"],
 [39211,"requerimento-3441-2026",5,"3.441/2026","2026-12-10","Requer que Seja Encaminhado ao Executivo Municipal Solicitando a Instalação de Placas de Identificação com o Nome Atual e Numeração Antiga nas Entradas das Quadras.","Placas, faixas e semáforo",[17],"bairro"],
