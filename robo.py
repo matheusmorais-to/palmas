@@ -8,7 +8,7 @@ Saída 0: pode publicar. Saída 1: barrado, a pasta site/ não foi tocada.
 """
 import json, re, shutil, subprocess, sys, tempfile, time, datetime, collections, os
 from pathlib import Path
-import montar, salarios
+import montar, salarios, licitacoes
 
 AQUI = Path(__file__).resolve().parent
 SITE = AQUI / "site"
@@ -66,7 +66,9 @@ def coletar():
     except salarios.Ruim as e: raise Barrado(str(e))
     print(f"salários até {sal['ate']}: R$ {sal['total']:,.2f}")
     print(f"{len(vers)} vereadores na lista da Câmara; {len(vot)} votações")
-    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal)
+    try: lic = licitacoes.coletar(HOJE)
+    except licitacoes.Ruim as e: lic = None; avisar(f"⚠️ Licitações não atualizadas hoje (fica a última versão boa): {e}")
+    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal, lic=lic)
 
 # ---------- 2. a coleta está inteira? ----------
 def conferir_coleta(b):
@@ -116,6 +118,8 @@ def conferir_site(pasta, b):
     exige(all(-10.8 < x[1] < -9.9 and -48.6 < x[2] < -47.8 for x in mp["lugares"] if x[1] is not None), "um lugar do mapa caiu fora de Palmas")
     exige(all(0 <= int(a) < len(r["vereadores"]) and all(i < len(mp["lugares"]) for i, _ in l) for a, l in mp["por"].items()), "o mapa aponta para vereador ou lugar que não existe")
     exige(all(len(v.get("temas", [])) == 4 and sum(v["temas"]) <= sum(v["grupos"]) for v in r["vereadores"]) and sum(sum(v["temas"]) for v in r["vereadores"]) >= 1000, "a contagem por assunto (saúde, educação...) veio estranha")
+    lc = pasta / "dados" / "licitacoes.js"; exige(lc.exists(), "as licitações sumiram do site")
+    t = lc.read_text(encoding="utf-8"); motivo = licitacoes.conferir(json.loads(t[t.index("=") + 1:].rstrip().rstrip(";")), HOJE); exige(not motivo, f"licitações: {motivo}")
     for f in (pasta / "dados").glob("*.js"): exige("email_publico" not in f.read_text(encoding="utf-8"), "dado que não devia sair no site")
     return r, p, busca
 
@@ -155,6 +159,11 @@ def rodar(b, aceitar=False, gravar=True):
         shutil.copytree(SITE, novo); shutil.rmtree(novo / "dados")
         montar.SITE, montar.CACHE, montar.ANOS = novo, Path(tmp) / "cache", ANOS
         montar.montar(b)
+        motivo = licitacoes.conferir(b["lic"], HOJE) if b.get("lic") else "não vieram"
+        if not motivo: montar.gravar("licitacoes.js", "var LIC", montar.J(b["lic"]))
+        else:
+            if b.get("lic"): avisar(f"⚠️ Licitações não atualizadas hoje (fica a última versão boa): {motivo}")
+            if (SITE / "dados" / "licitacoes.js").exists(): shutil.copy(SITE / "dados" / "licitacoes.js", novo / "dados" / "licitacoes.js")
         agora = conferir_site(novo, b)
         estranho = comparar(antes, agora)
         if estranho and aceitar: print("aceito por uma pessoa: " + "; ".join(estranho))
