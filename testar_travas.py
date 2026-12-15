@@ -61,6 +61,13 @@ for n, f in (("salários diminuíram", cai), ("salários saltaram sem mês novo"
 pg = lambda n, t, p=1, l=1: dict(data=[dict(id=i) for i in range(n)], total=t, last_page=l, current_page=p)
 for n, resp in (("a Câmara diz 100 e manda 60", lambda c: pg(60, 100)), ("página de erro no lugar do dado", lambda c: {"message": "Server Error"}), ("página errada", lambda c: pg(10, 10, p=7))):
     m = pagina(resp); ruim += m is None; print(("OK   " if m else "ERRO ") + n + " -> " + (f"barrado: {m}" if m else "aceito"))
+# licitações (PNCP): dado ruim não entra, mas também não trava o resto do site (fica a lista anterior)
+t = (robo.SITE / "dados" / "licitacoes.js").read_text(encoding="utf-8"); lic = robo.json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+for n, mexe in (("licitações cortadas", lambda l: l["itens"].__delitem__(slice(100, None))), ("licitação de outro órgão", lambda l: l["itens"][0].__setitem__(9, "00000000000000/2026/1")),
+                ("licitações fora de ordem", lambda l: l["itens"].reverse())):
+    l = copy.deepcopy(lic); mexe(l); m = robo.licitacoes.conferir(l, robo.HOJE); ruim += m is None
+    print(("OK   " if m else "ERRO ") + n + " -> " + (f"recusada: {m}" if m else "aceita"))
+caso("licitações ruins mantêm a lista anterior", lambda b: b.__setitem__("lic", dict(quando="x", itens=[])), espera_barrar=False)
 m = simular(copy.deepcopy(base)); ruim += m is not None or foto() != antes
 print(("ERRO " if m else "OK   ") + "coleta normal -> " + (f"barrado: {m}" if m else "aceita"))
 sys.exit(1 if ruim else 0)
