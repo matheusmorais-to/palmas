@@ -389,11 +389,10 @@ const q=lugarQ.trim(),ps=q?partes(q):[];
 if(q&&(ps.length&&ps.join('').length>=3&&!/^(rua|avenida|alameda|quadra)$/.test(ps.join(' ')))){
 if(!window.BUSCA){el.innerHTML='<div class="panel"><p>Procurando…</p></div>';return js('dados/busca.js').then(painel,()=>{el.innerHTML=`<div class="panel">${falhou}</div>`})}
 return painelLugar(el,q,ps)}
-const top=[...R.vereadores].map(v=>[v,v.grupos[1]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].nome.localeCompare(b[0].nome)).slice(0,5);
+const vs2=[...R.vereadores].map(v=>[v,total(v)]).sort((a,b)=>b[1]-a[1]),top=vs2.slice(0,5),cob=[...R.vereadores].map(v=>[v,v.grupos[1]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].nome.localeCompare(b[0].nome)).slice(0,5);
 el.innerHTML=`${q?'<p class="fim" style="margin:0 0 4px">Escreva também o nome ou o número do lugar.</p>':''}<div class="panel"><div class="ph"><span class="big num">${fmt(RC.total)}</span><p>propostas para <b>a cidade inteira</b> até agora</p></div>
-<div class="two"><div><h3>Quem mais cobrou</h3><div class="k-c">${rank(top)}</div><p class="mute" style="font-size:13.5px;margin:10px 0 0">Conta as perguntas e cobranças feitas à Prefeitura e a outros órgãos. Os outros vereadores estão nos crachás, mais abaixo.</p></div>
-<div><h3>O que mais pedem</h3>${temas(RC.temas.map(([k,n])=>[RC.tipos[k],n]))}</div>
-<div><h3>Lugares mais citados</h3><ul class="themes">${RC.lugares.slice(0,5).map(([n,c])=>`<li><span class="ti">${svg(IC.b,16)}</span><button class="lnk" type="button" data-b="${esc(n)}">${esc(n)}</button><b class="num">${fmt(c)}</b></li>`).join('')}</ul></div></div>
+<div class="two"><div><h3>Quem mais propôs</h3>${rank(top)}<p class="mute" style="font-size:13.5px;margin:10px 0 0">Os outros estão nos crachás, mais abaixo.</p></div>
+<div><h3>Quem mais cobrou</h3><div class="k-c">${rank(cob)}</div><p class="mute" style="font-size:13.5px;margin:10px 0 0">Perguntas e cobranças feitas à Prefeitura e a outros órgãos.</p></div></div>
 <p class="h3" style="margin-top:24px">As propostas mais recentes da cidade</p><div id="blist"></div></div>`;
 filaRec(document.getElementById('blist'))}
 function filaRec(el){let n=mostrar;const L=RC.lista;const ver=()=>{mostrar=n;el.innerHTML=`<ul class="items">${L.slice(0,n).map(itemRec).join('')}</ul>`+(n<L.length?`<button class="more" type="button">Mostrar mais ${Math.min(4,L.length-n)} de ${fmt(RC.total)}</button>`:`<p class="fim">Para ver as mais antigas, abra um grupo em “Homenagem ou trabalho?” ou o crachá de um vereador.</p>`);
