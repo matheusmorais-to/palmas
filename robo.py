@@ -111,6 +111,10 @@ def conferir_site(pasta, b):
     tam = len(busca["ped"])
     exige(all(len(x[4]) >= 2 and max(x[4]) < tam for x in busca["rep"]), "a lista de pedidos repetidos está errada")
     exige(all(0 <= k < len(r["vereadores"]) for x in busca["ped"] for k in x[3]), "um pedido aponta para um vereador que não existe")
+    t = (pasta / "dados" / "mapa.js").read_text(encoding="utf-8"); mp = json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+    exige(len(mp["lugares"]) >= 50 and sum(1 for x in mp["lugares"] if x[1] is not None) >= 30, "o mapa ficou sem lugares")
+    exige(all(-10.8 < x[1] < -9.9 and -48.6 < x[2] < -47.8 for x in mp["lugares"] if x[1] is not None), "um lugar do mapa caiu fora de Palmas")
+    exige(all(0 <= int(a) < len(r["vereadores"]) and all(i < len(mp["lugares"]) for i, _ in l) for a, l in mp["por"].items()), "o mapa aponta para vereador ou lugar que não existe")
     for f in (pasta / "dados").glob("*.js"): exige("email_publico" not in f.read_text(encoding="utf-8"), "dado que não devia sair no site")
     return r, p, busca
 

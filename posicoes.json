@@ -1,0 +1,389 @@
+{
+ "_leia": "Posição aproximada dos bairros e quadras citados nos pedidos. Fonte: OpenStreetMap (ODbL). Quadras do Plano Diretor sem posição no OpenStreetMap são calculadas pela grade (coeficientes em 'grade'). O IBGE não publica bairros de Palmas.",
+ "grade": [
+  [
+   -0.0007862,
+   0.0058985,
+   -10.1856422
+  ],
+  [
+   0.0047306,
+   0.0010014,
+   -48.3319147
+  ]
+ ],
+ "quadras": {
+  "101 norte": [
+   -10.1789,
+   -48.33545
+  ],
+  "102 norte": [
+   -10.17889,
+   -48.3321
+  ],
+  "102 sul": [
+   -10.19017,
+   -48.33185
+  ],
+  "103 norte": [
+   -10.18144,
+   -48.33981
+  ],
+  "104 norte": [
+   -10.18073,
+   -48.32759
+  ],
+  "104 sul": [
+   -10.18641,
+   -48.32757
+  ],
+  "105 norte": [
+   -10.18084,
+   -48.34486
+  ],
+  "106 norte": [
+   -10.18063,
+   -48.3221
+  ],
+  "107 norte": [
+   -10.17879,
+   -48.34985
+  ],
+  "108 norte": [
+   -10.18081,
+   -48.31661
+  ],
+  "109 norte": [
+   -10.17821,
+   -48.35498
+  ],
+  "110 norte": [
+   -10.18091,
+   -48.31043
+  ],
+  "111 norte": [
+   -10.17827,
+   -48.3599
+  ],
+  "112 norte": [
+   -10.18075,
+   -48.30412
+  ],
+  "1305 sul": [
+   -10.26493,
+   -48.3456
+  ],
+  "201 norte": [
+   -10.17604,
+   -48.33545
+  ],
+  "202 norte": [
+   -10.17611,
+   -48.33203
+  ],
+  "202 sul": [
+   -10.19354,
+   -48.33253
+  ],
+  "203 norte": [
+   -10.17602,
+   -48.33986
+  ],
+  "205 norte": [
+   -10.17624,
+   -48.34492
+  ],
+  "207 norte": [
+   -10.1758,
+   -48.34931
+  ],
+  "208 norte": [
+   -10.17508,
+   -48.31017
+  ],
+  "212 norte": [
+   -10.17469,
+   -48.30414
+  ],
+  "301 norte": [
+   -10.16802,
+   -48.33299
+  ],
+  "302 norte": [
+   -10.16974,
+   -48.32993
+  ],
+  "303 norte": [
+   -10.16802,
+   -48.33836
+  ],
+  "304 norte": [
+   -10.17158,
+   -48.32663
+  ],
+  "305 norte": [
+   -10.16753,
+   -48.34431
+  ],
+  "307 norte": [
+   -10.16637,
+   -48.35075
+  ],
+  "309 norte": [
+   -10.16571,
+   -48.35756
+  ],
+  "401 norte": [
+   -10.163,
+   -48.32848
+  ],
+  "402 norte": [
+   -10.16516,
+   -48.32601
+  ],
+  "402 sul": [
+   -10.20766,
+   -48.3321
+  ],
+  "403 norte": [
+   -10.16363,
+   -48.33604
+  ],
+  "404 norte": [
+   -10.1684,
+   -48.32194
+  ],
+  "404 sul": [
+   -10.20856,
+   -48.328
+  ],
+  "405 norte": [
+   -10.16104,
+   -48.3429
+  ],
+  "406 norte": [
+   -10.17035,
+   -48.31524
+  ],
+  "407 norte": [
+   -10.16051,
+   -48.35043
+  ],
+  "408 norte": [
+   -10.17031,
+   -48.30982
+  ],
+  "409 norte": [
+   -10.15601,
+   -48.34545
+  ],
+  "411 norte": [
+   -10.15599,
+   -48.35194
+  ],
+  "412 norte": [
+   -10.17025,
+   -48.30417
+  ],
+  "501 norte": [
+   -10.15936,
+   -48.32536
+  ],
+  "502 norte": [
+   -10.16176,
+   -48.32283
+  ],
+  "503 norte": [
+   -10.15679,
+   -48.32822
+  ],
+  "504 norte": [
+   -10.16437,
+   -48.31972
+  ],
+  "505 sul": [
+   -10.21435,
+   -48.3466
+  ],
+  "506 norte": [
+   -10.16584,
+   -48.31471
+  ],
+  "508 norte": [
+   -10.16576,
+   -48.30978
+  ],
+  "512 norte": [
+   -10.16577,
+   -48.30398
+  ],
+  "601 norte": [
+   -10.15633,
+   -48.32266
+  ],
+  "602 norte": [
+   -10.15855,
+   -48.32002
+  ],
+  "603 norte": [
+   -10.15308,
+   -48.32616
+  ],
+  "604 norte": [
+   -10.16111,
+   -48.31591
+  ],
+  "605 norte": [
+   -10.15109,
+   -48.33241
+  ],
+  "606 norte": [
+   -10.16125,
+   -48.30991
+  ],
+  "607 norte": [
+   -10.15208,
+   -48.33923
+  ],
+  "607 sul": [
+   -10.22057,
+   -48.35229
+  ],
+  "612 norte": [
+   -10.16106,
+   -48.30358
+  ]
+ },
+ "bairros": {
+  "morada do sol 2": [
+   -10.33639,
+   -48.28294,
+   "OpenStreetMap: endereços"
+  ],
+  "morada do sol": [
+   -10.34285,
+   -48.28485,
+   "OpenStreetMap: endereços"
+  ],
+  "aureny 1": [
+   -10.3157,
+   -48.30054,
+   "OpenStreetMap: endereços"
+  ],
+  "taquaralto": [
+   -10.33423,
+   -48.29471,
+   "OpenStreetMap: endereços"
+  ],
+  "aureny 4": [
+   -10.30408,
+   -48.30232,
+   "OpenStreetMap: endereços"
+  ],
+  "uniao sul": [
+   -10.30066,
+   -48.32137,
+   "OpenStreetMap: endereços"
+  ],
+  "aureny 3": [
+   -10.31318,
+   -48.31911,
+   "OpenStreetMap: endereços"
+  ],
+  "bela vista": [
+   -10.35117,
+   -48.2942,
+   "OpenStreetMap: endereços"
+  ],
+  "bertaville": [
+   -10.29644,
+   -48.31438,
+   "OpenStreetMap: endereços"
+  ],
+  "taquarucu": [
+   -10.31617,
+   -48.1552,
+   "OpenStreetMap: endereços"
+  ],
+  "santa fe": [
+   -10.33106,
+   -48.29581,
+   "OpenStreetMap: endereços"
+  ],
+  "lago sul": [
+   -10.33089,
+   -48.3201,
+   "OpenStreetMap: endereços"
+  ],
+  "vila agrotins": [
+   -10.39754,
+   -48.37197,
+   "OpenStreetMap: endereços"
+  ],
+  "aureny 2": [
+   -10.32684,
+   -48.30153,
+   "OpenStreetMap: endereços"
+  ],
+  "vale do sol": [
+   -10.33481,
+   -48.28597,
+   "OpenStreetMap: endereços"
+  ],
+  "santa barbara": [
+   -10.3388,
+   -48.30545,
+   "OpenStreetMap: endereços"
+  ],
+  "setor sul": [
+   -10.2657,
+   -48.30576,
+   "OpenStreetMap: endereços"
+  ],
+  "santa fe 1": [
+   -10.33106,
+   -48.29581,
+   "mesma posição do bairro principal"
+  ],
+  "santa fe 2": [
+   -10.33196,
+   -48.28927,
+   "OpenStreetMap: endereços"
+  ],
+  "lago norte": [
+   -10.15582,
+   -48.30777,
+   "OpenStreetMap: endereços"
+  ],
+  "morada do sol 1": [
+   -10.34285,
+   -48.28485,
+   "mesma posição do bairro principal"
+  ],
+  "sonho meu": [
+   -10.1196,
+   -48.32693,
+   "OpenStreetMap: nome do lugar"
+  ],
+  "santa fe 4": [
+   -10.33106,
+   -48.29581,
+   "mesma posição do bairro principal"
+  ],
+  "santo amaro": [
+   -10.15588,
+   -48.31573,
+   "OpenStreetMap: nome do lugar"
+  ],
+  "morada do sol 3": [
+   -10.34285,
+   -48.28485,
+   "mesma posição do bairro principal"
+  ],
+  "santa fe 3": [
+   -10.33106,
+   -48.29581,
+   "mesma posição do bairro principal"
+  ]
+ }
+}

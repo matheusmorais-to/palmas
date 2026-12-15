@@ -212,11 +212,31 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 .g summary::-webkit-details-marker{display:none}.g summary::after{content:"+";grid-area:1/3;font-size:24px;line-height:1;text-align:right}.g[open] summary::after{content:"–"}
 .g summary b{font-size:19px;line-height:1.25}.g summary em{font-style:normal;font-family:var(--display);font-weight:800;font-size:22px}.g summary span{grid-column:1/-1;font-weight:400;color:var(--mute);font-size:15px;line-height:1.4}
 .g{margin:0;border-bottom:0}.g:last-child{border-bottom:1px solid var(--hair)}
+.tabs{display:flex;gap:6px;justify-content:center;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:700;font-size:14.5px}
+.tabs a{padding:7px 16px;border-radius:999px;color:var(--mute);text-decoration:none}.tabs a:hover{color:var(--ink)}.tabs a.on{background:var(--ink);color:#fff}
+.mp-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px}
+@media(min-width:900px){.mp-grid{grid-template-columns:1fr 330px}}
+#map{height:min(70vh,560px);border-radius:18px;border:1px solid var(--hair);z-index:0;background:var(--soft)}
+.mp-side{background:var(--soft);border-radius:18px;padding:18px}
+.mp-who{display:flex;gap:12px;align-items:center;margin-bottom:12px}.mp-who .av{width:52px;height:52px;font-size:18px;background:#fff}
+.mp-who b{font-family:var(--display);font-size:20px;line-height:1.1;display:block}.mp-who span{color:var(--mute);font-size:13.5px}
+.mp-big{font-family:var(--display);font-weight:800;font-size:40px;line-height:1}
+.mp-side h3{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}
+.mp-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.mp-l li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}
+.mp-l button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px}.mp-l button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.mp-l b{font-family:var(--display);font-weight:800}
+.mp-l i{grid-column:1/3;height:6px;background:#fff;border-radius:3px;overflow:hidden}.mp-l i s{display:block;height:100%;border-radius:3px;background:var(--mc)}
+.mp-menos{font-size:14.5px;margin:12px 0 0;background:#fff;border-radius:12px;padding:10px 12px}
+.mp-note{font-size:13px;color:var(--mute);margin:16px 0 0;border-top:1px solid var(--hair);padding-top:12px}
+.mp-sel{font:inherit;font-weight:600;padding:11px 14px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;width:min(100%,360px);margin:4px 0 14px}
+.leaflet-popup-content{font-family:var(--body);font-size:14px;margin:10px 14px}.leaflet-popup-content b{font-family:var(--display)}
 .regra{padding-left:26px;max-width:62ch}.regra li{margin-bottom:14px}
 @media(prefers-reduced-motion:reduce){.cat{transition:none}.live i{animation:none}}
 </style></head><body class="home">
 <div class="wrap">
 <header class="bar" id="bar"><a class="logo" href="#inicio" aria-label="Radar Palmas, página inicial"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16181d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z" fill="#ffd23f" fill-opacity=".85"/><circle cx="16" cy="16" r="2.4" fill="#ffd23f"/></svg><span>Radar Palmas</span></a></header>
+<nav class="tabs" id="tabs" aria-label="Seções"><a href="#inicio" data-t="inicio">Início</a><a href="#mapa" data-t="mapa">Mapa</a></nav>
 <main id="app"><p style="padding:30px 0">Carregando…</p></main>
 <footer><p>Radar Palmas é um projeto independente, sem vínculo com a Câmara, com a Prefeitura ou com partido.</p><p id="quando"></p></footer>
 </div>
@@ -432,6 +452,7 @@ ${G.map((g,j)=>`<button class="pick k-${K[g[0]]} num" type="button" data-v="${i}
 
 function pagina(v){document.title=v.nome+' | Vereadores de Palmas';app.innerHTML=`<div class="in"><a class="back" href="#inicio">← Todos os vereadores</a>
 <div class="vt">${foto(v)}<div><h1>${esc(v.nome)}</h1><div class="s">${esc(v.completo)}</div></div></div>
+<p class="s"><a href="#mapa/${v.slug}">Ver no mapa onde pediu</a></p>
 <p class="s">${esc(F[v.funcao]||'Fora da lista atual de vereadores da Câmara')}</p>
 <h2>O que apresentou</h2>${v.tipos.length?`<p>${R.anos.map((a,i)=>`${num(soma(v,i)+' '+pl(soma(v,i),'proposta','propostas'),mat(v.id,a))} em ${a}`).join(' e ')}.</p>
 <p class="s">Toque em um grupo para ler as propostas. Os grupos são deste site, não da Câmara. <a href="#regra">Veja a regra</a>.</p>
@@ -497,9 +518,55 @@ app.innerHTML=`<div class="in"><a class="back" href="#inicio">← Todos os verea
 <p>A data é a primeira que aparece para o pedido no sistema da Câmara. Ela cadastrou vários pedidos com atraso, então o pedido pode ser um pouco mais antigo.</p>
 <h2>O que você precisa saber</h2><p>Cada proposta fica em um grupo só, mesmo quando trata de dois assuntos.</p><p>O programa procura palavras, então pode errar. Por isso, toda proposta tem o texto da Câmara e o link oficial. Na dúvida, vale o texto.</p><p>Nenhum grupo é melhor que o outro. A separação só ajuda a encontrar.</p></div>`;scrollTo(0,0)}
 
+// mapa: onde cada vereador fez pedidos
+const LF='https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+const leaflet=()=>pegar.lf??=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href=LF+'.css';c.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';c.crossOrigin='';document.head.append(c);
+const s=document.createElement('script');s.src=LF+'.js';s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='';s.onload=ok;s.onerror=()=>{delete pegar.lf;c.remove();s.remove();no()};document.head.append(s)});
+let mapaL=null;
+function paginaMapa(slug){document.title='Mapa dos pedidos | Radar Palmas';
+app.innerHTML=`<div class="in"><span class="eye">Mapa dos pedidos</span><h1>Onde cada vereador atua mais, e menos</h1>
+<p class="lede" style="max-width:640px">Cada círculo é um bairro ou uma quadra citada nos pedidos. Quanto maior o círculo, mais pedidos. Escolha um vereador para ver onde ele mais pede e quais regiões da cidade recebem menos pedidos dele.</p>
+<div id="mp"><p>Carregando o mapa…</p></div></div>`;scrollTo(0,0);
+Promise.all([leaflet(),js('dados/mapa.js')]).then(()=>{if(!document.getElementById('mp')||!location.hash.startsWith('#mapa'))return;montaMapa(slug)},()=>{const e=document.getElementById('mp');if(e)e.innerHTML=falhou})}
+function montaMapa(slug){const M=window.MAPA,V=R.vereadores,e=document.getElementById('mp');
+const quem=M.lugares.map(()=>[]);Object.entries(M.por).forEach(([a,l])=>l.forEach(([i,n])=>quem[i].push([+a,n])));quem.forEach(l=>l.sort((a,b)=>b[1]-a[1]));
+const tot=a=>(M.por[a]||[]).reduce((s,x)=>s+x[1],0);
+const ord=V.map((v,i)=>[i,tot(i)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+e.innerHTML=`<label class="s" for="msel" style="display:block;font-weight:700">Escolha o vereador</label><select class="mp-sel" id="msel"><option value="">Todos os vereadores</option>${ord.map(([i,n])=>`<option value="${i}">${esc(V[i].nome)} (${fmt(n)})</option>`).join('')}</select>
+<div class="mp-grid"><div id="map" role="region" aria-label="Mapa de Palmas com os lugares citados nos pedidos"></div><aside class="mp-side" id="mside" aria-live="polite"></aside></div>`;
+if(mapaL){mapaL.remove();mapaL=null}
+const map=mapaL=L.map('map',{scrollWheelZoom:false}).setView([-10.24,-48.33],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+const camada=L.layerGroup().addTo(map);let marc={};const sel=document.getElementById('msel');
+function desenha(a){camada.clearLayers();marc={};
+const cor=a===''?getComputedStyle(document.documentElement).getPropertyValue('--b').trim():getComputedStyle(document.documentElement).getPropertyValue('--c').trim();
+const todos=a===''?M.lugares.map((p,i)=>[i,p[3]]):(M.por[a]||[]),lista=todos.filter(([i])=>M.lugares[i][1]!==null),mx=Math.max(1,...lista.map(x=>x[1]));
+lista.slice().reverse().forEach(([i,n])=>{const p=M.lugares[i];
+const c=L.circleMarker([p[1],p[2]],{radius:4+22*Math.sqrt(n/mx),color:'#fff',weight:1.5,fillColor:cor,fillOpacity:.72});
+c.bindPopup(`<b>${esc(p[0])}</b><br>${fmt(n)} ${pl(n,'pedido','pedidos')}${a===''?' no total':' deste vereador'}<br><span style="color:var(--mute)">Quem mais pediu aqui:<br>${quem[i].slice(0,3).map(([v,k])=>`${esc(V[v].nome)}: ${fmt(k)}`).join('<br>')}</span>`);
+c.addTo(camada);marc[i]=c});
+if(lista.length)map.fitBounds(L.latLngBounds(lista.map(([i])=>[M.lugares[i][1],M.lugares[i][2]])).pad(.08),{maxZoom:14});
+lado(a,todos,cor)}
+function lado(a,lista,cor){const s=document.getElementById('mside'),t=lista.reduce((x,y)=>x+y[1],0),mx=lista[0]?lista[0][1]:1;
+const rg=M.regioes.map(()=>0);lista.forEach(([i,n])=>{const r=M.lugares[i][4];if(r>=0)rg[r]+=n});const RG=rg.map((n,r)=>[r,n]).sort((x,y)=>y[1]-x[1]),tr=rg.reduce((x,y)=>x+y,0)||1;
+const v=a===''?null:V[a];
+s.style.setProperty('--mc',cor);
+s.innerHTML=`<div class="mp-who">${v?`${av(v)}<div><b>${esc(v.nome)}</b><span>${esc(v.funcao)} · <a href="#${v.slug}">ver propostas</a></span></div>`:`<div><b>Cidade inteira</b><span>todos os vereadores</span></div>`}</div>
+<span class="mp-big num">${fmt(t)}</span><div class="s">vezes que um lugar foi citado nos pedidos</div>
+<h3>Para onde vão os pedidos</h3><ul class="mp-l">${RG.map(([r,n])=>`<li><span>${esc(M.regioes[r])}</span><b class="num">${Math.round(n/tr*100)}%</b><i><s style="width:${n/tr*100}%"></s></i></li>`).join('')}</ul>
+${v?`<p class="mp-menos">Região com menos pedidos dele: <b>${esc(M.regioes[RG[RG.length-1][0]])}</b> (${fmt(RG[RG.length-1][1])} de ${fmt(tr)}).</p>`:''}
+<h3>${v?'Onde mais pediu':'Lugares com mais pedidos'}</h3><ul class="mp-l">${lista.slice(0,6).map(([i,n])=>`<li><span>${M.lugares[i][1]!==null?`<button type="button" data-i="${i}">${esc(M.lugares[i][0])}</button>`:esc(M.lugares[i][0])}</span><b class="num">${fmt(n)}</b><i><s style="width:${n/mx*100}%"></s></i></li>`).join('')}</ul>
+<p class="mp-note">Posição aproximada: o centro do bairro ou da quadra, achado pelo nome escrito no pedido, com dados do OpenStreetMap. O IBGE não publica os bairros de Palmas. Pedidos sem bairro ou quadra no texto ficam de fora, e um pedido que cita dois lugares conta nos dois. Alguns bairros ainda não têm posição no mapa, mas entram na conta das regiões.</p>
+<p class="mp-note" style="border:0;padding-top:0;margin-top:8px"><b>Poucos pedidos para um lugar não provam que ele ficou sem assistência.</b> O lugar pode já ter recebido a obra, ou o vereador pode agir de outra forma, como em reuniões e emendas.</p>`;
+s.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const c=marc[b.dataset.i];if(!c)return;map.setView(c.getLatLng(),15);c.openPopup();document.getElementById('map').scrollIntoView({block:'center'})})}
+const ini=slug?V.findIndex(x=>x.slug==slug):-1;sel.value=ini>=0&&M.por[ini]?String(ini):'';
+sel.onchange=()=>{history.replaceState(null,'',sel.value===''?'#mapa':'#mapa/'+V[sel.value].slug);desenha(sel.value)};desenha(sel.value)}
+
 let atual=null,rolagem=0,ultimo=0;
 const casa=h=>document.body.classList.toggle('home',h);
 function rota(){fechar();const h=location.hash.slice(1);if(atual==='')rolagem=ultimo;
+const eMapa=/^mapa(\/|$)/.test(h);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':'inicio')));
+if(eMapa){atual=h;casa(false);return paginaMapa(h.slice(5))}
 if(h=='regra'){atual=h;casa(false);return regra()}
 if(/^busca(\/|$)/.test(h)){let x='';try{x=decodeURIComponent(h.slice(6))}catch{}lugarQ=x;mostrar=4;atual='';casa(true);history.replaceState(null,'','#inicio');inicio();return document.getElementById('bairro').scrollIntoView()}
 const v=R.vereadores.find(x=>x.slug==h);if(v){atual=h;casa(false);return pagina(v)}

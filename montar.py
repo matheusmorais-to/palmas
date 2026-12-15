@@ -184,4 +184,46 @@ def montar_busca(b, pessoas):
     ant = {k: f"{n} {l}" for k, (n, l) in lugares.ANTIGA.items()}
     gravar("busca.js", "var BUSCA", '{"tipos":' + J([x[1] for x in lugares.TIPOS]) + f',"comLugar":{com},"antiga":' + J(ant) + ',"rep":[\n' + ",\n".join(J(x) for x in rep) + '\n],"ped":[\n' + ",\n".join(linhas) + "\n]}")
     recentes(b, idx, mostra, nt, ped, tp, tx, rep, bonito)
+    mapa(ped, tx, idx)
     print(len(ped), "pedidos;", com, "com lugar;", sum(x[0] == 0 for x in rep), "repetidos por rua;", sum(x[0] for x in rep), "por quadra")
+
+# ---------- mapa: onde cada vereador fez pedidos ----------
+REGIOES = ["Plano Diretor Norte", "Plano Diretor Sul", "Região Sul: Taquaralto, Aurenys e Taquari", "Distritos: Taquaruçu e Buritirana"]
+SUL_N = re.compile(r"^(taquari|sonia regina|irma dulce|janaina|laila|maria rosa|santa helena|jardim vitoria|araras|recanto das araras|flamboyant|morada do sol|sol nascente|ipe amarelo|novo horizonte|setor sul|setor palmas sul|jardim paulista|santa fe)\b")
+DIST_N = re.compile(r"^(taquarucu|buritirana)\b")
+ACENTO = {"Fe": "Fé", "Irma": "Irmã", "Sonia": "Sônia", "Taquarucu": "Taquaruçu", "Uniao": "União", "Barbara": "Bárbara", "Ipe": "Ipê", "Janaina": "Janaína",
+          "Vitoria": "Vitória", "Agua": "Água", "Universitario": "Universitário", "Fumaca": "Fumaça", "Canaa": "Canaã", "Capadocia": "Capadócia"}
+def mapa(ped, tx, idx):
+    """Conta, por vereador, os bairros e quadras citados nos pedidos. A posição é aproximada (posicoes.json)."""
+    pos = json.load(open(AQUI / "posicoes.json", encoding="utf-8"))
+    def grade(num, lado):
+        r, d = int(num[:-2]), int(num[-2:])
+        if not (1 <= d <= 14 and 1 <= r <= 15): return None
+        x = [(1 if d % 2 == 0 else -1) * ((d + 1) // 2 - .5), (1 if lado == "norte" else -1) * (r - .5), 1]
+        return [sum(a * b for a, b in zip(pos["grade"][c], x)) for c in range(2)]
+    def onde(k, n):
+        if k == "q": return pos["quadras"].get(n) or grade(*n.split())
+        p = pos["bairros"].get(n) or pos["bairros"].get(re.sub(r" [1-5]$", "", n))
+        return p and p[:2]
+    def regiao(k, n, p):
+        if k == "q": return 0 if n.endswith("norte") else 1
+        if DIST_N.match(n): return 3
+        if SUL_N.match(n): return 2
+        if p: return 3 if p[1] > -48.25 else 2 if p[0] < -10.28 else 0 if p[0] > -10.19 else 1
+        return -1
+    def nome(k, n):
+        if k == "q": a, b = n.split(); return f"Quadra {a} {b.capitalize()}"
+        n = re.sub(r"\b([1-5])$", lambda m: ROMANOS[m[1]] if m[1] in ROMANOS else m[1], n)
+        return " ".join(w if w in ("da", "de", "do", "dos", "das") or w in ROMANOS.values() else ACENTO.get(w.capitalize(), w.capitalize()) for w in n.split())
+    tot, por = collections.Counter(), collections.defaultdict(collections.Counter)
+    for m in ped:
+        r, q, bs = lugares.lugar(tx[m["id"]])
+        for c in {("b", x) for x in bs} | {("q", f"{a} {l}") for a, l in q}:
+            tot[c] += 1
+            for a in ped_aut(m, idx): por[a][c] += 1
+    lug, ix = [], {}
+    for (k, n), t in sorted(tot.items(), key=lambda x: (-x[1], x[0])):
+        p = onde(k, n); ix[(k, n)] = len(lug)
+        lug.append([nome(k, n), round(p[0], 5) if p else None, round(p[1], 5) if p else None, t, regiao(k, n, p)])
+    out = {"regioes": REGIOES, "lugares": lug, "por": {str(a): sorted([[ix[c], x] for c, x in l.items()], key=lambda y: (-y[1], y[0])) for a, l in sorted(por.items())}}
+    gravar("mapa.js", "var MAPA", J(out))
