@@ -257,6 +257,22 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 .lc-m{font-size:13.5px;color:var(--mute);margin:0}.lc-v{font-family:var(--display);font-weight:800;font-size:18px;margin:8px 0 2px}
 .lc-v small{font-family:var(--body);font-weight:600;font-size:12.5px;color:var(--mute);margin-left:4px}
 .lc-l a{font-size:14px;font-weight:700}
+.lc-w{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 10px}.lc-w>p{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.lc-w ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.lc-w li b{display:block;font-size:14.5px;overflow-wrap:anywhere}.lc-w li span{font-size:13px;color:var(--mute)}
+.lc-w li span.pn-mt{display:block;font-size:13px;color:var(--ink);margin-top:4px}.lc-w li span.pn-mt b{display:inline;font-size:13px}.pn-d li span.pn-tx{color:var(--ink);font-style:italic}
+.pn-d{font-size:13px;margin:4px 0 0}.pn-d summary{cursor:pointer;color:var(--ink);font-weight:600}.pn-d ul{margin:6px 0;display:grid;gap:8px}.pn-d li span{display:block;font-size:12.5px;color:var(--mute)}.pn-d li b{font-size:13px}
+.lc-ab{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin:18px 0 0;max-width:420px}.lc-ab a{flex:1;text-align:center;padding:10px 8px;border-radius:11px;font-weight:700;text-decoration:none;color:var(--mute)}.lc-ab a[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pn-al{background:#fde8e8;border-radius:10px;padding:10px 12px;margin:8px 0 0;color:#7f1d1d}.pn-al>b{display:block;font-size:13.5px}.pn-q summary{color:var(--mute);font-weight:500}
+.rk{list-style:none;padding:0;margin:0;display:grid;gap:8px}.rk>li{border:1px solid var(--hair);border-radius:14px;background:var(--paper)}
+.rk summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}.rk summary::-webkit-details-marker{display:none}
+.rk-p{font-family:var(--display);font-weight:800;color:var(--mute);min-width:32px}.rk-n{min-width:0}.rk-n b{display:block;font-size:14.5px;overflow-wrap:anywhere}.rk-n small{display:block;font-size:12.5px;color:var(--mute)}
+.rk-n i{display:block;height:6px;background:var(--soft);border-radius:3px;margin-top:6px;overflow:hidden}.rk-n i s{display:block;height:100%;background:var(--ink);border-radius:3px}
+.rk-v{font-family:var(--display);font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+.rk ul{list-style:none;margin:0;padding:0 14px 12px 56px;display:grid;gap:8px}.rk ul a{font-size:13.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rk ul span{display:block;font-size:12.5px;color:var(--mute)}
+.pn-x{font-style:normal;color:#9b1c1c;font-weight:700}
+@media(max-width:520px){.rk summary{grid-template-columns:auto 1fr}.rk-v{grid-column:2;text-align:left}.rk ul{padding-left:14px}}
+.lc-l .lc-w li{border:0;padding:0;background:none;border-radius:0}
+.lc-w>p.lc-w0,.lc-w0{font-size:13px;color:var(--mute);margin:8px 0;text-transform:none;letter-spacing:0;font-weight:400}
 @media(max-width:440px){.tabs{gap:2px}.tabs a{padding:7px 10px}}
 .cp-note{font-size:13.5px;margin:16px 0 0;background:var(--soft);border-radius:12px;padding:12px 14px}
 .mp-menos{font-size:14.5px;margin:12px 0 0;background:#fff;border-radius:12px;padding:10px 12px}
@@ -621,35 +637,57 @@ h+=`<p class="cp-note"><b>Mais propostas não quer dizer trabalho melhor.</b> Um
 e.innerHTML=h}
 js('dados/mapa.js').catch(()=>{}).then(()=>{if(location.hash.startsWith('#comparar'))muda()})}
 
-function paginaLicitacoes(){document.title='Licitações da Prefeitura | Radar Palmas';
+function paginaLicitacoes(aba){document.title=(aba=='empresas'?'Quem mais recebe da Prefeitura':'Licitações da Prefeitura')+' | Radar Palmas';
 app.innerHTML=`<div class="in"><span class="eye">Licitações</span><h1>O que a Prefeitura de Palmas está comprando</h1>
-<p class="lede" style="max-width:640px">Todas as compras e contratações que a Prefeitura publicou no Portal Nacional de Contratações Públicas desde 2025.</p><div id="lc"><p class="lc-n">Carregando…</p></div></div>`;scrollTo(0,0);
-js('dados/licitacoes.js').then(()=>{if(location.hash=='#licitacoes')monta()},()=>{const e=document.getElementById('lc');if(e)e.innerHTML='<p class="cp-note">Não foi possível carregar as licitações. Confira sua internet e abra de novo.</p>'});
-function monta(){const L=LIC.itens,agora=new Date().toISOString().slice(0,16),SEM={dispensa:1,inexigibilidade:1};
+<p class="lede" style="max-width:640px">Todas as compras e contratações que a Prefeitura publicou no Portal Nacional de Contratações Públicas desde 2025, e quem ganhou cada uma.</p><div id="lc"><p class="lc-n">Carregando…</p></div></div>`;scrollTo(0,0);
+js('dados/licitacoes.js').then(()=>{if(location.hash.startsWith('#licitacoes'))monta()},()=>{const e=document.getElementById('lc');if(e)e.innerHTML='<p class="cp-note">Não foi possível carregar as licitações. Confira sua internet e abra de novo.</p>'});
+function monta(){const L=LIC.itens,agora=new Date().toISOString().slice(0,16),hoje=agora.slice(0,10),SEM={dispensa:1,inexigibilidade:1};
 const st=r=>r[7]!='Divulgada no PNCP'?['ru',r[7]]:r[6]&&r[6]>agora?['ab','Aberta até '+dt(r[6])+(r[6].slice(11)?' às '+r[6].slice(11,16):'')]:null;
 const dt=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
-const nAb=L.filter(r=>st(r)?.[0]=='ab').length,nSem=L.filter(r=>SEM[r[2]]).length;
-const TP=[['','Todas'],['ab','Abertas agora'],['pregao','Pregão'],['concorrencia','Concorrência'],['dispensa','Dispensa'],['inexigibilidade','Inexigibilidade'],['outra','Credenciamento']];
+const cnpj=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+// punição que vale para Palmas e estava em vigor quando a compra foi publicada
+const vale=y=>/^todas as esferas/i.test(y[6])||(/palmas/i.test(y[4])&&y[5]=='TO');
+const proib=(r,w)=>(w[3]||[]).find(y=>vale(y)&&y[2]&&y[2]<=r[5]&&(!y[3]||r[5]<=y[3]));
+const temProib=r=>(r[10]||[]).some(w=>proib(r,w));
+const mot=y=>y[9]||(y[10]=='a'?'punida pela Lei Anticorrupção; a lista não diz qual foi o ato':'');
+const lista=x=>`<ul>${x.map(y=>`<li><b>${esc(y[1])}</b><span class="pn-mt"><b>Motivo:</b> ${mot(y)?esc(mot(y)):'a lista oficial não informa.'}</span>${y[11]?`<span class="pn-tx">O que o órgão escreveu: “${esc(y[11])}”</span>`:''}<span>${esc(y[4])}${y[5]&&!y[4].includes('('+y[5])&&!y[4].includes(' '+y[5])?' ('+esc(y[5])+')':''}</span><span>${y[2]?'Desde '+dt(y[2]):''}${y[3]?' até '+dt(y[3]):''}${y[3]&&y[3]<hoje?' · já terminou':''}</span><span>Vale: ${esc(y[6]).toLowerCase()}</span></li>`).join('')}</ul>${lk('Ver no Portal da Transparência (CGU)','https://portaldatransparencia.gov.br/pessoa-juridica/'+x[0][8])}`;
+const pun=(r,w)=>{const x=w[3];if(!x)return '';const p=proib(r,w);
+if(p)return `<div class="pn-al"><b>Atenção: esta empresa estava proibida de contratar com a Prefeitura de Palmas quando esta compra foi publicada.</b><span class="pn-mt"><b>Motivo da punição:</b> ${mot(p)?esc(mot(p)):'a lista oficial não informa.'}</span><details class="pn-d"><summary>Ver ${x.length>1?'as '+x.length+' punições':'a punição'}</summary>${lista(x)}</details></div>`;
+return `<details class="pn-d pn-q"><summary>${x.every(y=>/palmas/i.test(y[4])&&y[5]=='TO')?(x.length>1?'Punições':'Punição')+' da própria Prefeitura, fora do período desta compra':x.length>1?'Tem '+x.length+' punições de outros órgãos, que não a impediam de contratar nesta compra':'Tem punição de outro órgão, que não a impedia de contratar nesta compra'}</summary>${lista(x)}</details>`};
+const emp=r=>w=>`<li><b>${esc(w[0])}</b><span>${w[1]?'CNPJ '+cnpj(w[1]):'pessoa física'}${w[2]?' · '+reais(w[2]):''}</span>${pun(r,w)}</li>`;
+const venc=(r,s)=>{const w=r[10]||[];if(!w.length)return s?.[0]=='ab'?'':'<p class="lc-w0">Vencedor ainda não informado no portal.</p>';const vis=w.filter((x,i)=>i<3||proib(r,x));return `<div class="lc-w"><p>${w.length>1?'Empresas contratadas ('+w.length+')':'Empresa contratada'}</p><ul>${vis.map(emp(r)).join('')}</ul>${w.length>vis.length?`<p class="lc-w0">e mais ${w.length-vis.length} ${w.length-vis.length>1?'empresas':'empresa'}. Veja todas no portal oficial.</p>`:''}</div>`};
+const nAb=L.filter(r=>st(r)?.[0]=='ab').length,nSem=L.filter(r=>SEM[r[2]]).length,nPr=L.filter(temProib).length;
+const TP=[['','Todas'],['ab','Abertas agora'],['pregao','Pregão'],['concorrencia','Concorrência'],['dispensa','Dispensa'],['inexigibilidade','Inexigibilidade'],['outra','Credenciamento']].concat(nPr?[['pr','Empresa proibida ('+nPr+')']]:[]);
 const un=[...new Set(L.map(r=>r[1]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 const e=document.getElementById('lc');
 e.innerHTML=`<div class="stats num"><div class="stat"><b>${fmt(L.length)}</b><span>compras publicadas desde 2025</span></div><div class="stat k-l"><b class="k">${fmt(nAb)}</b><span>abertas agora, recebendo propostas</span></div><div class="stat"><b>${fmt(L.length-nSem)}</b><span>com licitação (pregão, concorrência, credenciamento)</span></div><div class="stat"><b>${fmt(nSem)}</b><span>sem licitação (dispensa e inexigibilidade)</span></div></div>
-<div class="lc-f"><label class="search">${svg(IC.lupa,20)}<span class="sr">Buscar</span><input id="lq" type="search" placeholder="Busque: asfalto, merenda, remédio, ônibus…" autocomplete="off"></label>
+<div class="lc-ab" role="tablist"><a href="#licitacoes" role="tab" aria-selected="${aba!='empresas'}">Compras</a><a href="#licitacoes/empresas" role="tab" aria-selected="${aba=='empresas'}">Quem mais recebe</a></div>
+<div class="lc-f"><label class="search">${svg(IC.lupa,20)}<span class="sr">Buscar</span><input id="lq" type="search" placeholder="${aba=='empresas'?'Busque pelo nome ou CNPJ da empresa…':'Busque: merenda, remédio, nome ou CNPJ da empresa…'}" autocomplete="off"></label>
 <label><span class="sr">Secretaria</span><select id="lu"><option value="">Todas as secretarias</option>${un.map(u=>`<option>${esc(u)}</option>`).join('')}</select></label></div>
-<ul class="chips" id="lt">${TP.map(([k,t],j)=>`<li><button class="chip${j?'':' on'}" data-k="${k}">${t}</button></li>`).join('')}</ul>
+${aba=='empresas'?'':`<ul class="chips" id="lt">${TP.map(([k,t],j)=>`<li><button class="chip${j?'':' on'}" data-k="${k}">${t}</button></li>`).join('')}</ul>`}
 <div id="lr"></div>
-<p class="cp-note"><b>Como ler:</b> pregão e concorrência são licitações, em que empresas disputam o preço. Dispensa e inexigibilidade são compras sem licitação, permitidas pela lei em casos como valores baixos, emergências ou quando só uma empresa pode fazer o serviço. O valor é o estimado pela Prefeitura; o valor final pode ser menor. Fonte: ${lk('Portal Nacional de Contratações Públicas (PNCP)','https://pncp.gov.br/app/editais?q=&orgaos=24851511000185')}, coleta de ${LIC.quando}.</p>`;
+<p class="cp-note"><b>Como ler:</b> pregão e concorrência são licitações, em que empresas disputam o preço. Dispensa e inexigibilidade são compras sem licitação, permitidas pela lei em casos como valores baixos, emergências ou quando só uma empresa pode fazer o serviço. O valor de cima é o estimado pela Prefeitura. O valor ao lado de cada empresa é o que foi contratado ou homologado. Em registro de preços, é o máximo que a Prefeitura pode comprar daquela empresa, não o que já foi pago. O CPF de pessoa física não é mostrado.</p>
+<p class="cp-note"><b>Sobre as punições:</b> conferimos cada empresa nas listas oficiais da Controladoria-Geral da União (CGU) de empresas punidas por órgãos públicos de todo o Brasil. O alerta vermelho só aparece quando a punição valia para a Prefeitura de Palmas e estava em vigor na data em que a compra foi publicada. Punições de outros órgãos, que não impediam a empresa de contratar com Palmas, aparecem só como informação, com o motivo quando a lista informa. Isto não é acusação: é o que consta nas listas da CGU, coletadas em ${LIC.sancoes||LIC.quando}. Fonte das compras: ${lk('Portal Nacional de Contratações Públicas (PNCP)','https://pncp.gov.br/app/editais?q=&orgaos=24851511000185')}, coleta de ${LIC.quando}.</p>`;
 let tp='',n=20;const q=document.getElementById('lq'),u=document.getElementById('lu');
-const ver=()=>{const t=sem(q.value.trim());const f=L.filter(r=>(!tp||(tp=='ab'?st(r)?.[0]=='ab':r[2]==tp))&&(!u.value||r[1]==u.value)&&(!t||sem(r[0]).includes(t)));
-document.getElementById('lr').innerHTML=`<p class="lc-n">${f.length?fmt(f.length)+(f.length==1?' compra encontrada':' compras encontradas')+', das mais novas para as mais antigas':'Nenhuma compra encontrada com esses filtros.'}</p><ul class="lc-l">${f.slice(0,n).map(r=>{const s=st(r);return `<li><div class="lc-t"><span${SEM[r[2]]?' class="sl"':''}>${esc(r[3])}${SEM[r[2]]?' · sem licitação':''}</span>${s?`<span class="${s[0]}">${esc(s[1])}</span>`:''}</div><h3>${esc(r[0])}</h3><p class="lc-m">${esc(r[1])} · publicada em ${dt(r[5])} · nº ${esc(r[8])}</p>${r[4]?`<p class="lc-v num">${reais(r[4])}<small>valor estimado</small></p>`:''}<a href="https://pncp.gov.br/app/editais/${r[9]}" target="_blank" rel="noopener">Ver no portal oficial ↗</a></li>`}).join('')}</ul>${f.length>n?`<button class="more">Mostrar mais (${fmt(f.length-n)} restantes)</button>`:''}`;
-const b=document.querySelector('#lr .more');if(b)b.onclick=()=>{const i=n;n+=20;ver();document.querySelectorAll('#lr .lc-l>li')[i]?.querySelector('a')?.focus({preventScroll:true})}};
+const acha=(w,t,d)=>sem(w[0]).includes(t)||(d.length>=5&&w[1].includes(d));
+const compras=()=>{const t=sem(q.value.trim()),d=q.value.replace(/\D/g,'');const f=L.filter(r=>(!tp||(tp=='ab'?st(r)?.[0]=='ab':tp=='pr'?temProib(r):r[2]==tp))&&(!u.value||r[1]==u.value)&&(!t||sem(r[0]).includes(t)||(r[10]||[]).some(w=>acha(w,t,d))));
+document.getElementById('lr').innerHTML=`<p class="lc-n">${f.length?fmt(f.length)+(f.length==1?' compra encontrada':' compras encontradas')+', das mais novas para as mais antigas':'Nenhuma compra encontrada com esses filtros.'}</p><ul class="lc-l">${f.slice(0,n).map(r=>{const s=st(r);return `<li><div class="lc-t"><span${SEM[r[2]]?' class="sl"':''}>${esc(r[3])}${SEM[r[2]]?' · sem licitação':''}</span>${s?`<span class="${s[0]}">${esc(s[1])}</span>`:''}${temProib(r)?'<span class="ru">Empresa estava proibida</span>':''}</div><h3>${esc(r[0])}</h3><p class="lc-m">${esc(r[1])} · publicada em ${dt(r[5])} · nº ${esc(r[8])}</p>${r[4]?`<p class="lc-v num">${reais(r[4])}<small>valor estimado</small></p>`:''}${venc(r,s)}<a href="https://pncp.gov.br/app/editais/${r[9]}" target="_blank" rel="noopener">Ver no portal oficial ↗</a></li>`}).join('')}</ul>${f.length>n?`<button class="more">Mostrar mais (${fmt(f.length-n)} restantes)</button>`:''}`;
+const b=document.querySelector('#lr .more');if(b)b.onclick=()=>{const i=n;n+=20;compras();document.querySelectorAll('#lr .lc-l>li')[i]?.querySelector('a')?.focus({preventScroll:true})}};
+const ranking=()=>{const t=sem(q.value.trim()),d=q.value.replace(/\D/g,''),g=new Map();
+for(const r of L){if(u.value&&r[1]!=u.value)continue;for(const w of r[10]||[]){if(!w[1])continue;const k=w[1].slice(0,8);let x=g.get(k);if(!x)g.set(k,x={doc:w[1],nomes:{},v:0,c:[],pr:0});x.nomes[w[0]]=(x.nomes[w[0]]||0)+w[2];x.v+=w[2];x.c.push([r,w[2]]);if(proib(r,w))x.pr++}}
+let l=[...g.values()].map(x=>(x.nome=Object.keys(x.nomes).sort((a,b)=>b.length-a.length)[0],x)).sort((a,b)=>b.v-a.v);l.forEach((x,i)=>x.pos=i+1);
+const tot=l.reduce((a,x)=>a+x.v,0);if(t||d.length>=5)l=l.filter(x=>sem(x.nome).includes(t)||(d.length>=5&&x.doc.includes(d)));const mx=Math.max(1,...l.map(x=>x.v));
+document.getElementById('lr').innerHTML=`<p class="lc-n">${l.length?`${fmt(g.size)} empresas somam ${reais(tot)} em contratos com a Prefeitura${u.value?' nesta secretaria':''} desde 2025. Toque numa empresa para ver as compras.`:'Nenhuma empresa encontrada.'}</p><ol class="rk">${l.slice(0,n).map(x=>`<li><details><summary><span class="rk-p num">${x.pos}º</span><span class="rk-n"><b>${esc(x.nome)}</b><small>CNPJ ${cnpj(x.doc)} · ${x.c.length} ${x.c.length>1?'compras':'compra'}${x.pr?' · <em class="pn-x">contratou estando proibida</em>':''}</small><i><s style="width:${x.v/mx*100}%"></s></i></span><b class="rk-v num">${reais(x.v)}</b></summary><ul>${x.c.sort((a,b)=>b[1]-a[1]).map(([r,v])=>`<li><a href="https://pncp.gov.br/app/editais/${r[9]}" target="_blank" rel="noopener">${esc(r[0])}</a><span>${esc(r[1])} · ${dt(r[5])} · ${esc(r[3])}${v?' · '+reais(v):''}</span></li>`).join('')}</ul></details></li>`).join('')}</ol>${l.length>n?`<button class="more">Mostrar mais (${fmt(l.length-n)} restantes)</button>`:''}`;
+const b=document.querySelector('#lr .more');if(b)b.onclick=()=>{const i=n;n+=20;ranking();document.querySelectorAll('#lr .rk>li')[i]?.querySelector('summary')?.focus({preventScroll:true})}};
+const ver=aba=='empresas'?ranking:compras;
 q.oninput=()=>{n=20;ver()};u.onchange=()=>{n=20;ver()};
-document.getElementById('lt').onclick=ev=>{const c=ev.target.closest('.chip');if(!c)return;tp=c.dataset.k;n=20;document.querySelectorAll('#lt .chip').forEach(x=>x.classList.toggle('on',x==c));ver()};ver()}}
+const lt=document.getElementById('lt');if(lt)lt.onclick=ev=>{const c=ev.target.closest('.chip');if(!c)return;tp=c.dataset.k;n=20;lt.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));ver()};ver()}}
 
 let atual=null,rolagem=0,ultimo=0;
 const casa=h=>document.body.classList.toggle('home',h);
 function rota(){fechar();const h=location.hash.slice(1);if(atual==='')rolagem=ultimo;
-const eMapa=/^mapa(\/|$)/.test(h),eCmp=/^comparar(\/|$)/.test(h),eLic=h=='licitacoes';document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':eCmp?'comparar':eLic?'licitacoes':'inicio')));
-if(eLic){atual=h;casa(false);return paginaLicitacoes()}
+const eMapa=/^mapa(\/|$)/.test(h),eCmp=/^comparar(\/|$)/.test(h),eLic=/^licitacoes(\/|$)/.test(h);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':eCmp?'comparar':eLic?'licitacoes':'inicio')));
+if(eLic){atual=h;casa(false);return paginaLicitacoes(h.slice(11))}
 if(eCmp){atual=h;casa(false);return paginaComparar(h.slice(9))}
 if(eMapa){atual=h;casa(false);return paginaMapa(h.slice(5))}
 if(h=='regra'){atual=h;casa(false);return regra()}

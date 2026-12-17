@@ -64,9 +64,17 @@ for n, resp in (("a Câmara diz 100 e manda 60", lambda c: pg(60, 100)), ("pági
 # licitações (PNCP): dado ruim não entra, mas também não trava o resto do site (fica a lista anterior)
 t = (robo.SITE / "dados" / "licitacoes.js").read_text(encoding="utf-8"); lic = robo.json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
 for n, mexe in (("licitações cortadas", lambda l: l["itens"].__delitem__(slice(100, None))), ("licitação de outro órgão", lambda l: l["itens"][0].__setitem__(9, "00000000000000/2026/1")),
-                ("licitações fora de ordem", lambda l: l["itens"].reverse())):
+                ("licitações fora de ordem", lambda l: l["itens"].reverse()),
+                ("CPF de pessoa física no vencedor", lambda l: next(r for r in l["itens"] if r[10])[10][0].__setitem__(1, "12345678901")),
+                ("CPF no texto de uma punição", lambda l: next(r for r in l["itens"] if r[10])[10][0].__setitem__(slice(3, None), [[["CEIS", "x", "", "", "y", "TO", "", "1", "", "", "", "sócio 123.456.789-01"]]])),
+                ("compras sem vencedor", lambda l: [r.__setitem__(10, []) for r in l["itens"]])):
     l = copy.deepcopy(lic); mexe(l); m = robo.licitacoes.conferir(l, robo.HOJE); ruim += m is None
     print(("OK   " if m else "ERRO ") + n + " -> " + (f"recusada: {m}" if m else "aceita"))
+# motivo das punições em português simples, sem CPF
+for n, ok in (("motivo de fraude", robo.licitacoes.punicoes.motivo("LEI 14133 - ART. 155, IX", "") == ("Fraudou a licitação ou o contrato", "f")),
+              ("motivo anticorrupção", robo.licitacoes.punicoes.motivo("LEI 12846 - ART. 5, IV, D", "")[1] == "a"),
+              ("CPF apagado do texto do órgão", "123" not in robo.licitacoes.punicoes.limpa_obs("Fraude na entrega, sócio 123.456.789-01 assinou"))):
+    ruim += not ok; print(("OK   " if ok else "ERRO ") + n)
 caso("licitações ruins mantêm a lista anterior", lambda b: b.__setitem__("lic", dict(quando="x", itens=[])), espera_barrar=False)
 m = simular(copy.deepcopy(base)); ruim += m is not None or foto() != antes
 print(("ERRO " if m else "OK   ") + "coleta normal -> " + (f"barrado: {m}" if m else "aceita"))

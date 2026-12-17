@@ -66,7 +66,10 @@ def coletar():
     except salarios.Ruim as e: raise Barrado(str(e))
     print(f"salários até {sal['ate']}: R$ {sal['total']:,.2f}")
     print(f"{len(vers)} vereadores na lista da Câmara; {len(vot)} votações")
-    try: lic = licitacoes.coletar(HOJE)
+    try:
+        t = (SITE / "dados" / "licitacoes.js").read_text(encoding="utf-8"); anterior = json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+    except (OSError, ValueError): anterior = None
+    try: lic = licitacoes.coletar(HOJE, anterior)
     except licitacoes.Ruim as e: lic = None; avisar(f"⚠️ Licitações não atualizadas hoje (fica a última versão boa): {e}")
     return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal, lic=lic)
 
