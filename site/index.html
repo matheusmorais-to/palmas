@@ -209,7 +209,7 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 .rows a small{display:block;color:var(--mute);font-size:15px}
 .in .chips{flex-wrap:wrap;margin:14px 0;padding:0;overflow:visible}
 .in .chips button{border:1px solid var(--hair);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
-.in .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.in .chips .chip.on,.in .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .g summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:2px 12px;align-items:baseline;list-style:none;padding:16px 0}
 .g summary::-webkit-details-marker{display:none}.g summary::after{content:"+";grid-area:1/3;font-size:24px;line-height:1;text-align:right}.g[open] summary::after{content:"–"}
 .g summary b{font-size:19px;line-height:1.25}.g summary em{font-style:normal;font-family:var(--display);font-weight:800;font-size:22px}.g summary span{grid-column:1/-1;font-weight:400;color:var(--mute);font-size:15px;line-height:1.4}
@@ -280,11 +280,16 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 .mp-sel{font:inherit;font-weight:600;padding:11px 14px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;width:min(100%,360px);margin:4px 0 14px}
 .leaflet-popup-content{font-family:var(--body);font-size:14px;margin:10px 14px}.leaflet-popup-content b{font-family:var(--display)}
 .regra{padding-left:26px;max-width:62ch}.regra li{margin-bottom:14px}
+.tb-pf{background:var(--soft);border-radius:16px;padding:14px 16px;margin:16px 0 4px}.tb-pf h2{font-size:17px;margin:0 0 4px}.tb-pf>p{font-size:13.5px;color:var(--mute);margin:0 0 10px}.tb-pf ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.tb-pf li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:#fff;border-radius:10px;padding:8px 12px}.tb-pf li b{font-family:var(--display);font-size:16px}.tb-pf li span{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--soft)}.tb-pf li small{font-size:12.5px;color:var(--mute);margin-left:auto}.tb-pf .ab,.lc-t .ab{background:#e3f6e8;color:#11632e}.tb-pf .sl{background:#fff4d6;color:#7a5200}.tb-pf .ru{background:#fde8e8;color:#9b1c1c}
+.tb-d{font-size:13.5px;color:var(--mute);margin:6px 0 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tb-i{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.lc-l .tb-i li{border:0;padding:0;background:none;border-radius:0}.tb-i p{font-size:14px;margin:4px 0 0;overflow-wrap:anywhere}.tb-i ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}.lc-l .tb-i ul li{list-style:disc;margin:4px 0;overflow-wrap:anywhere}
+.tb-k{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--soft);color:var(--ink)}.tb-k.rec{background:#e7f0ff;color:#1d4ed8}.tb-k.det,.tb-k.ressalva,.tb-k.alerta{background:#fff4d6;color:#7a5200}.tb-k.multa,.tb-k.debito{background:#fde8e8;color:#9b1c1c}
+.tb-m{margin:0 0 10px}.tb-m summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}.tb-h{font-size:20px;margin:28px 0 0}
+@media(max-width:440px){.tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-left:4px;padding-right:4px}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:none}}
 @media(prefers-reduced-motion:reduce){.cat{transition:none}.live i{animation:none}}
 </style></head><body class="home">
 <div class="wrap">
 <header class="bar" id="bar"><a class="logo" href="#inicio" aria-label="Radar Palmas, página inicial"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16181d"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6"/><path d="M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z" fill="#ffd23f" fill-opacity=".85"/><circle cx="16" cy="16" r="2.4" fill="#ffd23f"/></svg><span>Radar Palmas</span></a><a class="ig" href="https://www.instagram.com/matheusmorais.to/" target="_blank" rel="noopener" aria-label="Instagram de Matheus Morais, @matheusmorais.to"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>@matheusmorais.to</span></a></header>
-<nav class="tabs" id="tabs" aria-label="Seções"><a href="#inicio" data-t="inicio">Início</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#comparar" data-t="comparar">Comparar</a><a href="#licitacoes" data-t="licitacoes">Licitações</a></nav>
+<nav class="tabs" id="tabs" aria-label="Seções"><a href="#inicio" data-t="inicio">Início</a><a href="#mapa" data-t="mapa">Mapa</a><a href="#comparar" data-t="comparar">Comparar</a><a href="#licitacoes" data-t="licitacoes">Licitações</a><a href="#tribunais" data-t="tribunais">Tribunais</a></nav>
 <main id="app"><p style="padding:30px 0">Carregando…</p></main>
 <footer><p>Radar Palmas é um projeto independente, sem vínculo com a Câmara, com a Prefeitura ou com partido.</p><p id="quando"></p><p>Feito por Matheus Morais. Siga no Instagram: <a class="ig-f" href="https://www.instagram.com/matheusmorais.to/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@matheusmorais.to</a></p></footer>
 </div>
@@ -683,10 +688,47 @@ const ver=aba=='empresas'?ranking:compras;
 q.oninput=()=>{n=20;ver()};u.onchange=()=>{n=20;ver()};
 const lt=document.getElementById('lt');if(lt)lt.onclick=ev=>{const c=ev.target.closest('.chip');if(!c)return;tp=c.dataset.k;n=20;lt.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));ver()};ver()}}
 
+function paginaTribunais(){document.title='Tribunais de Contas | Radar Palmas';
+app.innerHTML=`<div class="in"><span class="eye">Tribunais de Contas</span><h1>O que os Tribunais de Contas decidiram sobre a Prefeitura de Palmas</h1>
+<p class="lede" style="max-width:640px">As decisões do Tribunal de Contas do Estado (TCE-TO) sobre a Prefeitura, as secretarias e os órgãos de Palmas desde 2023, com as recomendações e as ordens que o Tribunal deu. No fim da página, as decisões do Tribunal de Contas da União (TCU).</p><div id="tb"><p class="lc-n">Carregando…</p></div></div>`;scrollTo(0,0);
+js('dados/tribunais.js').then(()=>{if(location.hash.startsWith('#tribunais'))monta()},()=>{const e=document.getElementById('tb');if(e)e.innerHTML='<p class="cp-note">Não foi possível carregar as decisões. Confira sua internet e abra de novo.</p>'});
+function monta(){const L=TRIB.tce,U=TRIB.tcu,dt=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+const NOME={rec:'Recomendação',det:'Determinação',multa:'Multa',debito:'Devolver dinheiro',ressalva:'Ressalvas',parecer:'Parecer',julg:'Julgamento',alerta:'Alerta'};
+const ASS={'Sicap':'Envio de dados ao TCE (SICAP)','Outros':'Outros processos','Prestação de contas de ordenador':'Contas de secretaria ou órgão','Prestação de contas do prefeito':'Contas anuais do prefeito'};
+const ass=a=>ASS[a]||a;
+const cor=s=>/rejeit|irregular|procedente$/i.test(s)&&!/improcedente/i.test(s)?'ru':/ressalva/i.test(s)?'sl':/aprovad|regulares|improcedente/i.test(s)?'ab':'';
+const tem=(r,...k)=>r[7].some(i=>k.includes(i[0]));
+const URL=id=>'https://www.tceto.tc.br/sistemas_scp2/blank_visualiza_doc_ext/blank_visualiza_doc_ext.php?IdDocLer='+id+'&juris=33e007d38ab87c3dfa00547b935bdc11';
+const item=([k,t,sb])=>`<li><span class="tb-k ${k}">${NOME[k]}</span>${t?`<p>${esc(t)}</p>`:''}${sb.length?`<ul>${sb.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>`:''}</li>`;
+const itens=r=>{const x=r[7];if(!x.length)return r[8]?`<p class="tb-d">${esc(r[8])}</p>`:'';const a=x.slice(0,2),b=x.slice(2);return `<ul class="tb-i">${a.map(item).join('')}</ul>${b.length?`<details class="tb-m"><summary>Ver mais ${b.length} ${b.length>1?'itens':'item'} da decisão</summary><ul class="tb-i">${b.map(item).join('')}</ul></details>`:''}`};
+const nRec=L.reduce((a,r)=>a+r[7].filter(i=>i[0]=='rec'||i[0]=='det').reduce((s,i)=>s+Math.max(1,i[2].length),0),0),nMul=L.filter(r=>tem(r,'multa','debito')).length;
+const PF=L.filter(r=>r[10]=='prefeito').map(r=>[(r[5].match(/\d{4}/)||[''])[0],r]).sort((a,b)=>b[0].localeCompare(a[0]));
+const org=[...new Set(L.map(r=>r[3]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+const TP=[['','Todas'],['prefeito','Contas do prefeito'],['rec','Com recomendações ou ordens'],['multa','Com multa'],['camara','Câmara Municipal']];
+const e=document.getElementById('tb');
+e.innerHTML=`<div class="stats num"><div class="stat"><b>${fmt(L.length)}</b><span>decisões do TCE-TO sobre órgãos de Palmas desde 2023</span></div><div class="stat"><b>${fmt(nRec)}</b><span>recomendações e ordens à Prefeitura e aos órgãos</span></div><div class="stat"><b>${fmt(nMul)}</b><span>decisões com multa ou devolução de dinheiro</span></div><div class="stat"><b>${fmt(PF.length)}</b><span>pareceres sobre as contas anuais do prefeito</span></div></div>
+${PF.length?`<div class="tb-pf"><h2>Contas anuais do prefeito</h2><p>Todo ano o TCE-TO dá um parecer sobre as contas da Prefeitura. Quem julga de fato é a Câmara Municipal, com base nesse parecer.</p><ul>${PF.map(([a,r])=>`<li><b class="num">${a}</b><span class="${cor(r[6])}">${esc(r[6].replace(' (parecer)',''))}</span><small>parecer de ${dt(r[0])}</small></li>`).join('')}</ul></div>`:''}
+<div class="lc-f"><label class="search">${svg(IC.lupa,20)}<span class="sr">Buscar</span><input id="tq" type="search" placeholder="Busque: merenda, limpeza urbana, saúde, multa…" autocomplete="off"></label>
+<label><span class="sr">Órgão</span><select id="tu"><option value="">Todos os órgãos de Palmas</option>${org.map(u=>`<option>${esc(u)}</option>`).join('')}</select></label></div>
+<ul class="chips" id="tt">${TP.map(([k,t],j)=>`<li><button class="chip${j?'':' on'}" data-k="${k}">${t}</button></li>`).join('')}</ul>
+<div id="tr"></div>
+<h2 class="tb-h">Tribunal de Contas da União (TCU)</h2>
+<p class="cp-note">O TCU só analisa dinheiro federal, como convênios e repasses da União. Desde 2021 ele julgou ${U.length==1?'1 processo':U.length+' processos'} em que o órgão analisado é o Município de Palmas:</p>
+<ul class="lc-l">${U.map(r=>`<li><div class="lc-t"><span>${esc(r[2])}</span>${r[4]?`<span class="${cor(r[4])}">${esc(r[4])}</span>`:''}</div><h3>Município de Palmas</h3><p class="lc-m">${esc(r[1])} · julgado em ${dt(r[0])}</p>${r[3]?`<p class="tb-d">${esc(r[3])}</p>`:''}${r[5].length?`<ul class="tb-i">${r[5].map(item).join('')}</ul>`:`<p class="tb-d">${esc(r[7])}</p>`}${lk('Ler a decisão completa no TCU',r[6])}</li>`).join('')}</ul>
+<p class="cp-note"><b>Como ler:</b> recomendação é uma orientação do Tribunal. Determinação é uma ordem que o órgão tem que cumprir, e o Tribunal pode conferir depois. A multa é aplicada à pessoa que era responsável, não à Prefeitura. "Contas de secretaria ou órgão" são as contas de cada secretário ou gestor, que o próprio TCE julga. Os textos são copiados das decisões oficiais, só sem os CPFs.</p>
+<p class="cp-note"><b>De onde vêm os dados:</b> ${lk('pesquisa de decisões do TCE-TO','https://jurisprudencia.tceto.tc.br/pesquisa-decisoes')} e ${lk('pesquisa de acórdãos do TCU','https://pesquisa.apps.tcu.gov.br/')}, coletadas em ${TRIB.quando}. A busca do TCE-TO não separa as decisões por órgão, então alguma decisão pode ter ficado de fora. Se um texto mudou, vale o do Tribunal.</p>`;
+let tp='',n=15;const q=document.getElementById('tq'),u=document.getElementById('tu'),tt=document.getElementById('tt');
+const lista=()=>{const t=sem(q.value.trim());const f=L.filter(r=>(!tp||(tp=='rec'?tem(r,'rec','det','ressalva'):tp=='multa'?tem(r,'multa','debito'):r[10]==tp))&&(!u.value||r[3]==u.value)&&(!t||sem(r[3]+' '+ass(r[4])+' '+r[5]+' '+r[8]+' '+r[7].map(i=>i[1]+' '+i[2].join(' ')).join(' ')).includes(t)));
+document.getElementById('tr').innerHTML=`<p class="lc-n">${f.length?fmt(f.length)+(f.length==1?' decisão encontrada':' decisões encontradas')+', das mais novas para as mais antigas':'Nenhuma decisão encontrada com esses filtros.'}</p><ul class="lc-l">${f.slice(0,n).map(r=>`<li><div class="lc-t"><span>${esc(ass(r[4]))}</span>${r[6]?`<span class="${cor(r[6])}">${esc(r[6].replace(' (parecer)',''))}</span>`:''}${tem(r,'multa','debito')?'<span class="ru">Multa</span>':''}</div><h3>${esc(r[3])}</h3><p class="lc-m">${esc(r[1])} · ${esc(r[2])} · julgado em ${dt(r[0])}</p>${r[5]?`<p class="tb-d">${esc(r[5])}</p>`:''}${itens(r)}${lk('Ler a decisão completa no TCE-TO',URL(r[9]))}</li>`).join('')}</ul>${f.length>n?'<button class="more">Ver mais decisões</button>':''}`;
+const b=document.querySelector('#tr .more');if(b)b.onclick=()=>{const i=n;n+=15;lista();document.querySelectorAll('#tr .lc-l>li')[i]?.querySelector('a')?.focus({preventScroll:true})}};
+q.oninput=()=>{n=15;lista()};u.onchange=()=>{n=15;lista()};
+tt.onclick=ev=>{const c=ev.target.closest('.chip');if(!c)return;tp=c.dataset.k;n=15;tt.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));lista()};lista()}}
+
 let atual=null,rolagem=0,ultimo=0;
 const casa=h=>document.body.classList.toggle('home',h);
 function rota(){fechar();const h=location.hash.slice(1);if(atual==='')rolagem=ultimo;
-const eMapa=/^mapa(\/|$)/.test(h),eCmp=/^comparar(\/|$)/.test(h),eLic=/^licitacoes(\/|$)/.test(h);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':eCmp?'comparar':eLic?'licitacoes':'inicio')));
+const eMapa=/^mapa(\/|$)/.test(h),eCmp=/^comparar(\/|$)/.test(h),eLic=/^licitacoes(\/|$)/.test(h),eTrib=h=='tribunais';document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t==(eMapa?'mapa':eCmp?'comparar':eLic?'licitacoes':eTrib?'tribunais':'inicio')));{const t=document.getElementById('tabs'),a=t.querySelector('a.on');if(a&&t.scrollWidth>t.clientWidth)t.scrollLeft=a.offsetLeft-(t.clientWidth-a.offsetWidth)/2}
+if(eTrib){atual=h;casa(false);return paginaTribunais()}
 if(eLic){atual=h;casa(false);return paginaLicitacoes(h.slice(11))}
 if(eCmp){atual=h;casa(false);return paginaComparar(h.slice(9))}
 if(eMapa){atual=h;casa(false);return paginaMapa(h.slice(5))}

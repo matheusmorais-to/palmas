@@ -75,6 +75,19 @@ for n, ok in (("motivo de fraude", robo.licitacoes.punicoes.motivo("LEI 14133 - 
               ("motivo anticorrupção", robo.licitacoes.punicoes.motivo("LEI 12846 - ART. 5, IV, D", "")[1] == "a"),
               ("CPF apagado do texto do órgão", "123" not in robo.licitacoes.punicoes.limpa_obs("Fraude na entrega, sócio 123.456.789-01 assinou"))):
     ruim += not ok; print(("OK   " if ok else "ERRO ") + n)
+# Tribunais de Contas: dado ruim não entra (fica a lista anterior) e CPF nunca passa
+t = (robo.SITE / "dados" / "tribunais.js").read_text(encoding="utf-8"); trib = robo.json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+for n, mexe in (("decisões cortadas", lambda d: d["tce"].__delitem__(slice(30, None))), ("decisão de órgão de outra cidade", lambda d: d["tce"][0].__setitem__(3, "Prefeitura Municipal de Gurupi")),
+                ("decisões fora de ordem", lambda d: d["tce"].reverse()), ("sumiram as contas do prefeito", lambda d: d.__setitem__("tce", [r for r in d["tce"] if r[10] != "prefeito"])),
+                ("CPF com pontos numa decisão", lambda d: d["tce"][0][7].append(["multa", "Aplicar multa a Fulano, CPF 123.456.789-01", []])),
+                ("CPF sem pontos numa decisão", lambda d: d["tce"][0][7].append(["multa", "Aplicar multa a Fulano, 12345678901, Secretário", []]))):
+    d = copy.deepcopy(trib); mexe(d); m = robo.tribunais.conferir(d, robo.HOJE); ruim += m is None
+    print(("OK   " if m else "ERRO ") + n + " -> " + (f"recusada: {m}" if m else "aceita"))
+for n, ok in (("CPF apagado do texto da decisão", "12345678901" not in robo.tribunais.limpa("aos senhores Fulano de Tal, 12345678901, Secretário Municipal") and "123.456" not in robo.tribunais.limpa("Fulano - CPF: 123.456.789-01")),
+              ("decisão de órgão do Estado não entra", not robo.tribunais.de_palmas("HOSPITAL GERAL DE PALMAS - SECRETARIA DE ESTADO DA SAÚDE")),
+              ("ordem interna do Tribunal fica de fora", robo.tribunais.itens("8.1. Determinar à Secretaria da Segunda Câmara que publique a decisão.\n8.2. Recomendar ao gestor que melhore o controle.") == [["rec", "Recomendar ao gestor que melhore o controle.", []]])):
+    ruim += not ok; print(("OK   " if ok else "ERRO ") + n)
+caso("tribunais ruins mantêm a lista anterior", lambda b: b.__setitem__("trib", dict(quando="x", tce=[], tcu=[])), espera_barrar=False)
 caso("licitações ruins mantêm a lista anterior", lambda b: b.__setitem__("lic", dict(quando="x", itens=[])), espera_barrar=False)
 m = simular(copy.deepcopy(base)); ruim += m is not None or foto() != antes
 print(("ERRO " if m else "OK   ") + "coleta normal -> " + (f"barrado: {m}" if m else "aceita"))

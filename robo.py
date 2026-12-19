@@ -8,7 +8,7 @@ Saída 0: pode publicar. Saída 1: barrado, a pasta site/ não foi tocada.
 """
 import json, re, shutil, subprocess, sys, tempfile, time, datetime, collections, os
 from pathlib import Path
-import montar, salarios, licitacoes
+import montar, salarios, licitacoes, tribunais
 
 AQUI = Path(__file__).resolve().parent
 SITE = AQUI / "site"
@@ -71,7 +71,9 @@ def coletar():
     except (OSError, ValueError): anterior = None
     try: lic = licitacoes.coletar(HOJE, anterior)
     except licitacoes.Ruim as e: lic = None; avisar(f"⚠️ Licitações não atualizadas hoje (fica a última versão boa): {e}")
-    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal, lic=lic)
+    try: trib = tribunais.coletar(HOJE)
+    except tribunais.Ruim as e: trib = None; avisar(f"⚠️ Decisões dos Tribunais de Contas não atualizadas hoje (fica a última versão boa): {e}")
+    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal, lic=lic, trib=trib)
 
 # ---------- 2. a coleta está inteira? ----------
 def conferir_coleta(b):
@@ -123,6 +125,8 @@ def conferir_site(pasta, b):
     exige(all(len(v.get("temas", [])) == 4 and sum(v["temas"]) <= sum(v["grupos"]) for v in r["vereadores"]) and sum(sum(v["temas"]) for v in r["vereadores"]) >= 1000, "a contagem por assunto (saúde, educação...) veio estranha")
     lc = pasta / "dados" / "licitacoes.js"; exige(lc.exists(), "as licitações sumiram do site")
     t = lc.read_text(encoding="utf-8"); motivo = licitacoes.conferir(json.loads(t[t.index("=") + 1:].rstrip().rstrip(";")), HOJE); exige(not motivo, f"licitações: {motivo}")
+    tb = pasta / "dados" / "tribunais.js"; exige(tb.exists(), "as decisões dos Tribunais de Contas sumiram do site")
+    t = tb.read_text(encoding="utf-8"); motivo = tribunais.conferir(json.loads(t[t.index("=") + 1:].rstrip().rstrip(";")), HOJE); exige(not motivo, f"tribunais: {motivo}")
     for f in (pasta / "dados").glob("*.js"): exige("email_publico" not in f.read_text(encoding="utf-8"), "dado que não devia sair no site")
     return r, p, busca
 
@@ -167,6 +171,11 @@ def rodar(b, aceitar=False, gravar=True):
         else:
             if b.get("lic"): avisar(f"⚠️ Licitações não atualizadas hoje (fica a última versão boa): {motivo}")
             if (SITE / "dados" / "licitacoes.js").exists(): shutil.copy(SITE / "dados" / "licitacoes.js", novo / "dados" / "licitacoes.js")
+        motivo = tribunais.conferir(b["trib"], HOJE) if b.get("trib") else "não vieram"
+        if not motivo: montar.gravar("tribunais.js", "var TRIB", montar.J(b["trib"]))
+        else:
+            if b.get("trib"): avisar(f"⚠️ Decisões dos Tribunais de Contas não atualizadas hoje (fica a última versão boa): {motivo}")
+            if (SITE / "dados" / "tribunais.js").exists(): shutil.copy(SITE / "dados" / "tribunais.js", novo / "dados" / "tribunais.js")
         agora = conferir_site(novo, b)
         estranho = comparar(antes, agora)
         if estranho and aceitar: print("aceito por uma pessoa: " + "; ".join(estranho))

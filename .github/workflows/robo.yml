@@ -42,5 +42,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site licitacoes-vencedores.json
+          git add site licitacoes-vencedores.json tribunais-decisoes.json
           git diff --cached --quiet || { git commit -qm "Dados de $(TZ=America/Araguaina date +%d/%m/%Y)"; git push; }
