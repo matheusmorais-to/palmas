@@ -8,7 +8,7 @@ Saída 0: pode publicar. Saída 1: barrado, a pasta site/ não foi tocada.
 """
 import json, re, shutil, subprocess, sys, tempfile, time, datetime, collections, os
 from pathlib import Path
-import montar, salarios, licitacoes, tribunais
+import montar, salarios, licitacoes, tribunais, emendas
 
 AQUI = Path(__file__).resolve().parent
 SITE = AQUI / "site"
@@ -73,7 +73,9 @@ def coletar():
     except licitacoes.Ruim as e: lic = None; avisar(f"⚠️ Licitações não atualizadas hoje (fica a última versão boa): {e}")
     try: trib = tribunais.coletar(HOJE)
     except tribunais.Ruim as e: trib = None; avisar(f"⚠️ Decisões dos Tribunais de Contas não atualizadas hoje (fica a última versão boa): {e}")
-    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal, lic=lic, trib=trib)
+    try: em = emendas.coletar(HOJE)
+    except Exception as e: em = None; avisar(f"⚠️ Emendas dos vereadores não atualizadas hoje (fica a última versão boa): {e}")
+    return dict(quando=HOJE.strftime("%d/%m/%Y"), mats=mats, vers=vers, votacoes=len(vot), salario=sal, lic=lic, trib=trib, em=em)
 
 # ---------- 2. a coleta está inteira? ----------
 def conferir_coleta(b):
@@ -127,6 +129,8 @@ def conferir_site(pasta, b):
     t = lc.read_text(encoding="utf-8"); motivo = licitacoes.conferir(json.loads(t[t.index("=") + 1:].rstrip().rstrip(";")), HOJE); exige(not motivo, f"licitações: {motivo}")
     tb = pasta / "dados" / "tribunais.js"; exige(tb.exists(), "as decisões dos Tribunais de Contas sumiram do site")
     t = tb.read_text(encoding="utf-8"); motivo = tribunais.conferir(json.loads(t[t.index("=") + 1:].rstrip().rstrip(";")), HOJE); exige(not motivo, f"tribunais: {motivo}")
+    em = pasta / "dados" / "emendas.js"; exige(em.exists(), "as emendas dos vereadores sumiram do site")
+    t = em.read_text(encoding="utf-8"); motivo = emendas.conferir(json.loads(t[t.index("=") + 1:].rstrip().rstrip(";")), HOJE); exige(not motivo, f"emendas: {motivo}")
     for f in (pasta / "dados").glob("*.js"): exige("email_publico" not in f.read_text(encoding="utf-8"), "dado que não devia sair no site")
     return r, p, busca
 
@@ -176,6 +180,15 @@ def rodar(b, aceitar=False, gravar=True):
         else:
             if b.get("trib"): avisar(f"⚠️ Decisões dos Tribunais de Contas não atualizadas hoje (fica a última versão boa): {motivo}")
             if (SITE / "dados" / "tribunais.js").exists(): shutil.copy(SITE / "dados" / "tribunais.js", novo / "dados" / "tribunais.js")
+        motivo = "não vieram"
+        if b.get("em"):
+            t = (novo / "dados" / "resumo.js").read_text(encoding="utf-8")
+            atuais = [v["nome"] for v in json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))["vereadores"]]
+            b["em"] = emendas.do_mandato(b["em"], atuais); motivo = emendas.conferir(b["em"], HOJE)
+        if not motivo: montar.gravar("emendas.js", "var EM", montar.J(b["em"]))
+        else:
+            if b.get("em"): avisar(f"⚠️ Emendas dos vereadores não atualizadas hoje (fica a última versão boa): {motivo}")
+            if (SITE / "dados" / "emendas.js").exists(): shutil.copy(SITE / "dados" / "emendas.js", novo / "dados" / "emendas.js")
         agora = conferir_site(novo, b)
         estranho = comparar(antes, agora)
         if estranho and aceitar: print("aceito por uma pessoa: " + "; ".join(estranho))

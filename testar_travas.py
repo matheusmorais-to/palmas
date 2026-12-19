@@ -87,6 +87,19 @@ for n, ok in (("CPF apagado do texto da decisão", "12345678901" not in robo.tri
               ("decisão de órgão do Estado não entra", not robo.tribunais.de_palmas("HOSPITAL GERAL DE PALMAS - SECRETARIA DE ESTADO DA SAÚDE")),
               ("ordem interna do Tribunal fica de fora", robo.tribunais.itens("8.1. Determinar à Secretaria da Segunda Câmara que publique a decisão.\n8.2. Recomendar ao gestor que melhore o controle.") == [["rec", "Recomendar ao gestor que melhore o controle.", []]])):
     ruim += not ok; print(("OK   " if ok else "ERRO ") + n)
+# emendas dos vereadores: dado ruim não entra (fica a lista anterior) e CPF nunca passa
+t = (robo.SITE / "dados" / "emendas.js").read_text(encoding="utf-8"); em = robo.json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+for n, mexe in (("emendas cortadas", lambda d: d["emendas"].__delitem__(slice(20, None))), ("emenda de 2019", lambda d: d["emendas"][0].__setitem__(0, 2019)),
+                ("emenda sem vereador", lambda d: [e.__setitem__(2, ["Fulano"]) for e in d["emendas"][:40]]),
+                ("CPF no texto de uma emenda", lambda d: d["emendas"][0].__setitem__(4, "Repasse a Fulano, CPF 123.456.789-01")),
+                ("CPF no nome de quem recebeu", lambda d: d["empresas"][0].__setitem__(1, "Fulano de Tal 12345678901")),
+                ("CNPJ estranho", lambda d: d["empresas"][0].__setitem__(0, "123"))):
+    d = copy.deepcopy(em); mexe(d); m = robo.emendas.conferir(d, robo.HOJE); ruim += m is None
+    print(("OK   " if m else "ERRO ") + n + " -> " + (f"recusada: {m}" if m else "aceita"))
+for n, ok in (("CPF de MEI some do nome", "123" not in robo.emendas.nome_emp("FULANO DE TAL 12345678901")),
+              ("ex-vereador sai das emendas", all(e[2] == ["Folha"] for e in robo.emendas.do_mandato(dict(emendas=[[2025, "1", ["Mauro Lacerda"], "x", "x", 1, 0, "x"], [2025, "2", ["Folha"], "x", "x", 1, 0, "x"]], empresas=[]), ["Folha"])["emendas"]))):
+    ruim += not ok; print(("OK   " if ok else "ERRO ") + n)
+caso("emendas ruins mantêm a lista anterior", lambda b: b.__setitem__("em", dict(quando="x", emendas=[], empresas=[], pf=[0, 0])), espera_barrar=False)
 caso("tribunais ruins mantêm a lista anterior", lambda b: b.__setitem__("trib", dict(quando="x", tce=[], tcu=[])), espera_barrar=False)
 caso("licitações ruins mantêm a lista anterior", lambda b: b.__setitem__("lic", dict(quando="x", itens=[])), espera_barrar=False)
 m = simular(copy.deepcopy(base)); ruim += m is not None or foto() != antes
