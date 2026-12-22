@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
 <!-- radarpalmas.com --><meta charset="utf-8">
 <title>Radar Palmas</title>
-<meta name="claude:search" content="Site para celular com busca por rua ou bairro que mostra, com dados da Câmara Municipal de Palmas, as propostas de cada vereador. A pessoa busca um nome, abre a página dele e toca nos números para conferir na fonte. Fundo branco, letras grandes e linguagem simples.">
+<meta name="claude:search" content="Site para celular com busca por rua ou bairro que mostra, com dados da Câmara Municipal de Palmas, as propostas de cada vereador. A pessoa busca um nome, abre a página dele e toca nos números para conferir na fonte. Tem abas de licitações, tribunais de contas e emendas, com quem recebeu o dinheiro e quais dirigentes já tiveram cargo público. Fundo branco, letras grandes e linguagem simples.">
 <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='15' fill='%2316181d'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.6'/><circle cx='16' cy='16' r='5' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='1.6'/><path d='M16 16 L16 1 A15 15 0 0 1 28.99 8.5 Z' fill='%23ffd23f' fill-opacity='.85'/><circle cx='16' cy='16' r='2.4' fill='%23ffd23f'/></svg>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +286,16 @@ summary{padding:13px 0;cursor:pointer;font-weight:700}
 .em-al{margin:0 14px 10px 56px;padding:10px 12px;background:#fff4d6;color:#5c4100;border-radius:12px;font-size:13px;line-height:1.4}
 .em-h{margin:4px 14px 8px 56px;font-size:12.5px;font-weight:700;color:var(--mute)}
 .em-pf{margin:0;padding:0 14px 10px 56px;font-size:13.5px;font-weight:600}
+.cp-box{margin:18px 0 22px;padding:16px 18px;border:1px solid var(--hair,#e6eaee);border-top:5px solid var(--bad);border-radius:16px;box-shadow:var(--shadow)}
+.cp-box h2{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15;margin:0 0 6px}.cp-in{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.cp-ls{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cp-ls button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;width:100%;padding:10px 12px;border-radius:12px;background:#fdecea}
+.cp-ls button:hover{background:#fbdcd8}.cp-ls button:focus-visible{outline:2.5px solid var(--b);outline-offset:2px}.cp-ls b{font-size:16px}.cp-ls span{font-size:13.5px;color:var(--ink)}.cp-ls .cp-g{font-weight:700;color:var(--bad)}
+.cp-tag{display:inline-block;margin:2px 0;font-size:12px;font-weight:700;color:var(--bad);background:#fdecea;border-radius:99px;padding:1px 9px}
+.cp-v{margin:0 14px 12px 56px;padding:10px 12px;border:1.5px solid #f5c2bd;background:#fff8f7;border-radius:12px}.cp-t{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--bad)}
+.rk .cp-v ul{display:block;padding:0 0 0 12px;margin:0;border-left:3px solid #fdecea}.rk .cp-v li{display:block;padding:6px 0;border:0}.cp-v p{margin:0}
+.cp-casa{font-size:13px;font-weight:700}.cp-per{font-size:12px;font-weight:600;color:var(--bad);background:#fdecea;border-radius:99px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.cp-gab{font-size:14.5px;font-weight:700}.cp-tx{font-size:13.5px}.cp-src{font-size:12.5px;color:var(--mute)}.cp-v .cp-src a{display:inline;padding:0;margin:0;min-height:0}.cp-obs{margin-top:6px!important;font-size:12.5px;background:#fff3e0;border-radius:8px;padding:6px 10px}
+@media (max-width:560px){.cp-v{margin-left:14px}}
 .em-dv{margin:0 14px 12px 56px;padding:10px 12px;background:var(--soft);border-radius:12px}
 .em-dv>p{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--mute)}
 .rk .em-dv ul{padding:0;gap:6px}.em-dv li{display:flex;align-items:center;gap:8px;font-size:13.5px}
@@ -713,7 +723,7 @@ const lt=document.getElementById('lt');if(lt)lt.onclick=ev=>{const c=ev.target.c
 function paginaEmendas(aba){const rec=aba=='quem-recebe';document.title=(rec?'Quem mais recebe das emendas':'Emendas dos vereadores')+' | Radar Palmas';
 app.innerHTML=`<div class="in"><span class="eye">Emendas</span><h1>Para onde os vereadores mandam o dinheiro das emendas</h1>
 <p class="lede" style="max-width:640px">Todo ano cada vereador escolhe para onde vai uma parte do orçamento da Prefeitura: são as emendas parlamentares. Aqui está quanto já foi pago com as emendas dos vereadores deste mandato desde 2025 e quem recebeu o dinheiro.</p><div id="em"><p class="lc-n">Carregando…</p></div></div>`;scrollTo(0,0);
-js('dados/emendas.js').then(()=>{if(location.hash.startsWith('#emendas'))monta()},()=>{const e=document.getElementById('em');if(e)e.innerHTML='<p class="cp-note">Não foi possível carregar as emendas. Confira sua internet e abra de novo.</p>'});
+Promise.all([js('dados/emendas.js'),js('dados/vinculos.js').catch(()=>{})]).then(()=>{if(location.hash.startsWith('#emendas'))monta()},()=>{const e=document.getElementById('em');if(e)e.innerHTML='<p class="cp-note">Não foi possível carregar as emendas. Confira sua internet e abra de novo.</p>'});
 function monta(){const E=EM.emendas,P=EM.empresas,dt=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
 const cnpj=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
 const VV={};for(const v of R.vereadores)VV[v.nome]=v;
@@ -722,6 +732,11 @@ const nm=n=>VV[n]?`<a href="#${VV[n].slug}">${esc(n)}</a>`:esc(n);
 const anos=[...new Set(E.map(e=>e[0]))].sort((a,b)=>b-a);
 const SC=s=>/Concluída/.test(s)?'ab':/Cancelada|rejeitada|Impedida/.test(s)?'ru':/execução|prestação/.test(s)?'sl':'';
 const mi=v=>'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' milhões';const tR=P.reduce((a,p)=>a+p[2],0),nPg=P.reduce((a,p)=>a+p[5].length,0),nV=new Set(P.flatMap(p=>p[5].flatMap(x=>x[2]))).size;
+const VP=(typeof VINC!='undefined'&&VINC.pessoas)||{};
+const cpCargos=c=>`<li><p class="cp-casa">${esc(c.casa)} <span class="cp-per">${esc(c.per)}</span></p><p class="cp-gab">${esc(c.gab)}</p><p class="cp-tx">${esc(c.cargo)}</p><p class="cp-src">${esc(c.fonte)} · ${c.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p></li>`;
+const cpBloco=d=>(VP[d]||[]).map(p=>`<div class="cp-v"><p class="cp-t">${esc(p.nome)}, ${esc(p.qual.toLowerCase())}, já teve cargo público</p><ul>${p.cargos.map(cpCargos).join('')}</ul>${p.obs?`<p class="cp-obs">${esc(p.obs)}</p>`:''}</div>`).join('');
+const cpTopo=()=>{const ks=Object.keys(VP).filter(k=>P.some(p=>p[0]==k));if(!ks.length)return '';const L=ks.map(k=>[k,P.find(p=>p[0]==k)]).sort((a,b)=>b[1][2]-a[1][2]);
+return `<section class="cp-box" aria-labelledby="cp-h"><h2 id="cp-h">Dirigentes que já tiveram cargo público</h2><p class="cp-in">Entre os sócios e administradores de quem recebeu emendas, ${L.length} aparecem em registros oficiais com cargo na Câmara de Palmas, na Prefeitura ou na Assembleia Legislativa. Isso não é crime nem impede ninguém de dirigir uma entidade. Nome igual pode ser outra pessoa: confira pelos links.</p><ul class="cp-ls">${L.map(([k,p])=>VP[k].map(v=>`<li><button type="button" data-cp="${k}"><b>${esc(v.nome)}</b><span>${esc(v.qual)} de ${esc(p[1])} · ${reais(p[2])} em emendas</span><span class="cp-g">${[...new Set(v.cargos.map(c=>c.gab))].map(esc).join(' · ')}</span></button></li>`).join('')).join('')}</ul></section>`};
 const e=document.getElementById('em');
 e.innerHTML=`<div class="stats num"><div class="stat k-l"><b class="k">${mi(tR)}</b><span>já pagos com dinheiro das emendas dos vereadores desde 2025</span></div><div class="stat"><b>${fmt(nPg)}</b><span>pagamentos registrados pela Prefeitura</span></div><div class="stat"><b>${fmt(nV)}</b><span>vereadores deste mandato com emendas pagas</span></div><div class="stat"><b>${fmt(P.length)}</b><span>entidades e empresas receberam dinheiro de emendas</span></div></div>
 <div class="lc-ab" role="tablist"><a href="#emendas" role="tab" aria-selected="${!rec}">Por vereador</a><a href="#emendas/quem-recebe" role="tab" aria-selected="${rec}">Quem mais recebe</a></div>
@@ -746,10 +761,11 @@ let l=P.map(p=>{const it=p[5].filter(x=>!ano||x[0].startsWith(ano));const v=it.r
 for(const x of it){const a=x[2].length?x[2]:['Vereador não informado'];for(const k of a)g[k]=(g[k]||0)+x[1]/a.length}
 return {doc:p[0],nome:p[1],v,it,vs:Object.entries(g).sort((a,b)=>b[1]-a[1])}}).filter(p=>p.v>0).sort((a,b)=>b.v-a.v);l.forEach((x,i)=>x.pos=i+1);
 const tot=l.reduce((a,x)=>a+x.v,0),qt=l.length;if(t||d.length>=5)l=l.filter(x=>sem(x.nome).includes(t)||(d.length>=5&&x.doc.includes(d)));const mx=Math.max(1,...l.map(x=>x.v));
-document.getElementById('er').innerHTML=`<p class="lc-n">${l.length?`${fmt(qt)} entidades e empresas receberam ${reais(tot)} de emendas dos vereadores${ano?' em '+ano:' desde 2025'}. Toque num nome para ver de quais vereadores veio o dinheiro.`:'Ninguém encontrado com esse nome.'}</p>
-<ol class="rk">${l.slice(0,n).map(x=>`<li><details><summary><span class="rk-p num">${x.pos}º</span><span class="rk-n"><b>${esc(x.nome)}</b><small>CNPJ ${cnpj(x.doc)} · ${x.it.length} ${x.it.length>1?'pagamentos':'pagamento'} · ${x.vs.length>1?x.vs.length+' vereadores':esc(x.vs[0][0]).replace('Vereador','vereador')}</small><i><s style="width:${x.v/mx*100}%"></s></i></span><b class="rk-v num">${reais(x.v)}</b></summary>
-<div class="em-dv"><p>De quem veio o dinheiro</p><ul>${x.vs.map(([k,v])=>`<li>${ft(k)}<span class="em-dn">${k=='Vereador não informado'?'Vereador não informado no pagamento':nm(k)}</span><b class="num">${reais(v)}</b></li>`).join('')}</ul></div>
+document.getElementById('er').innerHTML=`${!t&&d.length<5?cpTopo():''}<p class="lc-n">${l.length?`${fmt(qt)} entidades e empresas receberam ${reais(tot)} de emendas dos vereadores${ano?' em '+ano:' desde 2025'}. Toque num nome para ver de quais vereadores veio o dinheiro.`:'Ninguém encontrado com esse nome.'}</p>
+<ol class="rk">${l.slice(0,n).map(x=>`<li><details><summary><span class="rk-p num">${x.pos}º</span><span class="rk-n"><b>${esc(x.nome)}</b>${VP[x.doc]?'<span class="cp-tag">Dirigente já teve cargo público</span>':''}<small>CNPJ ${cnpj(x.doc)} · ${x.it.length} ${x.it.length>1?'pagamentos':'pagamento'} · ${x.vs.length>1?x.vs.length+' vereadores':esc(x.vs[0][0]).replace('Vereador','vereador')}</small><i><s style="width:${x.v/mx*100}%"></s></i></span><b class="rk-v num">${reais(x.v)}</b></summary>
+${cpBloco(x.doc)}<div class="em-dv"><p>De quem veio o dinheiro</p><ul>${x.vs.map(([k,v])=>`<li>${ft(k)}<span class="em-dn">${k=='Vereador não informado'?'Vereador não informado no pagamento':nm(k)}</span><b class="num">${reais(v)}</b></li>`).join('')}</ul></div>
 <ul>${x.it.map(i=>`<li><p class="em-o">${esc(i[3])}</p><span>${dt(i[0])} · <b>${reais(i[1])}</b>${i[2].length?' · emenda de '+i[2].map(esc).join(', '):''}</span></li>`).join('')}</ul></details></li>`).join('')}</ol>${l.length>n?`<button class="more">Mostrar mais (${fmt(l.length-n)} restantes)</button>`:''}`;
+document.querySelectorAll('#er [data-cp]').forEach(c=>c.onclick=()=>{q.value=cnpj(c.dataset.cp);recebe();const s=document.querySelector('#er .rk details');if(s){s.open=true;s.querySelector('summary').focus()}});
 const b=document.querySelector('#er .more');if(b)b.onclick=()=>{const i=n;n+=20;recebe();document.querySelectorAll('#er .rk>li')[i]?.querySelector('summary')?.focus({preventScroll:true})}};
 const ver=rec?recebe:vereadores;q.oninput=()=>{n=20;ver()};
 const ea=document.getElementById('ea');ea.onclick=ev=>{const c=ev.target.closest('.chip');if(!c)return;ano=c.dataset.k;n=20;ea.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==c));ver()};ver()}}
