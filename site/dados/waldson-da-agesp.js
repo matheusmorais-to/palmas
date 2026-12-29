@@ -1,4 +1,5 @@
 DADOS["waldson-da-agesp"]=[
+[39303,"requerimento-3525-2026","Requerimento 3.525/2026",5,"Apresentada",1,"Requer o Encaminhamento de Anteprojeto de Lei ao Chefe do Poder Executivo Municipal, Visando à Instituição do Programa Estação Climatizada do Transporte Coletivo no Município de Palmas.",2026,"lei",""],
 [39121,"requerimento-2511-2026","Requerimento 2.511/2026",5,"Aprovada",1,"Requer à Chefe do Poder Executivo Municipal a Reforma da Unidade de Saúde da Família (Usf) Morada do Sol.",2026,"bairro",""],
 [39120,"requerimento-2510-2026","Requerimento 2.510/2026",5,"Aprovada",1,"Requer à Chefe do Poder Executivo Municipal a Disponibilização de Uniformes para os Agentes de Saúde da Usf Morada do Sol.",2026,"outro",""],
 [39036,"requerimento-3312-2026","Requerimento 3.312/2026",5,"Apresentada",1,"Requer à Prefeitura Municipal de Palmas a Realização de Serviços de Manutenção nos Banheiros e Limpeza da Feira do Aureny III, Durante Seu Funcionamento aos Sábados e Domingos.",2026,"bairro",""],
